@@ -101,6 +101,7 @@ saxon_elective_succession_law = {
 		highest_held_title_tier >= tier_kingdom
 	}
 	can_pass = {
+		is_ai = no
 		can_change_title_law_trigger = yes
 		culture = { has_cultural_parameter = witenagemot_succession_enabled }
 	}

@@ -1,0 +1,9 @@
+# Character scope: merchant clients of this patron, across all holdings.
+crypt_balance_free_merchant_client_slots = {
+	value = invite_merchants_max_capital_merchants_value
+	every_tributary = {
+		limit = { government_has_flag = government_is_merchant }
+		subtract = 1
+	}
+	min = 0
+}

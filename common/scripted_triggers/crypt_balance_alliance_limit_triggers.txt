@@ -14,6 +14,8 @@ crypt_balance_marriage_respects_alliance_limit_trigger = {
 		limit = {
 			exists = scope:secondary_actor
 			exists = scope:secondary_recipient
+			# Honor an existing betrothal between the selected spouses.
+			NOT = { scope:secondary_actor.betrothed ?= scope:secondary_recipient }
 			exists = scope:puppet_or_actor
 			exists = scope:recipient
 			scope:puppet_or_actor != scope:recipient

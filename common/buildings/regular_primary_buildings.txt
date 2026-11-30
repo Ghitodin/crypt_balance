@@ -649,6 +649,11 @@ pb_port_04 = {
 pb_border_forts_01 = {
 	construction_time = district_tier_1_construction_time
 	can_construct_showing_failures_only = {
+		trigger_if = {
+			limit = { crypt_balance_secondary_castle_or_temple_trigger = yes }
+			province_size_level >= 5
+			culture = { has_innovation = innovation_burhs }
+		}
 		building_fortification_tribal_trigger = yes
 	}
 	cost_gold = district_tier_1_cost
@@ -691,6 +696,11 @@ pb_border_forts_02 = {
 	}
 
 	can_construct_showing_failures_only = {
+		trigger_if = {
+			limit = { crypt_balance_secondary_castle_or_temple_trigger = yes }
+			province_size_level >= 5
+			building_fortification_high_medieval_trigger = yes
+		}
 		culture = { has_innovation = innovation_burhs }
 		holding_district_level_2_trigger = yes
 	}
@@ -722,6 +732,11 @@ pb_border_forts_03 = {
 	}
 
 	can_construct_showing_failures_only = {
+		trigger_if = {
+			limit = { crypt_balance_secondary_castle_or_temple_trigger = yes }
+			province_size_level >= 5
+			building_fortification_late_medieval_trigger = yes
+		}
 		building_fortification_high_medieval_trigger = yes
 		holding_district_level_3_trigger = yes
 	}
@@ -753,6 +768,10 @@ pb_border_forts_04 = {
 	}
 
 	can_construct_showing_failures_only = {
+		custom_tooltip = {
+			text = blank_line
+			crypt_balance_secondary_castle_or_temple_trigger = no
+		}
 		building_fortification_late_medieval_trigger = yes
 		holding_district_level_4_trigger = yes
 	}
@@ -773,6 +792,11 @@ pb_border_forts_04 = {
 pb_walls_01 = {
 	construction_time = district_tier_1_construction_time
 	can_construct_showing_failures_only = {
+		trigger_if = {
+			limit = { crypt_balance_secondary_castle_or_temple_trigger = yes }
+			province_size_level >= 5
+			building_fortification_early_medieval_trigger = yes
+		}
 		building_fortification_tribal_trigger = yes
 	}
 	cost_gold = district_tier_1_cost
@@ -848,6 +872,11 @@ pb_walls_02 = {
 	}
 
 	can_construct_showing_failures_only = {
+		trigger_if = {
+			limit = { crypt_balance_secondary_castle_or_temple_trigger = yes }
+			province_size_level >= 5
+			building_fortification_high_medieval_trigger = yes
+		}
 		building_fortification_early_medieval_trigger = yes
 		holding_district_level_2_trigger = yes
 	}
@@ -897,6 +926,11 @@ pb_walls_03 = {
 	}
 
 	can_construct_showing_failures_only = {
+		trigger_if = {
+			limit = { crypt_balance_secondary_castle_or_temple_trigger = yes }
+			province_size_level >= 5
+			building_fortification_late_medieval_trigger = yes
+		}
 		building_fortification_high_medieval_trigger = yes
 		holding_district_level_3_trigger = yes
 	}
@@ -946,6 +980,10 @@ pb_walls_04 = {
 	}
 
 	can_construct_showing_failures_only = {
+		custom_tooltip = {
+			text = blank_line
+			crypt_balance_secondary_castle_or_temple_trigger = no
+		}
 		building_fortification_late_medieval_trigger = yes
 		holding_district_level_4_trigger = yes
 	}
@@ -3943,6 +3981,14 @@ pb_entertainment_01 = {
 	construction_time = district_tier_1_construction_time
 	cost_gold = district_tier_1_cost
 
+	can_construct_showing_failures_only = {
+		trigger_if = {
+			limit = { crypt_balance_secondary_castle_or_temple_trigger = yes }
+			province_size_level >= 5
+			building_communal_early_medieval_trigger = yes
+		}
+	}
+
 	province_modifier = {
 		building_slots_for_host_district = 1
 		popular_opinion_add = building_tiny_popular_opinion_gain
@@ -3977,6 +4023,11 @@ pb_entertainment_02 = {
 	}
 
 	can_construct_showing_failures_only = {
+		trigger_if = {
+			limit = { crypt_balance_secondary_castle_or_temple_trigger = yes }
+			province_size_level >= 5
+			building_urban_high_medieval_trigger = yes
+		}
 		building_communal_early_medieval_trigger = yes
 		holding_district_level_2_trigger = yes
 	}
@@ -4007,6 +4058,11 @@ pb_entertainment_03 = {
 	}
 
 	can_construct_showing_failures_only = {
+		trigger_if = {
+			limit = { crypt_balance_secondary_castle_or_temple_trigger = yes }
+			province_size_level >= 5
+			building_masonry_late_medieval_trigger = yes
+		}
 		building_urban_high_medieval_trigger = yes
 		holding_district_level_3_trigger = yes
 	}
@@ -4038,6 +4094,10 @@ pb_entertainment_04 = {
 	}
 
 	can_construct_showing_failures_only = {
+		custom_tooltip = {
+			text = blank_line
+			crypt_balance_secondary_castle_or_temple_trigger = no
+		}
 		building_masonry_late_medieval_trigger = yes
 		holding_district_level_4_trigger = yes
 	}

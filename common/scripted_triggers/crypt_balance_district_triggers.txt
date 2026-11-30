@@ -1,0 +1,8 @@
+# Province scope. Only the two holding types covered by the secondary-barony district rules.
+crypt_balance_secondary_castle_or_temple_trigger = {
+	is_county_capital = no
+	OR = {
+		has_holding_type = castle_holding
+		has_holding_type = church_holding
+	}
+}

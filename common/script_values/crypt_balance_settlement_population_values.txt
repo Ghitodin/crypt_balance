@@ -5,36 +5,36 @@ crypt_balance_applied_prosperity_settlement_size = {
 		if = {
 			limit = { has_variable = crypt_balance_applied_settlement_prosperity }
 			add = var:crypt_balance_applied_settlement_prosperity
-			multiply = 9
+			multiply = 8
 		}
 		else = {
 			if = {
 				limit = { has_province_modifier = crypt_balance_settlement_prosperity_64 }
-				add = 576
+				add = 512
 			}
 			if = {
 				limit = { has_province_modifier = crypt_balance_settlement_prosperity_32 }
-				add = 288
+				add = 256
 			}
 			if = {
 				limit = { has_province_modifier = crypt_balance_settlement_prosperity_16 }
-				add = 144
+				add = 128
 			}
 			if = {
 				limit = { has_province_modifier = crypt_balance_settlement_prosperity_8 }
-				add = 72
+				add = 64
 			}
 			if = {
 				limit = { has_province_modifier = crypt_balance_settlement_prosperity_4 }
-				add = 36
+				add = 32
 			}
 			if = {
 				limit = { has_province_modifier = crypt_balance_settlement_prosperity_2 }
-				add = 18
+				add = 16
 			}
 			if = {
 				limit = { has_province_modifier = crypt_balance_settlement_prosperity_1 }
-				add = 9
+				add = 8
 			}
 		}
 	}

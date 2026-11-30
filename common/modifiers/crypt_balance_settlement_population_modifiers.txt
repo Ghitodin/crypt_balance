@@ -2,536 +2,536 @@
 
 crypt_balance_settlement_prosperity_level_1 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 9
+	province_size_baseline_add = 8
 }
 
 crypt_balance_settlement_prosperity_level_2 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 18
+	province_size_baseline_add = 16
 }
 
 crypt_balance_settlement_prosperity_level_3 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 27
+	province_size_baseline_add = 24
 }
 
 crypt_balance_settlement_prosperity_level_4 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 36
+	province_size_baseline_add = 32
 }
 
 crypt_balance_settlement_prosperity_level_5 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 45
+	province_size_baseline_add = 40
 }
 
 crypt_balance_settlement_prosperity_level_6 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 54
+	province_size_baseline_add = 48
 }
 
 crypt_balance_settlement_prosperity_level_7 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 63
+	province_size_baseline_add = 56
 }
 
 crypt_balance_settlement_prosperity_level_8 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 72
+	province_size_baseline_add = 64
 }
 
 crypt_balance_settlement_prosperity_level_9 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 81
+	province_size_baseline_add = 72
 }
 
 crypt_balance_settlement_prosperity_level_10 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 90
+	province_size_baseline_add = 80
 }
 
 crypt_balance_settlement_prosperity_level_11 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 99
+	province_size_baseline_add = 88
 }
 
 crypt_balance_settlement_prosperity_level_12 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 108
+	province_size_baseline_add = 96
 }
 
 crypt_balance_settlement_prosperity_level_13 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 117
+	province_size_baseline_add = 104
 }
 
 crypt_balance_settlement_prosperity_level_14 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 126
+	province_size_baseline_add = 112
 }
 
 crypt_balance_settlement_prosperity_level_15 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 135
+	province_size_baseline_add = 120
 }
 
 crypt_balance_settlement_prosperity_level_16 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 144
+	province_size_baseline_add = 128
 }
 
 crypt_balance_settlement_prosperity_level_17 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 153
+	province_size_baseline_add = 136
 }
 
 crypt_balance_settlement_prosperity_level_18 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 162
+	province_size_baseline_add = 144
 }
 
 crypt_balance_settlement_prosperity_level_19 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 171
+	province_size_baseline_add = 152
 }
 
 crypt_balance_settlement_prosperity_level_20 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 180
+	province_size_baseline_add = 160
 }
 
 crypt_balance_settlement_prosperity_level_21 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 189
+	province_size_baseline_add = 168
 }
 
 crypt_balance_settlement_prosperity_level_22 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 198
+	province_size_baseline_add = 176
 }
 
 crypt_balance_settlement_prosperity_level_23 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 207
+	province_size_baseline_add = 184
 }
 
 crypt_balance_settlement_prosperity_level_24 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 216
+	province_size_baseline_add = 192
 }
 
 crypt_balance_settlement_prosperity_level_25 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 225
+	province_size_baseline_add = 200
 }
 
 crypt_balance_settlement_prosperity_level_26 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 234
+	province_size_baseline_add = 208
 }
 
 crypt_balance_settlement_prosperity_level_27 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 243
+	province_size_baseline_add = 216
 }
 
 crypt_balance_settlement_prosperity_level_28 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 252
+	province_size_baseline_add = 224
 }
 
 crypt_balance_settlement_prosperity_level_29 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 261
+	province_size_baseline_add = 232
 }
 
 crypt_balance_settlement_prosperity_level_30 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 270
+	province_size_baseline_add = 240
 }
 
 crypt_balance_settlement_prosperity_level_31 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 279
+	province_size_baseline_add = 248
 }
 
 crypt_balance_settlement_prosperity_level_32 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 288
+	province_size_baseline_add = 256
 }
 
 crypt_balance_settlement_prosperity_level_33 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 297
+	province_size_baseline_add = 264
 }
 
 crypt_balance_settlement_prosperity_level_34 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 306
+	province_size_baseline_add = 272
 }
 
 crypt_balance_settlement_prosperity_level_35 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 315
+	province_size_baseline_add = 280
 }
 
 crypt_balance_settlement_prosperity_level_36 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 324
+	province_size_baseline_add = 288
 }
 
 crypt_balance_settlement_prosperity_level_37 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 333
+	province_size_baseline_add = 296
 }
 
 crypt_balance_settlement_prosperity_level_38 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 342
+	province_size_baseline_add = 304
 }
 
 crypt_balance_settlement_prosperity_level_39 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 351
+	province_size_baseline_add = 312
 }
 
 crypt_balance_settlement_prosperity_level_40 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 360
+	province_size_baseline_add = 320
 }
 
 crypt_balance_settlement_prosperity_level_41 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 369
+	province_size_baseline_add = 328
 }
 
 crypt_balance_settlement_prosperity_level_42 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 378
+	province_size_baseline_add = 336
 }
 
 crypt_balance_settlement_prosperity_level_43 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 387
+	province_size_baseline_add = 344
 }
 
 crypt_balance_settlement_prosperity_level_44 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 396
+	province_size_baseline_add = 352
 }
 
 crypt_balance_settlement_prosperity_level_45 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 405
+	province_size_baseline_add = 360
 }
 
 crypt_balance_settlement_prosperity_level_46 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 414
+	province_size_baseline_add = 368
 }
 
 crypt_balance_settlement_prosperity_level_47 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 423
+	province_size_baseline_add = 376
 }
 
 crypt_balance_settlement_prosperity_level_48 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 432
+	province_size_baseline_add = 384
 }
 
 crypt_balance_settlement_prosperity_level_49 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 441
+	province_size_baseline_add = 392
 }
 
 crypt_balance_settlement_prosperity_level_50 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 450
+	province_size_baseline_add = 400
 }
 
 crypt_balance_settlement_prosperity_level_51 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 459
+	province_size_baseline_add = 408
 }
 
 crypt_balance_settlement_prosperity_level_52 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 468
+	province_size_baseline_add = 416
 }
 
 crypt_balance_settlement_prosperity_level_53 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 477
+	province_size_baseline_add = 424
 }
 
 crypt_balance_settlement_prosperity_level_54 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 486
+	province_size_baseline_add = 432
 }
 
 crypt_balance_settlement_prosperity_level_55 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 495
+	province_size_baseline_add = 440
 }
 
 crypt_balance_settlement_prosperity_level_56 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 504
+	province_size_baseline_add = 448
 }
 
 crypt_balance_settlement_prosperity_level_57 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 513
+	province_size_baseline_add = 456
 }
 
 crypt_balance_settlement_prosperity_level_58 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 522
+	province_size_baseline_add = 464
 }
 
 crypt_balance_settlement_prosperity_level_59 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 531
+	province_size_baseline_add = 472
 }
 
 crypt_balance_settlement_prosperity_level_60 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 540
+	province_size_baseline_add = 480
 }
 
 crypt_balance_settlement_prosperity_level_61 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 549
+	province_size_baseline_add = 488
 }
 
 crypt_balance_settlement_prosperity_level_62 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 558
+	province_size_baseline_add = 496
 }
 
 crypt_balance_settlement_prosperity_level_63 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 567
+	province_size_baseline_add = 504
 }
 
 crypt_balance_settlement_prosperity_level_64 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 576
+	province_size_baseline_add = 512
 }
 
 crypt_balance_settlement_prosperity_level_65 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 585
+	province_size_baseline_add = 520
 }
 
 crypt_balance_settlement_prosperity_level_66 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 594
+	province_size_baseline_add = 528
 }
 
 crypt_balance_settlement_prosperity_level_67 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 603
+	province_size_baseline_add = 536
 }
 
 crypt_balance_settlement_prosperity_level_68 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 612
+	province_size_baseline_add = 544
 }
 
 crypt_balance_settlement_prosperity_level_69 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 621
+	province_size_baseline_add = 552
 }
 
 crypt_balance_settlement_prosperity_level_70 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 630
+	province_size_baseline_add = 560
 }
 
 crypt_balance_settlement_prosperity_level_71 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 639
+	province_size_baseline_add = 568
 }
 
 crypt_balance_settlement_prosperity_level_72 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 648
+	province_size_baseline_add = 576
 }
 
 crypt_balance_settlement_prosperity_level_73 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 657
+	province_size_baseline_add = 584
 }
 
 crypt_balance_settlement_prosperity_level_74 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 666
+	province_size_baseline_add = 592
 }
 
 crypt_balance_settlement_prosperity_level_75 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 675
+	province_size_baseline_add = 600
 }
 
 crypt_balance_settlement_prosperity_level_76 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 684
+	province_size_baseline_add = 608
 }
 
 crypt_balance_settlement_prosperity_level_77 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 693
+	province_size_baseline_add = 616
 }
 
 crypt_balance_settlement_prosperity_level_78 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 702
+	province_size_baseline_add = 624
 }
 
 crypt_balance_settlement_prosperity_level_79 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 711
+	province_size_baseline_add = 632
 }
 
 crypt_balance_settlement_prosperity_level_80 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 720
+	province_size_baseline_add = 640
 }
 
 crypt_balance_settlement_prosperity_level_81 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 729
+	province_size_baseline_add = 648
 }
 
 crypt_balance_settlement_prosperity_level_82 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 738
+	province_size_baseline_add = 656
 }
 
 crypt_balance_settlement_prosperity_level_83 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 747
+	province_size_baseline_add = 664
 }
 
 crypt_balance_settlement_prosperity_level_84 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 756
+	province_size_baseline_add = 672
 }
 
 crypt_balance_settlement_prosperity_level_85 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 765
+	province_size_baseline_add = 680
 }
 
 crypt_balance_settlement_prosperity_level_86 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 774
+	province_size_baseline_add = 688
 }
 
 crypt_balance_settlement_prosperity_level_87 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 783
+	province_size_baseline_add = 696
 }
 
 crypt_balance_settlement_prosperity_level_88 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 792
+	province_size_baseline_add = 704
 }
 
 crypt_balance_settlement_prosperity_level_89 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 801
+	province_size_baseline_add = 712
 }
 
 crypt_balance_settlement_prosperity_level_90 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 810
+	province_size_baseline_add = 720
 }
 
 crypt_balance_settlement_prosperity_level_91 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 819
+	province_size_baseline_add = 728
 }
 
 crypt_balance_settlement_prosperity_level_92 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 828
+	province_size_baseline_add = 736
 }
 
 crypt_balance_settlement_prosperity_level_93 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 837
+	province_size_baseline_add = 744
 }
 
 crypt_balance_settlement_prosperity_level_94 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 846
+	province_size_baseline_add = 752
 }
 
 crypt_balance_settlement_prosperity_level_95 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 855
+	province_size_baseline_add = 760
 }
 
 crypt_balance_settlement_prosperity_level_96 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 864
+	province_size_baseline_add = 768
 }
 
 crypt_balance_settlement_prosperity_level_97 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 873
+	province_size_baseline_add = 776
 }
 
 crypt_balance_settlement_prosperity_level_98 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 882
+	province_size_baseline_add = 784
 }
 
 crypt_balance_settlement_prosperity_level_99 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 891
+	province_size_baseline_add = 792
 }
 
 crypt_balance_settlement_prosperity_level_100 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 900
+	province_size_baseline_add = 800
 }
 
 # Retained so saves can load and remove the old cumulative modifiers.
 crypt_balance_settlement_prosperity_64 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 576
+	province_size_baseline_add = 512
 }
 
 crypt_balance_settlement_prosperity_32 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 288
+	province_size_baseline_add = 256
 }
 
 crypt_balance_settlement_prosperity_16 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 144
+	province_size_baseline_add = 128
 }
 
 crypt_balance_settlement_prosperity_8 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 72
+	province_size_baseline_add = 64
 }
 
 crypt_balance_settlement_prosperity_4 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 36
+	province_size_baseline_add = 32
 }
 
 crypt_balance_settlement_prosperity_2 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 18
+	province_size_baseline_add = 16
 }
 
 crypt_balance_settlement_prosperity_1 = {
 	icon = county_modifier_prosperity_positive
-	province_size_baseline_add = 9
+	province_size_baseline_add = 8
 }

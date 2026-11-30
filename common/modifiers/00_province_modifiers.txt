@@ -55,7 +55,7 @@ capital_duchy_province_modifier = {
 county_capital_province_modifier = {
 	fort_level = 1
 	county_fertility_growth_add = 2
-	province_size_baseline_add = 100
+	province_size_baseline_add = 150
 }
 
 temporary_fort_province_modifier = {

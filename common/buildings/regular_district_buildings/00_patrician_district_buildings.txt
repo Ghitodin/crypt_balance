@@ -969,7 +969,7 @@ wine_cellars_1 = {
 	}
 	province_modifier = {
 		prosperity_per_province_size_level = patrician_prosperity_per_size_tier_1
-		urban_tax_mult = 0.016
+		urban_tax_mult = patrician_urban_tax_mult_tier_1
 	}
 	market_modifier = {
 		trade_good_wine_sell_price_mult = price_basic_building_1
@@ -1026,7 +1026,7 @@ wine_cellars_2 = {
 	}
 	province_modifier = {
 		prosperity_per_province_size_level = patrician_prosperity_per_size_tier_2
-		urban_tax_mult = 0.0325
+		urban_tax_mult = patrician_urban_tax_mult_tier_2
 	}
 	market_modifier = {
 		trade_good_wine_sell_price_mult = price_basic_building_1
@@ -1087,7 +1087,7 @@ wine_cellars_3 = {
 	}
 	province_modifier = {
 		prosperity_per_province_size_level = patrician_prosperity_per_size_tier_3
-		urban_tax_mult = 0.05
+		urban_tax_mult = patrician_urban_tax_mult_tier_3
 	}
 	market_modifier = {
 		trade_good_wine_sell_price_mult = price_basic_building_1
@@ -1148,7 +1148,7 @@ wine_cellars_4 = {
 	}
 	province_modifier = {
 		prosperity_per_province_size_level = patrician_prosperity_per_size_tier_4
-		urban_tax_mult = 0.065
+		urban_tax_mult = patrician_urban_tax_mult_tier_4
 	}
 	market_modifier = {
 		trade_good_wine_sell_price_mult = price_basic_building_1
@@ -1208,7 +1208,7 @@ wine_cellars_5 = {
 	}
 	province_modifier = {
 		prosperity_per_province_size_level = patrician_prosperity_per_size_tier_5
-		urban_tax_mult = 0.08
+		urban_tax_mult = patrician_urban_tax_mult_tier_5
 	}
 	market_modifier = {
 		trade_good_wine_sell_price_mult = price_basic_building_1

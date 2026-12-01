@@ -496,7 +496,7 @@ cookshops_1 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_urban_tax = 0.125
+		monthly_urban_tax = normal_building_tax_tier_1
 	}
 	market_modifier = {
 		trade_category_comforts_sell_price_mult = price_basic_building_1
@@ -562,7 +562,7 @@ cookshops_2 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_urban_tax = 0.25
+		monthly_urban_tax = normal_building_tax_tier_2
 	}
 	market_modifier = {
 		trade_category_comforts_sell_price_mult = price_basic_building_1
@@ -631,7 +631,7 @@ cookshops_3 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_urban_tax = 0.4
+		monthly_urban_tax = normal_building_tax_tier_3
 	}
 	market_modifier = {
 		trade_category_comforts_sell_price_mult = price_basic_building_1
@@ -700,7 +700,7 @@ cookshops_4 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_urban_tax = 0.5
+		monthly_urban_tax = normal_building_tax_tier_4
 	}
 	market_modifier = {
 		trade_category_comforts_sell_price_mult = price_basic_building_1

@@ -2015,7 +2015,7 @@ market_fairs_1 = {
 	}
 	show_disabled = yes
 	province_modifier = {
-		monthly_civic_tax = 0.11
+		monthly_civic_tax = normal_building_tax_tier_1
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_comforts
@@ -2278,7 +2278,7 @@ market_fairs_2 = {
 	}
 	show_disabled = yes
 	province_modifier = {
-		monthly_civic_tax = 0.225
+		monthly_civic_tax = normal_building_tax_tier_2
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_comforts
@@ -2575,7 +2575,7 @@ market_fairs_3 = {
 	}
 	show_disabled = yes
 	province_modifier = {
-		monthly_civic_tax = 0.325
+		monthly_civic_tax = normal_building_tax_tier_3
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_comforts
@@ -2872,7 +2872,7 @@ market_fairs_4 = {
 	}
 	show_disabled = yes
 	province_modifier = {
-		monthly_civic_tax = 0.45
+		monthly_civic_tax = normal_building_tax_tier_4
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_comforts
@@ -3168,7 +3168,7 @@ market_fairs_5 = {
 	}
 	show_disabled = yes
 	province_modifier = {
-		monthly_civic_tax = 0.55
+		monthly_civic_tax = normal_building_tax_tier_5
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_comforts
@@ -3924,7 +3924,7 @@ communal_mill_1 = {
 	show_disabled = yes
 	province_modifier = {
 		prosperity_growth = low_prosperity_tier_1
-		agricultural_tax_mult = 0.03
+		agricultural_tax_mult = normal_building_tax_mult_tier_1
 	}
 	province_potential_trade_good_modifier = {
 		trade_good = trade_good_grain
@@ -3998,7 +3998,7 @@ communal_mill_2 = {
 	show_disabled = yes
 	province_modifier = {
 		prosperity_growth = low_prosperity_tier_2
-		agricultural_tax_mult = 0.06
+		agricultural_tax_mult = normal_building_tax_mult_tier_2
 	}
 	province_potential_trade_good_modifier = {
 		trade_good = trade_good_grain
@@ -4076,7 +4076,7 @@ communal_mill_3 = {
 	show_disabled = yes
 	province_modifier = {
 		prosperity_growth = low_prosperity_tier_3
-		agricultural_tax_mult = 0.09
+		agricultural_tax_mult = normal_building_tax_mult_tier_3
 	}
 	province_potential_trade_good_modifier = {
 		trade_good = trade_good_grain
@@ -4154,7 +4154,7 @@ communal_mill_4 = {
 	show_disabled = yes
 	province_modifier = {
 		prosperity_growth = low_prosperity_tier_4
-		agricultural_tax_mult = 0.125
+		agricultural_tax_mult = normal_building_tax_mult_tier_4
 	}
 	province_potential_trade_good_modifier = {
 		trade_good = trade_good_grain
@@ -4231,7 +4231,7 @@ communal_mill_5 = {
 	show_disabled = yes
 	province_modifier = {
 		prosperity_growth = low_prosperity_tier_5
-		agricultural_tax_mult = 0.15
+		agricultural_tax_mult = normal_building_tax_mult_tier_5
 	}
 	province_potential_trade_good_modifier = {
 		trade_good = trade_good_grain

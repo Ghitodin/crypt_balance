@@ -632,7 +632,7 @@ castle_court_1 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.0375
+		monthly_civic_tax = poor_building_tax_halved_tier_1
 		monthly_control_change_when_below_baseline_add = 0.065
 	}
 	market_modifier = {
@@ -672,7 +672,7 @@ castle_court_2 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.075
+		monthly_civic_tax = poor_building_tax_halved_tier_2
 		monthly_control_change_when_below_baseline_add = 0.125
 	}
 	market_modifier = {
@@ -715,7 +715,7 @@ castle_court_3 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.11
+		monthly_civic_tax = poor_building_tax_halved_tier_3
 		monthly_control_change_when_below_baseline_add = 0.2
 	}
 	market_modifier = {
@@ -758,7 +758,7 @@ castle_court_4 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.15
+		monthly_civic_tax = poor_building_tax_halved_tier_4
 		monthly_control_change_when_below_baseline_add = 0.25
 	}
 	market_modifier = {

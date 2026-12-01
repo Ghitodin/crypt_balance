@@ -608,7 +608,7 @@ republic_council_chamber_01 = {
 	}
 
 	province_modifier = {
-		monthly_civic_tax = 0.125
+		monthly_civic_tax = normal_building_tax_tier_1
 		civic_tax_mult = normal_building_tax_mult_tier_1
 	}
 	character_modifier = {
@@ -645,7 +645,7 @@ republic_council_chamber_02 = {
 	}
 
 	province_modifier = {
-		monthly_civic_tax = 0.25
+		monthly_civic_tax = normal_building_tax_tier_2
 		civic_tax_mult = normal_building_tax_mult_tier_2
 	}
 	character_modifier = {
@@ -683,7 +683,7 @@ republic_council_chamber_03 = {
 	}
 
 	province_modifier = {
-		monthly_civic_tax = 0.4
+		monthly_civic_tax = normal_building_tax_tier_3
 		civic_tax_mult = normal_building_tax_mult_tier_3
 	}
 	character_modifier = {
@@ -721,7 +721,7 @@ republic_council_chamber_04 = {
 	}
 
 	province_modifier = {
-		monthly_civic_tax = 0.5
+		monthly_civic_tax = normal_building_tax_tier_4
 		civic_tax_mult = normal_building_tax_mult_tier_4
 	}
 	character_modifier = {
@@ -758,7 +758,7 @@ republic_council_chamber_05 = {
 	}
 
 	province_modifier = {
-		monthly_civic_tax = 0.65
+		monthly_civic_tax = normal_building_tax_tier_5
 		civic_tax_mult = normal_building_tax_mult_tier_5
 	}
 	character_modifier = {

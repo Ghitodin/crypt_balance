@@ -16,24 +16,24 @@
 #######
 
 # Base
-@poor_tax_base = 0.1
-@normal_tax_base = 0.2
-@good_tax_base = 0.4
-@excellent_tax_base = 0.6
+@poor_tax_base = 0.08
+@normal_tax_base = 0.14
+@good_tax_base = 0.3
+@excellent_tax_base = 0.5
 
 @copper_mine_tax_base = 1
 @silver_mine_tax_base = 2
 @special_mine_tax_base = 3
 
 # We have four 'tax classes', each one has a better scale than the others.
-@poor_tax_scale_addition_per_tier = 0.1
-@normal_tax_scale_addition_per_tier = 0.2
-@good_tax_scale_addition_per_tier = 0.3
-@excellent_tax_scale_addition_per_tier = 0.4
+@poor_tax_scale_addition_per_tier = 0.08
+@normal_tax_scale_addition_per_tier = 0.15
+@good_tax_scale_addition_per_tier = 0.25
+@excellent_tax_scale_addition_per_tier = 0.32
 
-@copper_mine_tax_scale_addition_per_tier = 0.25
-@silver_mine_tax_scale_addition_per_tier = 0.5
-@special_mine_tax_scale_addition_per_tier = 1
+@copper_mine_tax_scale_addition_per_tier = 0.2
+@silver_mine_tax_scale_addition_per_tier = 0.35
+@special_mine_tax_scale_addition_per_tier = 0.8
 
 ########
 # Levy #

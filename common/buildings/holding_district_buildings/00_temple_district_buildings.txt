@@ -23,7 +23,7 @@ temple_hostels_1 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.0325
+		monthly_religious_tax = poor_building_tax_halved_tier_1
 		travel_danger = -4
 	}
 	market_modifier = {
@@ -73,7 +73,7 @@ temple_hostels_2 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.065
+		monthly_religious_tax = poor_building_tax_halved_tier_2
 		travel_danger = -8
 	}
 	market_modifier = {
@@ -129,7 +129,7 @@ temple_hostels_3 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.1
+		monthly_religious_tax = poor_building_tax_halved_tier_3
 		travel_danger = -12
 	}
 	market_modifier = {
@@ -185,7 +185,7 @@ temple_hostels_4 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.125
+		monthly_religious_tax = poor_building_tax_halved_tier_4
 		travel_danger = -16
 	}
 	market_modifier = {
@@ -240,7 +240,7 @@ temple_hostels_5 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.16
+		monthly_religious_tax = poor_building_tax_halved_tier_5
 		travel_danger = -20
 	}
 	market_modifier = {

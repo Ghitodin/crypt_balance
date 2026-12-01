@@ -1264,7 +1264,7 @@ printing_press_1 = {
 		cultural_head_fascination_mult = bureaucratic_printing_fascination_tier_1
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.125
+		monthly_civic_tax = normal_building_tax_tier_1
 	}
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
@@ -1306,7 +1306,7 @@ printing_press_2 = {
 		cultural_head_fascination_mult = bureaucratic_printing_fascination_tier_2
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.25
+		monthly_civic_tax = normal_building_tax_tier_2
 	}
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
@@ -1349,7 +1349,7 @@ printing_press_3 = {
 		cultural_head_fascination_mult = bureaucratic_printing_fascination_tier_3
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.4
+		monthly_civic_tax = normal_building_tax_tier_3
 	}
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
@@ -1392,7 +1392,7 @@ printing_press_4 = {
 		cultural_head_fascination_mult = bureaucratic_printing_fascination_tier_4
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.5
+		monthly_civic_tax = normal_building_tax_tier_4
 	}
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
@@ -1433,7 +1433,7 @@ printing_press_5 = {
 		cultural_head_fascination_mult = bureaucratic_printing_fascination_tier_5
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.65
+		monthly_civic_tax = normal_building_tax_tier_5
 	}
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
@@ -2778,7 +2778,7 @@ capital_magistracy_1 = {
 		civic_tax_mult = bureaucratic_tax_mult_tier_1
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.275
+		monthly_civic_tax = normal_building_tax_tier_1
 	}
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
@@ -2843,7 +2843,7 @@ capital_magistracy_2 = {
 		civic_tax_mult = bureaucratic_tax_mult_tier_2
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.55
+		monthly_civic_tax = normal_building_tax_tier_2
 	}
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
@@ -2910,7 +2910,7 @@ capital_magistracy_3 = {
 		civic_tax_mult = bureaucratic_tax_mult_tier_3
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.8
+		monthly_civic_tax = normal_building_tax_tier_3
 	}
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
@@ -2978,7 +2978,7 @@ capital_magistracy_4 = {
 		stewardship_per_influence_level = 1
 	}
 	province_modifier = {
-		monthly_civic_tax = 1.1
+		monthly_civic_tax = normal_building_tax_tier_4
 	}
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
@@ -3045,7 +3045,7 @@ capital_magistracy_5 = {
 		stewardship_per_influence_level = 1
 	}
 	province_modifier = {
-		monthly_civic_tax = 1.35
+		monthly_civic_tax = normal_building_tax_tier_5
 	}
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1

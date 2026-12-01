@@ -53,7 +53,7 @@ royal_great_hall_1 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.055
+		monthly_civic_tax = poor_building_tax_tier_1
 		popular_opinion_add = 1
 	}
 	market_modifier = {
@@ -250,7 +250,7 @@ royal_great_hall_2 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.11
+		monthly_civic_tax = poor_building_tax_tier_2
 		popular_opinion_add = 2
 	}
 	market_modifier = {
@@ -456,7 +456,7 @@ royal_great_hall_3 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.17
+		monthly_civic_tax = poor_building_tax_tier_3
 		popular_opinion_add = 2
 	}
 	market_modifier = {
@@ -662,7 +662,7 @@ royal_great_hall_4 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.225
+		monthly_civic_tax = poor_building_tax_tier_4
 		popular_opinion_add = 3
 	}
 	market_modifier = {
@@ -867,7 +867,7 @@ royal_great_hall_5 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.375
+		monthly_civic_tax = poor_building_tax_tier_5
 		popular_opinion_add = 4
 	}
 	market_modifier = {
@@ -1644,7 +1644,7 @@ knights_stables_1 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.175
+		monthly_civic_tax = poor_building_tax_tier_2
 		stationed_heavy_cavalry_control_value_add = 1
 		stationed_light_cavalry_control_value_add = 1
 	}
@@ -1772,7 +1772,7 @@ knights_stables_2 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.3
+		monthly_civic_tax = poor_building_tax_tier_3
 		stationed_heavy_cavalry_control_value_add = 2
 		stationed_light_cavalry_control_value_add = 2
 	}
@@ -1911,7 +1911,7 @@ knights_stables_3 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.4
+		monthly_civic_tax = poor_building_tax_tier_4
 		stationed_heavy_cavalry_control_value_add = 3
 		stationed_light_cavalry_control_value_add = 3
 	}
@@ -2188,7 +2188,7 @@ knights_stables_5 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.6
+		monthly_civic_tax = poor_building_tax_tier_6
 		stationed_heavy_cavalry_control_value_add = 5
 		stationed_light_cavalry_control_value_add = 5
 	}
@@ -2356,7 +2356,7 @@ royal_knights_hall_1 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.12
+		monthly_civic_tax = poor_building_tax_tier_1
 	}
 	province_culture_modifier = {
 		parameter = chivalry_knights_hall_popular_opinion
@@ -2521,7 +2521,7 @@ royal_knights_hall_2 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.2
+		monthly_civic_tax = poor_building_tax_tier_2
 	}
 	province_culture_modifier = {
 		parameter = chivalry_knights_hall_popular_opinion
@@ -2696,7 +2696,7 @@ royal_knights_hall_3 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.3
+		monthly_civic_tax = poor_building_tax_tier_3
 	}
 	province_culture_modifier = {
 		parameter = chivalry_knights_hall_popular_opinion
@@ -3045,7 +3045,7 @@ royal_knights_hall_5 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.5
+		monthly_civic_tax = poor_building_tax_tier_5
 	}
 	province_culture_modifier = {
 		parameter = chivalry_knights_hall_popular_opinion
@@ -3192,7 +3192,7 @@ royal_court_workshops_1 = {
 	}
 	province_modifier = {
 		prosperity_growth = 0.008
-		monthly_civic_tax = 0.125
+		monthly_civic_tax = poor_building_tax_tier_1
 	}
 	market_modifier = {
 		trade_category_fabrics_sell_price_mult = household_price_mult
@@ -3261,7 +3261,7 @@ royal_court_workshops_2 = {
 	}
 	province_modifier = {
 		prosperity_growth = 0.016
-		monthly_civic_tax = 0.25
+		monthly_civic_tax = poor_building_tax_tier_2
 	}
 	market_modifier = {
 		trade_category_fabrics_sell_price_mult = household_price_mult
@@ -3336,7 +3336,7 @@ royal_court_workshops_3 = {
 	}
 	province_modifier = {
 		prosperity_growth = 0.025
-		monthly_civic_tax = 0.375
+		monthly_civic_tax = poor_building_tax_tier_3
 	}
 	market_modifier = {
 		trade_category_fabrics_sell_price_mult = household_price_mult
@@ -3411,7 +3411,7 @@ royal_court_workshops_4 = {
 	}
 	province_modifier = {
 		prosperity_growth = 0.0325
-		monthly_civic_tax = 0.5
+		monthly_civic_tax = poor_building_tax_tier_4
 	}
 	market_modifier = {
 		trade_category_fabrics_sell_price_mult = household_price_mult
@@ -3485,7 +3485,7 @@ royal_court_workshops_5 = {
 	}
 	province_modifier = {
 		prosperity_growth = 0.04
-		monthly_civic_tax = 0.65
+		monthly_civic_tax = poor_building_tax_tier_5
 	}
 	market_modifier = {
 		trade_category_fabrics_sell_price_mult = household_price_mult
@@ -3561,7 +3561,7 @@ royal_wardrobe_1 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.075
+		monthly_civic_tax = poor_building_tax_tier_1
 		prosperity_growth = 0.004
 	}
 	market_modifier = {
@@ -3647,7 +3647,7 @@ royal_wardrobe_2 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.15
+		monthly_civic_tax = poor_building_tax_tier_2
 		prosperity_growth = 0.008
 	}
 	market_modifier = {
@@ -3738,7 +3738,7 @@ royal_wardrobe_3 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.225
+		monthly_civic_tax = poor_building_tax_tier_3
 		prosperity_growth = 0.0125
 	}
 	market_modifier = {
@@ -3829,7 +3829,7 @@ royal_wardrobe_4 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.3
+		monthly_civic_tax = poor_building_tax_tier_4
 		prosperity_growth = 0.016
 	}
 	market_modifier = {
@@ -3919,7 +3919,7 @@ royal_wardrobe_5 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.375
+		monthly_civic_tax = poor_building_tax_tier_5
 		prosperity_growth = 0.02
 	}
 	market_modifier = {
@@ -4517,7 +4517,7 @@ royal_palace_library_1 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.075
+		monthly_civic_tax = poor_building_tax_tier_1
 		prosperity_growth = 0.004
 	}
 	market_modifier = {
@@ -4621,7 +4621,7 @@ royal_palace_library_2 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.15
+		monthly_civic_tax = poor_building_tax_tier_2
 		prosperity_growth = 0.008
 	}
 	market_modifier = {
@@ -4734,7 +4734,7 @@ royal_palace_library_3 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.225
+		monthly_civic_tax = poor_building_tax_tier_3
 		prosperity_growth = 0.0125
 	}
 	market_modifier = {
@@ -4847,7 +4847,7 @@ royal_palace_library_4 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.3
+		monthly_civic_tax = poor_building_tax_tier_4
 		prosperity_growth = 0.016
 	}
 	market_modifier = {
@@ -4959,7 +4959,7 @@ royal_palace_library_5 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.375
+		monthly_civic_tax = poor_building_tax_tier_5
 		prosperity_growth = 0.02
 	}
 	market_modifier = {
@@ -5051,7 +5051,7 @@ ambassadorial_residences_1 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.125
+		monthly_civic_tax = poor_building_tax_tier_1
 	}
 	market_modifier = {
 		trade_category_alcohol_sell_price_mult = household_price_mult
@@ -5234,7 +5234,7 @@ ambassadorial_residences_2 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.25
+		monthly_civic_tax = poor_building_tax_tier_2
 	}
 	market_modifier = {
 		trade_category_alcohol_sell_price_mult = household_price_mult
@@ -5426,7 +5426,7 @@ ambassadorial_residences_3 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.4
+		monthly_civic_tax = poor_building_tax_tier_3
 	}
 	market_modifier = {
 		trade_category_alcohol_sell_price_mult = household_price_mult
@@ -5618,7 +5618,7 @@ ambassadorial_residences_4 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.5
+		monthly_civic_tax = poor_building_tax_tier_4
 	}
 	market_modifier = {
 		trade_category_alcohol_sell_price_mult = household_price_mult
@@ -5809,7 +5809,7 @@ ambassadorial_residences_5 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.65
+		monthly_civic_tax = poor_building_tax_tier_5
 	}
 	market_modifier = {
 		trade_category_alcohol_sell_price_mult = household_price_mult
@@ -6012,7 +6012,7 @@ royal_inner_court_1 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.1
+		monthly_civic_tax = poor_building_tax_tier_1
 	}
 	market_modifier = {
 		trade_good_silk_sell_price_mult = household_price_mult
@@ -6203,7 +6203,7 @@ royal_inner_court_2 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.2
+		monthly_civic_tax = poor_building_tax_tier_2
 	}
 	market_modifier = {
 		trade_good_silk_sell_price_mult = household_price_mult
@@ -6403,7 +6403,7 @@ royal_inner_court_3 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.3
+		monthly_civic_tax = poor_building_tax_tier_3
 	}
 	market_modifier = {
 		trade_good_silk_sell_price_mult = household_price_mult
@@ -6603,7 +6603,7 @@ royal_inner_court_4 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.4
+		monthly_civic_tax = poor_building_tax_tier_4
 	}
 	market_modifier = {
 		trade_good_silk_sell_price_mult = household_price_mult
@@ -6802,7 +6802,7 @@ royal_inner_court_5 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_civic_tax = 0.5
+		monthly_civic_tax = poor_building_tax_tier_5
 	}
 	market_modifier = {
 		trade_good_silk_sell_price_mult = household_price_mult

@@ -281,7 +281,7 @@ pb_market_01 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 1
-		monthly_commerce_tax = 0.55
+		monthly_commerce_tax = 0.41
 		prosperity_per_province_size_level = 0.005
 	}
 
@@ -311,7 +311,7 @@ pb_market_02 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 2
-		monthly_commerce_tax = 0.8
+		monthly_commerce_tax = 0.69
 		prosperity_per_province_size_level = 0.01
 	}
 
@@ -345,7 +345,7 @@ pb_market_03 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 3
-		monthly_commerce_tax = 1.1
+		monthly_commerce_tax = 0.89
 		prosperity_per_province_size_level = 0.015
 	}
 
@@ -379,7 +379,7 @@ pb_market_04 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 4
-		monthly_commerce_tax = 1.4
+		monthly_commerce_tax = 1.09
 		prosperity_per_province_size_level = 0.02
 	}
 
@@ -413,7 +413,7 @@ pb_port_01 = {
 	type_icon = "district_buildings/port_district.dds"
 	province_modifier = {
 		building_slots_for_host_district = 1
-		monthly_maritime_tax = 0.3
+		monthly_maritime_tax = port_primary_maritime_tax_tier_1
 		epidemic_resistance = port_primary_epidemic_resistance
 		additional_fort_level = port_primary_fort_level
 	}
@@ -471,7 +471,7 @@ pb_port_02 = {
 	cost_gold = district_tier_2_cost
 	province_modifier = {
 		building_slots_for_host_district = 2
-		monthly_maritime_tax = 0.6
+		monthly_maritime_tax = port_primary_maritime_tax_tier_2
 		epidemic_resistance = port_primary_epidemic_resistance
 		additional_fort_level = port_primary_fort_level
 	}
@@ -528,7 +528,7 @@ pb_port_03 = {
 	cost_gold = district_tier_3_cost
 	province_modifier = {
 		building_slots_for_host_district = 3
-		monthly_maritime_tax = 0.9
+		monthly_maritime_tax = port_primary_maritime_tax_tier_3
 		epidemic_resistance = port_primary_epidemic_resistance
 		additional_fort_level = port_primary_fort_level
 	}
@@ -589,7 +589,7 @@ pb_port_04 = {
 	cost_gold = district_tier_4_cost
 	province_modifier = {
 		building_slots_for_host_district = 4
-		monthly_maritime_tax = 1.2
+		monthly_maritime_tax = port_primary_maritime_tax_tier_4
 		epidemic_resistance = port_primary_epidemic_resistance
 		additional_fort_level = port_primary_fort_level
 	}
@@ -1031,7 +1031,7 @@ pb_military_01 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 1
-		monthly_civic_tax = 0.11
+		monthly_civic_tax = poor_building_tax_tier_1
 	}
 
 	type_icon = "district_buildings/military_district.dds"
@@ -1097,7 +1097,7 @@ pb_military_02 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 2
-		monthly_civic_tax = 0.225
+		monthly_civic_tax = poor_building_tax_tier_2
 	}
 
 	can_construct_showing_failures_only = {
@@ -1168,7 +1168,7 @@ pb_military_03 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 3
-		monthly_civic_tax = 0.35
+		monthly_civic_tax = poor_building_tax_tier_3
 	}
 
 	can_construct_showing_failures_only = {
@@ -1239,7 +1239,7 @@ pb_military_04 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 4
-		monthly_civic_tax = 0.45
+		monthly_civic_tax = poor_building_tax_tier_4
 	}
 
 	can_construct_showing_failures_only = {
@@ -1565,7 +1565,7 @@ pb_royal_palace_01 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 1
-		monthly_civic_tax = 0.125
+		monthly_civic_tax = poor_building_tax_tier_1
 	}
 	province_culture_modifier = {
 		parameter = astute_diplomats_household_building_slot
@@ -1739,7 +1739,7 @@ pb_royal_palace_02 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 2
-		monthly_civic_tax = 0.25
+		monthly_civic_tax = poor_building_tax_tier_2
 	}
 	province_culture_modifier = {
 		parameter = astute_diplomats_household_building_slot
@@ -1912,7 +1912,7 @@ pb_royal_palace_03 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 3
-		monthly_civic_tax = 0.35
+		monthly_civic_tax = poor_building_tax_tier_3
 	}
 	province_culture_modifier = {
 		parameter = astute_diplomats_household_building_slot
@@ -2085,7 +2085,7 @@ pb_royal_palace_04 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 4
-		monthly_civic_tax = 0.5
+		monthly_civic_tax = poor_building_tax_tier_4
 	}
 	province_culture_modifier = {
 		parameter = astute_diplomats_household_building_slot
@@ -2230,7 +2230,7 @@ pb_mandala_01 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 1
-		monthly_religious_tax = 0.225
+		monthly_religious_tax = normal_building_tax_tier_1
 		additional_fort_level = normal_building_fort_level_tier_1
 	}
 	province_culture_modifier = {
@@ -2269,7 +2269,7 @@ pb_mandala_02 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 2
-		monthly_religious_tax = 0.45
+		monthly_religious_tax = normal_building_tax_tier_2
 		additional_fort_level = normal_building_fort_level_tier_2
 	}
 	province_culture_modifier = {
@@ -2305,7 +2305,7 @@ pb_mandala_03 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 3
-		monthly_religious_tax = 0.7
+		monthly_religious_tax = normal_building_tax_tier_3
 		additional_fort_level = normal_building_fort_level_tier_3
 	}
 	province_culture_modifier = {
@@ -2340,7 +2340,7 @@ pb_mandala_04 = {
 
 	province_modifier = {
 		building_slots_for_host_district = 4
-		monthly_religious_tax = 0.9
+		monthly_religious_tax = normal_building_tax_tier_4
 		additional_fort_level = normal_building_fort_level_tier_4
 	}
 	province_culture_modifier = {

@@ -889,7 +889,7 @@ donation_store_1 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		religious_tax_per_piety_level = 0.0325
+		religious_tax_per_piety_level = super_poor_building_tax_tier_1
 	}
 	market_culture_modifier = {
 		parameter = votive_incense_demand
@@ -1109,7 +1109,7 @@ donation_store_2 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		religious_tax_per_piety_level = 0.065
+		religious_tax_per_piety_level = super_poor_building_tax_tier_2
 	}
 	market_culture_modifier = {
 		parameter = votive_incense_demand
@@ -1340,7 +1340,7 @@ donation_store_3 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		religious_tax_per_piety_level = 0.1
+		religious_tax_per_piety_level = super_poor_building_tax_tier_3
 	}
 	market_culture_modifier = {
 		parameter = votive_incense_demand
@@ -1571,7 +1571,7 @@ donation_store_4 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		religious_tax_per_piety_level = 0.125
+		religious_tax_per_piety_level = super_poor_building_tax_tier_4
 	}
 	market_culture_modifier = {
 		parameter = votive_incense_demand
@@ -1801,7 +1801,7 @@ donation_store_5 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		religious_tax_per_piety_level = 0.16
+		religious_tax_per_piety_level = super_poor_building_tax_tier_5
 	}
 	market_culture_modifier = {
 		parameter = votive_incense_demand
@@ -3449,7 +3449,7 @@ devaraja_image_1 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.07
+		monthly_religious_tax = poor_building_tax_tier_1
 	}
 	market_modifier = {
 		trade_category_jewelry_materials_sell_price_mult = price_basic_building_1
@@ -3505,7 +3505,7 @@ devaraja_image_2 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.14
+		monthly_religious_tax = poor_building_tax_tier_2
 	}
 	market_modifier = {
 		trade_category_jewelry_materials_sell_price_mult = price_basic_building_1
@@ -3564,7 +3564,7 @@ devaraja_image_3 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.2
+		monthly_religious_tax = poor_building_tax_tier_3
 	}
 	market_modifier = {
 		trade_category_jewelry_materials_sell_price_mult = price_basic_building_1
@@ -3623,7 +3623,7 @@ devaraja_image_4 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.275
+		monthly_religious_tax = poor_building_tax_tier_4
 	}
 	market_modifier = {
 		trade_category_jewelry_materials_sell_price_mult = price_basic_building_1

@@ -47,7 +47,7 @@ sacristy_1 = {
 	}
 	province_modifier = {
 		prosperity_growth = low_prosperity_tier_1
-		monthly_religious_tax = 0.125
+		monthly_religious_tax = normal_building_tax_tier_1
 	}
 	market_modifier = {
 		trade_good_dyes_sell_price_mult = price_basic_building_1
@@ -104,7 +104,7 @@ sacristy_2 = {
 	}
 	province_modifier = {
 		prosperity_growth = low_prosperity_tier_2
-		monthly_religious_tax = 0.25
+		monthly_religious_tax = normal_building_tax_tier_2
 	}
 	market_modifier = {
 		trade_good_dyes_sell_price_mult = price_basic_building_2
@@ -163,7 +163,7 @@ sacristy_3 = {
 	}
 	province_modifier = {
 		prosperity_growth = low_prosperity_tier_3
-		monthly_religious_tax = 0.4
+		monthly_religious_tax = normal_building_tax_tier_3
 		religious_tax_mult = normal_building_tax_mult_tier_1
 	}
 	market_modifier = {
@@ -223,7 +223,7 @@ sacristy_4 = {
 	}
 	province_modifier = {
 		prosperity_growth = low_prosperity_tier_4
-		monthly_religious_tax = 0.5
+		monthly_religious_tax = normal_building_tax_tier_4
 		religious_tax_mult = normal_building_tax_mult_tier_2
 	}
 	market_modifier = {
@@ -1098,7 +1098,7 @@ scriptorium_1 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.125
+		monthly_religious_tax = normal_building_tax_tier_1
 		trade_good_books_paper_production_add = minor_paper_output_1
 	}
 	province_culture_modifier = {
@@ -1157,7 +1157,7 @@ scriptorium_2 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.25
+		monthly_religious_tax = normal_building_tax_tier_2
 		trade_good_books_paper_production_add = minor_paper_output_2
 	}
 	province_culture_modifier = {
@@ -1216,7 +1216,7 @@ scriptorium_3 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.4
+		monthly_religious_tax = normal_building_tax_tier_3
 		trade_good_books_paper_production_add = minor_paper_output_3
 	}
 	province_culture_modifier = {
@@ -1279,7 +1279,7 @@ scriptorium_4 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.5
+		monthly_religious_tax = normal_building_tax_tier_4
 		trade_good_books_paper_production_add = minor_paper_output_4
 	}
 	province_culture_modifier = {
@@ -1341,7 +1341,7 @@ scriptorium_5 = {
 	county_modifier = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.65
+		monthly_religious_tax = normal_building_tax_tier_5
 		trade_good_books_paper_production_add = minor_paper_output_5
 	}
 	province_culture_modifier = {
@@ -4124,7 +4124,7 @@ church_treasury_1 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.25
+		monthly_religious_tax = good_building_tax_tier_1
 		religious_tax_mult = normal_building_tax_mult_tier_1
 	}
 	trade_good_need = {
@@ -4315,7 +4315,7 @@ church_treasury_2 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.45
+		monthly_religious_tax = good_building_tax_tier_2
 		religious_tax_mult = normal_building_tax_mult_tier_2
 	}
 	trade_good_need = {
@@ -4522,7 +4522,7 @@ church_treasury_3 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.65
+		monthly_religious_tax = good_building_tax_tier_3
 		religious_tax_mult = normal_building_tax_mult_tier_3
 	}
 	trade_good_need = {
@@ -4729,7 +4729,7 @@ church_treasury_4 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 0.85
+		monthly_religious_tax = good_building_tax_tier_4
 		religious_tax_mult = normal_building_tax_mult_tier_4
 	}
 	trade_good_need = {
@@ -4935,7 +4935,7 @@ church_treasury_5 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		monthly_religious_tax = 1.05
+		monthly_religious_tax = good_building_tax_tier_5
 		religious_tax_mult = normal_building_tax_mult_tier_5
 	}
 	trade_good_need = {

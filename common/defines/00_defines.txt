@@ -1196,18 +1196,18 @@ NDreadEffectOnBoldness = {
 }
 
 NDomain = {
-	ABOVE_LIMIT_LEVY_PENALTY = 0.3				# How much levies are reduced per holding over the limit
-	ABOVE_LIMIT_MAX_LEVY_PENALTY = 1			# How much levies can be reduced at most
-	ABOVE_LIMIT_TAX_INCOME_PENALTY = 0.2		# How much tax income from domain is reduced per holding over the limit
-	ABOVE_LIMIT_MAX_TAX_INCOME_PENALTY = 1		# How much tax income from domain can be reduced at most
-	ABOVE_LIMIT_HERD_INCOME_PENALTY = 0.5		# How much herd income from domain is reduced per holding over the limit
-	ABOVE_LIMIT_MAX_HERD_INCOME_PENALTY = 1		# How much herd income from domain can be reduced at most
-	HOLDING_GRACE_PERIOD = 365					# How many days do newly gained holdings not count towards the domain size for the purposes of penalties (but also not produce any levies)
+	ABOVE_LIMIT_LEVY_PENALTY = 0				# How much levies are reduced per holding over the limit
+	ABOVE_LIMIT_MAX_LEVY_PENALTY = 0			# How much levies can be reduced at most
+	ABOVE_LIMIT_TAX_INCOME_PENALTY = 0		# How much tax income from domain is reduced per holding over the limit
+	ABOVE_LIMIT_MAX_TAX_INCOME_PENALTY = 0		# How much tax income from domain can be reduced at most
+	ABOVE_LIMIT_HERD_INCOME_PENALTY = 0		# How much herd income from domain is reduced per holding over the limit
+	ABOVE_LIMIT_MAX_HERD_INCOME_PENALTY = 0		# How much herd income from domain can be reduced at most
+	HOLDING_GRACE_PERIOD = 0					# How many days do newly gained holdings not count towards the domain size for the purposes of penalties (but also not produce any levies)
 	STEWARDSHIP_SKILL_FOR_DOMAIN_LIMIT_INCREASE = 999999	# domain limit += floor( <stewardship skill> / STEWARDSHIP_SKILL_FOR_DOMAIN_LIMIT_INCREASE )
 	TAX_AT_MAX_COUNTY_PROSPERITY = 0.25			# Tax bonus at 100 county prosperity, scaling down evenly to 0% at 0 prosperity
 	HOLDING_MIN_GARRISON_COUNT = 25				# The minimal amount of garrisons a holding should have if it should have garrisons
-	ABOVE_LIMIT_BARTER_GOODS_INCOME_PENALTY = 0.2 	# How much Barter Goods are reduced per holding over the limit
-	ABOVE_LIMIT_MAX_BARTER_GOODS_INCOME_PENALTY = 1 # How much Barter Goods can be reduced at most
+	ABOVE_LIMIT_BARTER_GOODS_INCOME_PENALTY = 0 	# How much Barter Goods are reduced per holding over the limit
+	ABOVE_LIMIT_MAX_BARTER_GOODS_INCOME_PENALTY = 0 # How much Barter Goods can be reduced at most
 }
 
 NFaction =

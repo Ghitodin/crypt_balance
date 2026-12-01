@@ -544,13 +544,13 @@
 				}
 				add = {
 					add = {
-						value = 50
+						value = 100
 						desc = tour_base_cost
 					}
 					add = {
-						value = 50
+						value = 100
 						multiply = activity_cost_scale_by_era
-						subtract = 50
+						subtract = 100
 						desc = activity_cost_scale_by_era_desc
 					}
 					# Some people get one free.
@@ -579,13 +579,13 @@
 				}
 				add = {
 					add = {
-						value = 50
+						value = 100
 						desc = tour_base_cost
 					}
 					add = {
-						value = 50
+						value = 100
 						multiply = activity_cost_scale_by_era
-						subtract = 50
+						subtract = 100
 						desc = activity_cost_scale_by_era_desc
 					}
 					# Some people get one free.
@@ -624,7 +624,7 @@
 				}
 				# Base Cost
 				add = {
-					value = 50
+					value = 100
 					# Scale by Era
 					multiply = activity_cost_scale_by_era
 				}
@@ -703,7 +703,7 @@
 				}
 				# Base Cost
 				add = {
-					value = 50
+					value = 100
 					# Scale by Era
 					multiply = activity_cost_scale_by_era
 				}

@@ -618,7 +618,7 @@ max_feast_event_spacing = 15
 
 feast_activity_cost = {
 	value = 0
-	add = standard_activity_base_gold_cost
+	add = { value = standard_activity_base_gold_cost multiply = 2 }
 	if = {
 		limit = {
 			culture = {
@@ -771,7 +771,7 @@ feast_opinion_mediocre_food_value = {
 
 pilgrimage_base_cost = {
 	value = 0
-	add = standard_activity_base_gold_cost
+	add = { value = standard_activity_base_gold_cost multiply = 2 }
 }
 
 # Activities charge standard_activity_base_gold_cost; this prices decision, event and refund costs
@@ -1661,7 +1661,7 @@ max_funeral_event_spacing = 15
 
 funeral_activity_cost = {
 	value = 0
-	add = standard_activity_base_gold_cost
+	add = { value = standard_activity_base_gold_cost multiply = 2 }
 }
 
 funeral_normal_option_cost = {

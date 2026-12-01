@@ -3,7 +3,7 @@
 ######################
 
 hunt_activity_base_cost = {
-	value = standard_activity_base_gold_cost
+	value = { value = standard_activity_base_gold_cost multiply = 2 }
 	if = {
 		limit = {
 			has_character_modifier = peregrine_falcon

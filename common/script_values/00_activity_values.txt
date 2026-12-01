@@ -663,7 +663,7 @@ feast_good_option_cost = {
 }
 
 feast_activity_cost_discount_max = {
-	value = 0.5
+	value = 0.85
 }
 feast_activity_cost_discount_max_value = {
 	value = feast_activity_cost_discount_max

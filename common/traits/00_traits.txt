@@ -13456,7 +13456,7 @@ logistician = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			character_travel_safety = 2
 			supply_duration = 0.2
 			culture_modifier = {
@@ -13608,7 +13608,7 @@ military_engineer = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			siege_phase_time = -0.05
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
@@ -13768,7 +13768,7 @@ aggressive_attacker = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			enemy_hard_casualty_modifier = 0.05
 			culture_modifier = {
 				parameter = winter_trait_bonuses
@@ -13969,7 +13969,7 @@ unyielding_defender = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			hard_casualty_modifier = -0.05
 			culture_modifier = {
 				parameter = winter_trait_bonuses
@@ -14079,7 +14079,7 @@ forder = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			character_travel_speed = 2.5
 			coastal_advantage = 0.5
 		}
@@ -14200,7 +14200,7 @@ flexible_leader = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			enemy_terrain_advantage = -0.1
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
@@ -14324,7 +14324,7 @@ desert_warrior = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			drylands_advantage = 1
 			desert_advantage = 1
 			desert_mountains_advantage = 1
@@ -14429,7 +14429,7 @@ jungle_stalker = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			jungle_advantage = 1
 			jungle_attrition_mult = -0.1
 			culture_modifier = {
@@ -14543,7 +14543,7 @@ reaver = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			raid_speed = 0.2
 			hostile_county_attrition = -0.15
 			culture_modifier = {
@@ -14677,7 +14677,7 @@ reckless = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			max_combat_roll = 1.5
 			culture_modifier = {
 				parameter = forest_trait_bonuses
@@ -14765,7 +14765,7 @@ holy_warrior = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			tolerance_advantage_mod = 2
 		}
 	}
@@ -14873,7 +14873,7 @@ open_terrain_expert = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			farmlands_advantage = 1
 			plains_advantage = 1
 			steppe_advantage = 1
@@ -15064,7 +15064,7 @@ rough_terrain_expert = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			hills_advantage = 1
 			mountains_advantage = 1
 			wetlands_advantage = 1
@@ -15178,7 +15178,7 @@ forest_fighter = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			forest_advantage = 1
 			taiga_advantage = 1
 		}
@@ -15292,7 +15292,7 @@ cautious_leader = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			min_combat_roll = 1
 			culture_modifier = {
 				parameter = forest_trait_bonuses
@@ -15457,7 +15457,7 @@ organizer = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			movement_speed = 0.05
 			retreat_losses = -0.05
 			culture_modifier = {
@@ -15561,7 +15561,7 @@ winter_soldier = {
 		}
 		100 = {
 			advantage = 1
-			martial = 0.5
+			martial = 1
 			winter_advantage = 1.5
 			winter_movement_speed = 0.05
 		}

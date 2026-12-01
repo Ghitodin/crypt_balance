@@ -84,7 +84,7 @@ baron_modifier = {
 }
 
 count_modifier = {
-	domain_limit = 3
+	domain_limit = 2
 	knight_limit = 3
 	accolades = -2
 	tax_slot_add = 1
@@ -93,7 +93,7 @@ count_modifier = {
 }
 
 duke_modifier = {
-	domain_limit = 3
+	domain_limit = 2
 	knight_limit = 4
 	vassal_limit = 20
 	tax_slot_add = 1
@@ -103,7 +103,7 @@ duke_modifier = {
 }
 
 king_modifier = {
-	domain_limit = 3
+	domain_limit = 2
 	knight_limit = 5
 	vassal_limit = 30
 	accolades = 1
@@ -116,7 +116,7 @@ king_modifier = {
 }
 
 emperor_modifier = {
-	domain_limit = 3
+	domain_limit = 2
 	knight_limit = 7
 	vassal_limit = 35
 	ai_amenity_target_baseline = 0.3
@@ -131,7 +131,7 @@ emperor_modifier = {
 }
 
 hegemon_modifier = {
-	domain_limit = 3
+	domain_limit = 2
 	knight_limit = 8
 	vassal_limit = 80
 	ai_amenity_target_baseline = 0.4

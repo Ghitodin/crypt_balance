@@ -13421,72 +13421,72 @@ logistician = {
 			}
 		}
 		66 = {
-			advantage = 1
-			character_travel_safety = 4
-			supply_duration = 0.4
+			advantage = 0.5
+			character_travel_safety = 2
+			supply_duration = 0.2
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_movement_speed = 0.1
+				winter_movement_speed = 0.05
 			}
 			culture_modifier = {
 				parameter = forest_trait_bonuses
-				forest_attrition_mult = -0.1
-				taiga_attrition_mult = -0.1
+				forest_attrition_mult = -0.05
+				taiga_attrition_mult = -0.05
 			}
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_attrition_mult = -0.1
+				jungle_attrition_mult = -0.05
 			}
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
-				mountains_attrition_mult= -0.15
-				desert_mountains_attrition_mult = -0.15
+				mountains_attrition_mult= -0.075
+				desert_mountains_attrition_mult = -0.075
 			}
 
 			rite_modifier = {
 				parameter = tenet_mountain_worship_trait_bonuses
-				mountains_attrition_mult = -0.15
-				desert_mountains_attrition_mult = -0.15
+				mountains_attrition_mult = -0.075
+				desert_mountains_attrition_mult = -0.075
 			}
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_attrition_mult = -0.1
-				desert_attrition_mult = -0.1
+				drylands_attrition_mult = -0.05
+				desert_attrition_mult = -0.05
 			}
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			character_travel_safety = 4
-			supply_duration = 0.4
+			advantage = 1
+			martial = 0.5
+			character_travel_safety = 2
+			supply_duration = 0.2
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_movement_speed = 0.1
+				winter_movement_speed = 0.05
 			}
 			culture_modifier = {
 				parameter = forest_trait_bonuses
-				forest_attrition_mult = -0.1
-				taiga_attrition_mult = -0.1
+				forest_attrition_mult = -0.05
+				taiga_attrition_mult = -0.05
 			}
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_attrition_mult = -0.1
+				jungle_attrition_mult = -0.05
 			}
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
-				mountains_attrition_mult= -0.15
-				desert_mountains_attrition_mult = -0.15
+				mountains_attrition_mult= -0.075
+				desert_mountains_attrition_mult = -0.075
 			}
 
 			rite_modifier = {
 				parameter = tenet_mountain_worship_trait_bonuses
-				mountains_attrition_mult = -0.15
-				desert_mountains_attrition_mult = -0.15
+				mountains_attrition_mult = -0.075
+				desert_mountains_attrition_mult = -0.075
 			}
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_attrition_mult = -0.1
-				desert_attrition_mult = -0.1
+				drylands_attrition_mult = -0.05
+				desert_attrition_mult = -0.05
 			}
 		}
 	}
@@ -13588,42 +13588,42 @@ military_engineer = {
 			}
 		}
 		66 = {
-			advantage = 1
-			siege_phase_time = -0.1
+			advantage = 0.5
+			siege_phase_time = -0.05
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
-				mountains_attrition_mult= -0.1
-				desert_mountains_attrition_mult = -0.1
+				mountains_attrition_mult= -0.05
+				desert_mountains_attrition_mult = -0.05
 			}
 
 			rite_modifier = {
 				parameter = tenet_mountain_worship_trait_bonuses
-				mountains_attrition_mult = -0.1
-				desert_mountains_attrition_mult = -0.1
+				mountains_attrition_mult = -0.05
+				desert_mountains_attrition_mult = -0.05
 			}
 			culture_modifier = {
 				parameter = hill_trait_bonuses
-				hills_attrition_mult = -0.1
+				hills_attrition_mult = -0.05
 			}
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			siege_phase_time = -0.1
+			advantage = 1
+			martial = 0.5
+			siege_phase_time = -0.05
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
-				mountains_attrition_mult= -0.1
-				desert_mountains_attrition_mult = -0.1
+				mountains_attrition_mult= -0.05
+				desert_mountains_attrition_mult = -0.05
 			}
 
 			rite_modifier = {
 				parameter = tenet_mountain_worship_trait_bonuses
-				mountains_attrition_mult = -0.1
-				desert_mountains_attrition_mult = -0.1
+				mountains_attrition_mult = -0.05
+				desert_mountains_attrition_mult = -0.05
 			}
 			culture_modifier = {
 				parameter = hill_trait_bonuses
-				hills_attrition_mult = -0.1
+				hills_attrition_mult = -0.05
 			}
 		}
 	}
@@ -13741,56 +13741,56 @@ aggressive_attacker = {
 			}
 		}
 		66 = {
-			advantage = 1
-			enemy_hard_casualty_modifier = 0.1
+			advantage = 0.5
+			enemy_hard_casualty_modifier = 0.05
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_advantage = 1
+				winter_advantage = 0.5
 			}
 			culture_modifier = {
 				parameter = forest_trait_bonuses
-				forest_max_combat_roll = 1
-				taiga_max_combat_roll = 1
+				forest_max_combat_roll = 0.5
+				taiga_max_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_max_combat_roll = 1
+				jungle_max_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_max_combat_roll = 1
-				desert_max_combat_roll = 1
+				drylands_max_combat_roll = 0.5
+				desert_max_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = hill_trait_bonuses
-				hills_max_combat_roll = 1
+				hills_max_combat_roll = 0.5
 			}
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			enemy_hard_casualty_modifier = 0.1
+			advantage = 1
+			martial = 0.5
+			enemy_hard_casualty_modifier = 0.05
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_advantage = 1
+				winter_advantage = 0.5
 			}
 			culture_modifier = {
 				parameter = forest_trait_bonuses
-				forest_max_combat_roll = 1
-				taiga_max_combat_roll = 1
+				forest_max_combat_roll = 0.5
+				taiga_max_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_max_combat_roll = 1
+				jungle_max_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_max_combat_roll = 1
-				desert_max_combat_roll = 1
+				drylands_max_combat_roll = 0.5
+				desert_max_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = hill_trait_bonuses
-				hills_max_combat_roll = 1
+				hills_max_combat_roll = 0.5
 			}
 		}
 	}
@@ -13931,78 +13931,78 @@ unyielding_defender = {
 			}
 		}
 		66 = {
-			advantage = 1
-			hard_casualty_modifier = -0.1
+			advantage = 0.5
+			hard_casualty_modifier = -0.05
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_advantage = 1
+				winter_advantage = 0.5
 			}
 			culture_modifier = {
 				parameter = forest_trait_bonuses
-				forest_min_combat_roll = 1
-				taiga_min_combat_roll = 1
+				forest_min_combat_roll = 0.5
+				taiga_min_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_min_combat_roll = 1
+				jungle_min_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
-				mountains_advantage = 1
-				desert_mountains_advantage = 1
+				mountains_advantage = 0.5
+				desert_mountains_advantage = 0.5
 			}
 
 			rite_modifier = {
 				parameter = tenet_mountain_worship_trait_bonuses
-				mountains_advantage = 1
-				desert_mountains_advantage = 1
+				mountains_advantage = 0.5
+				desert_mountains_advantage = 0.5
 			}
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_min_combat_roll = 1
-				desert_min_combat_roll = 1
+				drylands_min_combat_roll = 0.5
+				desert_min_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = hill_trait_bonuses
-				hills_min_combat_roll = 1
+				hills_min_combat_roll = 0.5
 			}
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			hard_casualty_modifier = -0.1
+			advantage = 1
+			martial = 0.5
+			hard_casualty_modifier = -0.05
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_advantage = 1
+				winter_advantage = 0.5
 			}
 			culture_modifier = {
 				parameter = forest_trait_bonuses
-				forest_min_combat_roll = 1
-				taiga_min_combat_roll = 1
+				forest_min_combat_roll = 0.5
+				taiga_min_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_min_combat_roll = 1
+				jungle_min_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
-				mountains_advantage = 1
-				desert_mountains_advantage = 1
+				mountains_advantage = 0.5
+				desert_mountains_advantage = 0.5
 			}
 
 			rite_modifier = {
 				parameter = tenet_mountain_worship_trait_bonuses
-				mountains_advantage = 1
-				desert_mountains_advantage = 1
+				mountains_advantage = 0.5
+				desert_mountains_advantage = 0.5
 			}
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_min_combat_roll = 1
-				desert_min_combat_roll = 1
+				drylands_min_combat_roll = 0.5
+				desert_min_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = hill_trait_bonuses
-				hills_min_combat_roll = 1
+				hills_min_combat_roll = 0.5
 			}
 		}
 	}
@@ -14073,15 +14073,15 @@ forder = {
 			coastal_advantage = 1
 		}
 		66 = {
-			advantage = 1
-			character_travel_speed = 5
-			coastal_advantage = 1
+			advantage = 0.5
+			character_travel_speed = 2.5
+			coastal_advantage = 0.5
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			character_travel_speed = 5
-			coastal_advantage = 1
+			advantage = 1
+			martial = 0.5
+			character_travel_speed = 2.5
+			coastal_advantage = 0.5
 		}
 	}
 
@@ -14180,42 +14180,42 @@ flexible_leader = {
 			}
 		}
 		66 = {
-			advantage = 1
-			enemy_terrain_advantage = -0.2
+			advantage = 0.5
+			enemy_terrain_advantage = -0.1
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
-				mountains_min_combat_roll = 1
-				desert_mountains_min_combat_roll = 1
+				mountains_min_combat_roll = 0.5
+				desert_mountains_min_combat_roll = 0.5
 			}
 
 			rite_modifier = {
 				parameter = tenet_mountain_worship_trait_bonuses
-				mountains_min_combat_roll = 1
-				desert_mountains_min_combat_roll = 1
+				mountains_min_combat_roll = 0.5
+				desert_mountains_min_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = hill_trait_bonuses
-				hills_max_combat_roll = 1
+				hills_max_combat_roll = 0.5
 			}
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			enemy_terrain_advantage = -0.2
+			advantage = 1
+			martial = 0.5
+			enemy_terrain_advantage = -0.1
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
-				mountains_min_combat_roll = 1
-				desert_mountains_min_combat_roll = 1
+				mountains_min_combat_roll = 0.5
+				desert_mountains_min_combat_roll = 0.5
 			}
 
 			rite_modifier = {
 				parameter = tenet_mountain_worship_trait_bonuses
-				mountains_min_combat_roll = 1
-				desert_mountains_min_combat_roll = 1
+				mountains_min_combat_roll = 0.5
+				desert_mountains_min_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = hill_trait_bonuses
-				hills_max_combat_roll = 1
+				hills_max_combat_roll = 0.5
 			}
 		}
 	}
@@ -14311,28 +14311,28 @@ desert_warrior = {
 			}
 		}
 		66 = {
-			advantage = 1
-			drylands_advantage = 2
-			desert_advantage = 2
-			desert_mountains_advantage = 2
-			oasis_advantage = 2
+			advantage = 0.5
+			drylands_advantage = 1
+			desert_advantage = 1
+			desert_mountains_advantage = 1
+			oasis_advantage = 1
 			culture_modifier = {
 				parameter = desert_warrior_trait_is_better
-				camel_cavalry_damage_mult = 0.1
-				camel_cavalry_screen_mult = 0.05
+				camel_cavalry_damage_mult = 0.05
+				camel_cavalry_screen_mult = 0.025
 			}
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			drylands_advantage = 2
-			desert_advantage = 2
-			desert_mountains_advantage = 2
-			oasis_advantage = 2
+			advantage = 1
+			martial = 0.5
+			drylands_advantage = 1
+			desert_advantage = 1
+			desert_mountains_advantage = 1
+			oasis_advantage = 1
 			culture_modifier = {
 				parameter = desert_warrior_trait_is_better
-				camel_cavalry_damage_mult = 0.1
-				camel_cavalry_screen_mult = 0.05
+				camel_cavalry_damage_mult = 0.05
+				camel_cavalry_screen_mult = 0.025
 			}
 		}
 	}
@@ -14419,22 +14419,22 @@ jungle_stalker = {
 			}
 		}
 		66 = {
-			advantage = 1
-			jungle_advantage = 2
-			jungle_attrition_mult = -0.2
+			advantage = 0.5
+			jungle_advantage = 1
+			jungle_attrition_mult = -0.1
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_min_combat_roll = 1
+				jungle_min_combat_roll = 0.5
 			}
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			jungle_advantage = 2
-			jungle_attrition_mult = -0.2
+			advantage = 1
+			martial = 0.5
+			jungle_advantage = 1
+			jungle_attrition_mult = -0.1
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_min_combat_roll = 1
+				jungle_min_combat_roll = 0.5
 			}
 		}
 	}
@@ -14528,32 +14528,32 @@ reaver = {
 			}
 		}
 		66 = {
-			advantage = 1
-			raid_speed = 0.4
-			hostile_county_attrition = -0.3
+			advantage = 0.5
+			raid_speed = 0.2
+			hostile_county_attrition = -0.15
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_advantage = 2
+				winter_advantage = 1
 			}
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_max_combat_roll = 1
-				desert_max_combat_roll = 1
+				drylands_max_combat_roll = 0.5
+				desert_max_combat_roll = 0.5
 			}
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			raid_speed = 0.4
-			hostile_county_attrition = -0.3
+			advantage = 1
+			martial = 0.5
+			raid_speed = 0.2
+			hostile_county_attrition = -0.15
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_advantage = 2
+				winter_advantage = 1
 			}
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_max_combat_roll = 1
-				desert_max_combat_roll = 1
+				drylands_max_combat_roll = 0.5
+				desert_max_combat_roll = 0.5
 			}
 		}
 	}
@@ -14658,40 +14658,40 @@ reckless = {
 			}
 		}
 		66 = {
-			advantage = 1
-			max_combat_roll = 3
+			advantage = 0.5
+			max_combat_roll = 1.5
 			culture_modifier = {
 				parameter = forest_trait_bonuses
-				forest_max_combat_roll = 1
-				taiga_max_combat_roll = 1
+				forest_max_combat_roll = 0.5
+				taiga_max_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_max_combat_roll = 1
+				jungle_max_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_max_combat_roll = 1
-				desert_max_combat_roll = 1
+				drylands_max_combat_roll = 0.5
+				desert_max_combat_roll = 0.5
 			}
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			max_combat_roll = 3
+			advantage = 1
+			martial = 0.5
+			max_combat_roll = 1.5
 			culture_modifier = {
 				parameter = forest_trait_bonuses
-				forest_max_combat_roll = 1
-				taiga_max_combat_roll = 1
+				forest_max_combat_roll = 0.5
+				taiga_max_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_max_combat_roll = 1
+				jungle_max_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_max_combat_roll = 1
-				desert_max_combat_roll = 1
+				drylands_max_combat_roll = 0.5
+				desert_max_combat_roll = 0.5
 			}
 		}
 	}
@@ -14760,13 +14760,13 @@ holy_warrior = {
 			tolerance_advantage_mod = 4
 		}
 		66 = {
-			advantage = 1
-			tolerance_advantage_mod = 4
+			advantage = 0.5
+			tolerance_advantage_mod = 2
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			tolerance_advantage_mod = 4
+			advantage = 1
+			martial = 0.5
+			tolerance_advantage_mod = 2
 		}
 	}
 
@@ -14857,34 +14857,34 @@ open_terrain_expert = {
 			}
 		}
 		66 = {
-			advantage = 1
-			farmlands_advantage = 2
-			plains_advantage = 2
-			steppe_advantage = 2
+			advantage = 0.5
+			farmlands_advantage = 1
+			plains_advantage = 1
+			steppe_advantage = 1
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_movement_speed = 0.1
+				winter_movement_speed = 0.05
 			}
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_advantage = 1
-				desert_advantage = 1
+				drylands_advantage = 0.5
+				desert_advantage = 0.5
 			}
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			farmlands_advantage = 2
-			plains_advantage = 2
-			steppe_advantage = 2
+			advantage = 1
+			martial = 0.5
+			farmlands_advantage = 1
+			plains_advantage = 1
+			steppe_advantage = 1
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_movement_speed = 0.1
+				winter_movement_speed = 0.05
 			}
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_advantage = 1
-				desert_advantage = 1
+				drylands_advantage = 0.5
+				desert_advantage = 0.5
 			}
 		}
 	}
@@ -15027,76 +15027,76 @@ rough_terrain_expert = {
 			}
 		}
 		66 = {
-			advantage = 1
-			hills_advantage = 2
-			mountains_advantage = 2
-			wetlands_advantage = 2
+			advantage = 0.5
+			hills_advantage = 1
+			mountains_advantage = 1
+			wetlands_advantage = 1
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_advantage = 2
+				winter_advantage = 1
 			}
 			culture_modifier = {
 				parameter = forest_trait_bonuses
-				forest_advantage = 1
-				taiga_advantage = 1
+				forest_advantage = 0.5
+				taiga_advantage = 0.5
 			}
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_advantage = 1
+				jungle_advantage = 0.5
 			}
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
-				mountains_max_combat_roll = 1
-				desert_mountains_max_combat_roll = 1
-				desert_mountains_advantage = 2
+				mountains_max_combat_roll = 0.5
+				desert_mountains_max_combat_roll = 0.5
+				desert_mountains_advantage = 1
 			}
 
 			rite_modifier = {
 				parameter = tenet_mountain_worship_trait_bonuses
-				mountains_max_combat_roll = 1
-				desert_mountains_max_combat_roll = 1
-				desert_mountains_advantage = 2
+				mountains_max_combat_roll = 0.5
+				desert_mountains_max_combat_roll = 0.5
+				desert_mountains_advantage = 1
 			}
 			culture_modifier = {
 				parameter = hill_trait_bonuses
-				hills_min_combat_roll = 1
+				hills_min_combat_roll = 0.5
 			}
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			hills_advantage = 2
-			mountains_advantage = 2
-			wetlands_advantage = 2
+			advantage = 1
+			martial = 0.5
+			hills_advantage = 1
+			mountains_advantage = 1
+			wetlands_advantage = 1
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_advantage = 2
+				winter_advantage = 1
 			}
 			culture_modifier = {
 				parameter = forest_trait_bonuses
-				forest_advantage = 1
-				taiga_advantage = 1
+				forest_advantage = 0.5
+				taiga_advantage = 0.5
 			}
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_advantage = 1
+				jungle_advantage = 0.5
 			}
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
-				mountains_max_combat_roll = 1
-				desert_mountains_max_combat_roll = 1
-				desert_mountains_advantage = 2
+				mountains_max_combat_roll = 0.5
+				desert_mountains_max_combat_roll = 0.5
+				desert_mountains_advantage = 1
 			}
 
 			rite_modifier = {
 				parameter = tenet_mountain_worship_trait_bonuses
-				mountains_max_combat_roll = 1
-				desert_mountains_max_combat_roll = 1
-				desert_mountains_advantage = 2
+				mountains_max_combat_roll = 0.5
+				desert_mountains_max_combat_roll = 0.5
+				desert_mountains_advantage = 1
 			}
 			culture_modifier = {
 				parameter = hill_trait_bonuses
-				hills_min_combat_roll = 1
+				hills_min_combat_roll = 0.5
 			}
 		}
 	}
@@ -15172,15 +15172,15 @@ forest_fighter = {
 			taiga_advantage = 2
 		}
 		66 = {
-			advantage = 1
-			forest_advantage = 2
-			taiga_advantage = 2
+			advantage = 0.5
+			forest_advantage = 1
+			taiga_advantage = 1
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			forest_advantage = 2
-			taiga_advantage = 2
+			advantage = 1
+			martial = 0.5
+			forest_advantage = 1
+			taiga_advantage = 1
 		}
 	}
 
@@ -15278,30 +15278,30 @@ cautious_leader = {
 			}
 		}
 		66 = {
-			advantage = 1
-			min_combat_roll = 2
+			advantage = 0.5
+			min_combat_roll = 1
 			culture_modifier = {
 				parameter = forest_trait_bonuses
-				forest_min_combat_roll = 1
-				taiga_min_combat_roll = 1
+				forest_min_combat_roll = 0.5
+				taiga_min_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_min_combat_roll = 1
+				jungle_min_combat_roll = 0.5
 			}
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			min_combat_roll = 2
+			advantage = 1
+			martial = 0.5
+			min_combat_roll = 1
 			culture_modifier = {
 				parameter = forest_trait_bonuses
-				forest_min_combat_roll = 1
-				taiga_min_combat_roll = 1
+				forest_min_combat_roll = 0.5
+				taiga_min_combat_roll = 0.5
 			}
 			culture_modifier = {
 				parameter = jungle_trait_bonuses
-				jungle_min_combat_roll = 1
+				jungle_min_combat_roll = 0.5
 			}
 		}
 	}
@@ -15425,66 +15425,66 @@ organizer = {
 			}
 		}
 		66 = {
-			advantage = 1
-			movement_speed = 0.1
-			retreat_losses = -0.1
+			advantage = 0.5
+			movement_speed = 0.05
+			retreat_losses = -0.05
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_movement_speed = 0.05
+				winter_movement_speed = 0.025
 			}
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
-				mountains_attrition_mult = -0.5
-				desert_mountains_attrition_mult = -0.5
+				mountains_attrition_mult = -0.25
+				desert_mountains_attrition_mult = -0.25
 			}
 
 			rite_modifier = {
 				parameter = tenet_mountain_worship_trait_bonuses
-				mountains_attrition_mult = -0.5
-				desert_mountains_attrition_mult = -0.5
+				mountains_attrition_mult = -0.25
+				desert_mountains_attrition_mult = -0.25
 			}
 
 			rite_modifier = {
 				parameter = tenet_astrology_auspicious_timing
-				movement_speed = 0.1
+				movement_speed = 0.05
 			}
 
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_advantage = 1
-				desert_advantage = 1
+				drylands_advantage = 0.5
+				desert_advantage = 0.5
 			}
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			movement_speed = 0.1
-			retreat_losses = -0.1
+			advantage = 1
+			martial = 0.5
+			movement_speed = 0.05
+			retreat_losses = -0.05
 			culture_modifier = {
 				parameter = winter_trait_bonuses
-				winter_movement_speed = 0.05
+				winter_movement_speed = 0.025
 			}
 			culture_modifier = {
 				parameter = mountain_trait_bonuses
-				mountains_attrition_mult = -0.5
-				desert_mountains_attrition_mult = -0.5
+				mountains_attrition_mult = -0.25
+				desert_mountains_attrition_mult = -0.25
 			}
 
 			rite_modifier = {
 				parameter = tenet_mountain_worship_trait_bonuses
-				mountains_attrition_mult = -0.5
-				desert_mountains_attrition_mult = -0.5
+				mountains_attrition_mult = -0.25
+				desert_mountains_attrition_mult = -0.25
 			}
 
 			rite_modifier = {
 				parameter = tenet_astrology_auspicious_timing
-				movement_speed = 0.1
+				movement_speed = 0.05
 			}
 
 			culture_modifier = {
 				parameter = dry_trait_bonuses
-				drylands_advantage = 1
-				desert_advantage = 1
+				drylands_advantage = 0.5
+				desert_advantage = 0.5
 			}
 		}
 	}
@@ -15555,15 +15555,15 @@ winter_soldier = {
 			winter_movement_speed = 0.1
 		}
 		66 = {
-			advantage = 1
-			winter_advantage = 3
-			winter_movement_speed = 0.1
+			advantage = 0.5
+			winter_advantage = 1.5
+			winter_movement_speed = 0.05
 		}
 		100 = {
-			advantage = 2
-			martial = 1
-			winter_advantage = 3
-			winter_movement_speed = 0.1
+			advantage = 1
+			martial = 0.5
+			winter_advantage = 1.5
+			winter_movement_speed = 0.05
 		}
 	}
 

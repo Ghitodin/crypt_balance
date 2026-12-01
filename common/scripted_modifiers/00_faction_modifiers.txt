@@ -1064,18 +1064,6 @@ common_faction_modifiers = {
 			is_ai = yes
 		}
 	}
-	modifier = { # Hard, high opinion of player
-		desc = "game_rule_base_value"
-		add = 10
-		has_game_rule = hard_difficulty
-		$FACTION_TARGET$ = {
-			is_ai = no
-		}
-		opinion = {
-			target = $FACTION_TARGET$
-			value > 25
-		}
-	}
 	modifier = { # Very Hard, high opinion of player
 		desc = "game_rule_base_value"
 		add = 75
@@ -1086,18 +1074,6 @@ common_faction_modifiers = {
 		opinion = {
 			target = $FACTION_TARGET$
 			value > 25
-		}
-	}
-	modifier = { # Hard, low opinion of player
-		desc = "game_rule_base_value"
-		add = 15
-		has_game_rule = hard_difficulty
-		$FACTION_TARGET$ = {
-			is_ai = no
-		}
-		opinion = {
-			target = $FACTION_TARGET$
-			value <= 25
 		}
 	}
 	modifier = { # Very Hard, low opinion of player

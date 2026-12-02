@@ -804,7 +804,7 @@ pb_walls_01 = {
 	province_modifier = {
 		building_slots_for_host_district = 1
 		additional_fort_level = 1
-		control_baseline_add = 16.75
+		control_baseline_add = 16.7
 		defender_holding_advantage = 2
 	}
 	province_culture_modifier = {
@@ -857,7 +857,7 @@ pb_walls_02 = {
 	province_modifier = {
 		building_slots_for_host_district = 2
 		additional_fort_level = 2
-		control_baseline_add = 26.75
+		control_baseline_add = 24.7
 		defender_holding_advantage = 3
 	}
 	province_culture_modifier = {
@@ -910,7 +910,7 @@ pb_walls_03 = {
 	province_modifier = {
 		building_slots_for_host_district = 3
 		additional_fort_level = 3
-		control_baseline_add = 31.75
+		control_baseline_add = 32.7
 		defender_holding_advantage = 4
 	}
 	province_culture_modifier = {
@@ -963,7 +963,7 @@ pb_walls_04 = {
 	province_modifier = {
 		building_slots_for_host_district = 4
 		additional_fort_level = 4
-		control_baseline_add = 41.75
+		control_baseline_add = 41.7
 		defender_holding_advantage = 6
 	}
 	province_culture_modifier = {

@@ -387,11 +387,7 @@ republic_government_free_city = {
 
 republic_government_defensive_obligation = {
 	display_mode = checkbox
-	is_shown = {
-		scope:liege ?= {
-			NOT = { government_has_flag = government_is_republic }
-		}
-	}
+	is_shown = { always = no }
 
 	obligation_levels = {
 		republic_government_defensive_obligation_none = {
@@ -402,45 +398,23 @@ republic_government_defensive_obligation = {
 			ai_subject_desire = 0
 			score = 0
 		}
+
+		# Keep the old level for saved contracts, with no active effects.
 		republic_government_defensive_obligation_enforced = {
 			position = { 1 0 }
-			is_valid = {
-				scope:subject = {
-					is_landed = yes
-					highest_held_title_tier >= tier_county
-					custom_tooltip = {
-						text = subject_title_is_free_city_desc
-						NOT = { subject_contract_has_flag = free_city_obligation }
-					}
-				}
-			}
-
+			is_valid = { always = no }
 			parent = republic_government_defensive_obligation_none
-			
+
 			ai_liege_desire = 0
 			ai_subject_desire = 0
-			score = -1
-
-			tax_factor = -0.2
-			subject_opinion = -10
-
-			liege_modifier = {
-				garrison_size = 0.1
-				additional_fort_level = 1
-			}
-			subject_modifier = {
-			}
+			score = 0
 		}
 	}
 }
 
 republic_government_war_aids = {
 	display_mode = checkbox
-	is_shown = {
-		scope:liege ?= {
-			NOT = { government_has_flag = government_is_republic }
-		}
-	}
+	is_shown = { always = no }
 
 	obligation_levels = {
 		republic_government_war_aids_none = {
@@ -451,46 +425,16 @@ republic_government_war_aids = {
 			ai_subject_desire = 0
 			score = 0
 		}
+
+		# Keep the old level for saved contracts, with no active effects.
 		republic_government_war_aids_enforced = {
 			position = { 1 0 }
-			is_valid = {
-				scope:subject = {
-					is_landed = yes
-					highest_held_title_tier >= tier_county
-					custom_tooltip = {
-						text = subject_title_is_free_city_desc
-						NOT = { subject_contract_has_flag = free_city_obligation }
-					}
-				}
-			}
-
+			is_valid = { always = no }
 			parent = republic_government_war_aids_none
-			
+
 			ai_liege_desire = 0
 			ai_subject_desire = 0
-			score = -1
-
-			tax_factor = {
-				value = 0
-				if = {
-					limit = {
-						scope:liege = {
-							is_at_war = yes
-							NOT = { is_at_war_with = scope:subject }
-						}
-					}
-					add = gdp_republic_government_war_aids_enforced_value
-				}
-				else = {
-					add = -1
-				}
-			}
-			subject_opinion = -10
-
-			liege_modifier = {
-			}
-			subject_modifier = {
-			}
+			score = 0
 		}
 	}
 }

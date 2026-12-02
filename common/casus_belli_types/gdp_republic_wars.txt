@@ -7,8 +7,7 @@
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
-		gdp_is_assembly_head_trigger = yes
-		gdp_is_trade_league_head_trigger = yes
+		always = no
 	}
 
 	# Greyed out below the cohesion threshold

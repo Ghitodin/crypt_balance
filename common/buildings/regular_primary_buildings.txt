@@ -800,7 +800,6 @@ pb_walls_01 = {
 		building_fortification_tribal_trigger = yes
 	}
 	cost_gold = district_tier_1_cost
-	levy = poor_building_levy_tier_1
 
 	province_modifier = {
 		building_slots_for_host_district = 1
@@ -854,7 +853,6 @@ pb_walls_01 = {
 pb_walls_02 = {
 	construction_time = district_tier_2_construction_time
 	cost_gold = district_tier_2_cost
-	levy = poor_building_levy_tier_2
 
 	province_modifier = {
 		building_slots_for_host_district = 2
@@ -908,7 +906,6 @@ pb_walls_02 = {
 pb_walls_03 = {
 	construction_time = district_tier_3_construction_time
 	cost_gold = district_tier_3_cost
-	levy = poor_building_levy_tier_3
 
 	province_modifier = {
 		building_slots_for_host_district = 3
@@ -962,7 +959,6 @@ pb_walls_03 = {
 pb_walls_04 = {
 	construction_time = district_tier_4_construction_time
 	cost_gold = district_tier_4_cost
-	levy = poor_building_levy_tier_4
 
 	province_modifier = {
 		building_slots_for_host_district = 4

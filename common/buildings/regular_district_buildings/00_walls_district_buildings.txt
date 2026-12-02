@@ -224,7 +224,7 @@ ramparts_2 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		fort_level = normal_building_fort_level_tier_2
+		fort_level = normal_building_fort_level_tier_1
 		hostile_raid_time = 0.1
 	}
 	market_modifier = {
@@ -268,7 +268,7 @@ ramparts_3 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		fort_level = normal_building_fort_level_tier_3
+		fort_level = normal_building_fort_level_tier_2
 		hostile_raid_time = 0.1
 	}
 	market_modifier = {
@@ -312,7 +312,7 @@ ramparts_4 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		fort_level = normal_building_fort_level_tier_4
+		fort_level = normal_building_fort_level_tier_2
 		hostile_raid_time = 0.1
 	}
 	market_modifier = {
@@ -355,7 +355,7 @@ ramparts_5 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		fort_level = normal_building_fort_level_tier_5
+		fort_level = normal_building_fort_level_tier_3
 		hostile_raid_time = 0.1
 	}
 	market_modifier = {
@@ -941,7 +941,7 @@ city_watch_5 = {
 }
 
 # Outer Walls
-# Gives: province: fort_level, hostile_raid_time
+# Gives: levy, max_garrison, province: hostile_raid_time
 # Needs: trade_good_stone -> province: stationed_archers_control_value_add
 outer_walls_1 = {
 	type_icon = "old_buildings/ramparts.dds"
@@ -949,12 +949,12 @@ outer_walls_1 = {
 	cost_gold = regular_building_cost_tier_1
 	construction_time = construction_time_6_months
 	max_garrison = poor_building_max_garrison_tier_1
+	levy = poor_building_levy_tier_1
 	can_construct = {
 	}
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		fort_level = normal_building_fort_level_tier_1
 		hostile_raid_time = 0.1
 	}
 	market_modifier = {
@@ -981,7 +981,7 @@ outer_walls_1 = {
 }
 
 # Outer Walls
-# Gives: province: fort_level, hostile_raid_time
+# Gives: levy, max_garrison, province: hostile_raid_time
 # Needs: trade_good_stone -> province: stationed_archers_control_value_add
 outer_walls_2 = {
 	next_building = outer_walls_3
@@ -989,6 +989,7 @@ outer_walls_2 = {
 	construction_time = construction_time_9_months
 	district_level_requirement = 2
 	max_garrison = poor_building_max_garrison_tier_2
+	levy = poor_building_levy_tier_2
 	can_construct = {
 	}
 	can_construct_potential = {
@@ -996,7 +997,6 @@ outer_walls_2 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		fort_level = normal_building_fort_level_tier_2
 		hostile_raid_time = 0.1
 	}
 	market_modifier = {
@@ -1025,7 +1025,7 @@ outer_walls_2 = {
 }
 
 # Outer Walls
-# Gives: province: fort_level, hostile_raid_time
+# Gives: levy, max_garrison, province: hostile_raid_time
 # Needs: trade_good_stone -> province: stationed_archers_control_value_add
 outer_walls_3 = {
 	next_building = outer_walls_4
@@ -1033,6 +1033,7 @@ outer_walls_3 = {
 	construction_time = construction_time_1_year
 	district_level_requirement = 3
 	max_garrison = poor_building_max_garrison_tier_3
+	levy = poor_building_levy_tier_3
 	can_construct = {
 	}
 	can_construct_potential = {
@@ -1040,7 +1041,6 @@ outer_walls_3 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		fort_level = normal_building_fort_level_tier_3
 		hostile_raid_time = 0.1
 	}
 	market_modifier = {
@@ -1069,7 +1069,7 @@ outer_walls_3 = {
 }
 
 # Outer Walls
-# Gives: province: fort_level, hostile_raid_time
+# Gives: levy, max_garrison, province: hostile_raid_time
 # Needs: trade_good_stone -> province: stationed_archers_control_value_add
 outer_walls_4 = {
 	next_building = outer_walls_5
@@ -1077,6 +1077,7 @@ outer_walls_4 = {
 	construction_time = construction_time_3_years
 	district_level_requirement = 4
 	max_garrison = poor_building_max_garrison_tier_4
+	levy = poor_building_levy_tier_4
 	can_construct = {
 	}
 	can_construct_potential = {
@@ -1084,7 +1085,6 @@ outer_walls_4 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		fort_level = normal_building_fort_level_tier_4
 		hostile_raid_time = 0.1
 	}
 	market_modifier = {
@@ -1113,13 +1113,14 @@ outer_walls_4 = {
 }
 
 # Outer Walls
-# Gives: province: fort_level, hostile_raid_time
+# Gives: levy, max_garrison, province: hostile_raid_time
 # Needs: trade_good_stone -> province: stationed_archers_control_value_add
 outer_walls_5 = {
 	cost_gold = regular_building_cost_tier_5
 	construction_time = construction_time_5_years
 	district_level_requirement = 4
 	max_garrison = poor_building_max_garrison_tier_5
+	levy = poor_building_levy_tier_5
 	can_construct = {
 	}
 	can_construct_potential = {
@@ -1127,7 +1128,6 @@ outer_walls_5 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		fort_level = normal_building_fort_level_tier_5
 		hostile_raid_time = 0.1
 	}
 	market_modifier = {

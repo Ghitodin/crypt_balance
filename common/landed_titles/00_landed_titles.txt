@@ -12091,6 +12091,7 @@ e_persia = {
 			color = { 35 125 255 }
 
 			capital = c_kirman # Kirman
+			market_capital = b_khabis
 
 			c_kirman = {
 				color = { 30 120 255 }

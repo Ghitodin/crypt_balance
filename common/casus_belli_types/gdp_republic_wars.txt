@@ -73,7 +73,7 @@
 				duchy = {
 					every_de_jure_county = {
 						limit = {
-							title_province = {
+							county_trade_post_province ?= {
 								exists = trade_post_district
 								trade_post_owner = {
 									OR = {
@@ -418,7 +418,7 @@ trade_league_monopoly_cb = {
 						}
 					}
 					title_province.barony.trade_market ?= {
-						trade_market_owner.county = scope:monopoly_cb_county
+						trade_market_capital.county = scope:monopoly_cb_county
 					}
 				}
 			}
@@ -858,7 +858,7 @@ trade_county_conquest_cb = {
 		}
 		scope:defender = {
 			any_sub_realm_county = {
-				title_province = {
+				county_trade_post_province ?= {
 					trigger_if = {
 						limit = {
 							exists = trade_post_district
@@ -920,7 +920,7 @@ trade_county_conquest_cb = {
 				duchy = {
 					every_de_jure_county = {
 						limit = {
-							title_province = {
+							county_trade_post_province ?= {
 								exists = trade_post_district
 								trade_post_owner = {
 									OR = {
@@ -947,7 +947,7 @@ trade_county_conquest_cb = {
 				is_neighbor_to_realm = root
 				is_coastal_county = yes
 			}
-			title_province = {
+			county_trade_post_province ?= {
 				exists = trade_post_district
 				trade_post_owner ?= {
 					OR = {

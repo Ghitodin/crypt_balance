@@ -195,6 +195,8 @@ royal_great_hall_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -401,6 +403,8 @@ royal_great_hall_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -607,6 +611,8 @@ royal_great_hall_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -813,6 +819,8 @@ royal_great_hall_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -1018,6 +1026,8 @@ royal_great_hall_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -1130,6 +1140,9 @@ royal_chapel_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -1250,6 +1263,9 @@ royal_chapel_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -1370,6 +1386,9 @@ royal_chapel_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -1490,6 +1509,9 @@ royal_chapel_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -1609,6 +1631,9 @@ royal_chapel_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -1736,6 +1761,9 @@ knights_stables_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_horses INPUTS = 3 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_leather INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = royal_elephant_stables }
 		ai_regular_new_building_modifier = yes
@@ -1875,6 +1903,9 @@ knights_stables_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_horses INPUTS = 3 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_leather INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = royal_elephant_stables }
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
@@ -2014,6 +2045,9 @@ knights_stables_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_horses INPUTS = 3 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_leather INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = royal_elephant_stables }
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
@@ -2153,6 +2187,9 @@ knights_stables_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_horses INPUTS = 3 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_leather INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = royal_elephant_stables }
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
@@ -2291,6 +2328,9 @@ knights_stables_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_horses INPUTS = 3 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_leather INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = royal_elephant_stables }
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
@@ -2452,6 +2492,8 @@ royal_knights_hall_1 = {
 
 	ai_value = {
 		base = 10.5
+		ai_urban_input_modifier = { GOOD = trade_good_horses INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 2 }
 		ai_knights_context_modifier = yes
 		directive_to_build_military_modifier = yes
 		ai_general_building_modifier = yes
@@ -2627,6 +2669,8 @@ royal_knights_hall_2 = {
 
 	ai_value = {
 		base = 10.5
+		ai_urban_input_modifier = { GOOD = trade_good_horses INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 2 }
 		ai_knights_context_modifier = yes
 		directive_to_build_military_modifier = yes
 		ai_general_building_modifier = yes
@@ -2802,6 +2846,8 @@ royal_knights_hall_3 = {
 
 	ai_value = {
 		base = 10.5
+		ai_urban_input_modifier = { GOOD = trade_good_horses INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 2 }
 		ai_knights_context_modifier = yes
 		directive_to_build_military_modifier = yes
 		ai_general_building_modifier = yes
@@ -2977,6 +3023,8 @@ royal_knights_hall_4 = {
 
 	ai_value = {
 		base = 10.5
+		ai_urban_input_modifier = { GOOD = trade_good_horses INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 2 }
 		ai_knights_context_modifier = yes
 		directive_to_build_military_modifier = yes
 		ai_general_building_modifier = yes
@@ -3151,6 +3199,8 @@ royal_knights_hall_5 = {
 
 	ai_value = {
 		base = 10.5
+		ai_urban_input_modifier = { GOOD = trade_good_horses INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_iron INPUTS = 2 }
 		ai_knights_context_modifier = yes
 		directive_to_build_military_modifier = yes
 		ai_general_building_modifier = yes
@@ -3225,6 +3275,8 @@ royal_court_workshops_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -3300,6 +3352,8 @@ royal_court_workshops_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -3375,6 +3429,8 @@ royal_court_workshops_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -3450,6 +3506,8 @@ royal_court_workshops_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -3524,6 +3582,8 @@ royal_court_workshops_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -3611,6 +3671,7 @@ royal_wardrobe_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 1 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -3702,6 +3763,7 @@ royal_wardrobe_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 1 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -3793,6 +3855,7 @@ royal_wardrobe_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 1 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -3884,6 +3947,7 @@ royal_wardrobe_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 1 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -3974,6 +4038,7 @@ royal_wardrobe_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 1 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -4067,6 +4132,8 @@ royal_mausoleum_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -4164,6 +4231,8 @@ royal_mausoleum_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -4261,6 +4330,8 @@ royal_mausoleum_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -4358,6 +4429,8 @@ royal_mausoleum_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -4454,6 +4527,8 @@ royal_mausoleum_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -4559,6 +4634,9 @@ royal_palace_library_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_gold INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -4672,6 +4750,9 @@ royal_palace_library_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_gold INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -4785,6 +4866,9 @@ royal_palace_library_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_gold INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -4898,6 +4982,9 @@ royal_palace_library_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_gold INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -5010,6 +5097,9 @@ royal_palace_library_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_gold INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -5194,6 +5284,7 @@ ambassadorial_residences_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -5386,6 +5477,7 @@ ambassadorial_residences_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -5578,6 +5670,7 @@ ambassadorial_residences_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -5770,6 +5863,7 @@ ambassadorial_residences_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -5961,6 +6055,7 @@ ambassadorial_residences_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -6153,6 +6248,8 @@ royal_inner_court_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -6353,6 +6450,8 @@ royal_inner_court_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -6553,6 +6652,8 @@ royal_inner_court_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -6753,6 +6854,8 @@ royal_inner_court_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -6952,6 +7055,8 @@ royal_inner_court_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -7022,6 +7127,7 @@ banner_halls_1 = {
 
 	ai_value = {
 		base = 10.5
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
 		ai_knights_context_modifier = yes
 		directive_to_build_military_modifier = yes
 		ai_general_building_modifier = yes
@@ -7099,6 +7205,7 @@ banner_halls_2 = {
 
 	ai_value = {
 		base = 10.5
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
 		ai_knights_context_modifier = yes
 		directive_to_build_military_modifier = yes
 		ai_general_building_modifier = yes
@@ -7176,6 +7283,7 @@ banner_halls_3 = {
 
 	ai_value = {
 		base = 10.5
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
 		ai_knights_context_modifier = yes
 		directive_to_build_military_modifier = yes
 		ai_general_building_modifier = yes
@@ -7253,6 +7361,7 @@ banner_halls_4 = {
 
 	ai_value = {
 		base = 10.5
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
 		ai_knights_context_modifier = yes
 		directive_to_build_military_modifier = yes
 		ai_general_building_modifier = yes
@@ -7329,6 +7438,7 @@ banner_halls_5 = {
 
 	ai_value = {
 		base = 10.5
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 1 }
 		ai_knights_context_modifier = yes
 		directive_to_build_military_modifier = yes
 		ai_general_building_modifier = yes

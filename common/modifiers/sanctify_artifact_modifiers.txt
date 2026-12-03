@@ -1,0 +1,4 @@
+﻿sanctified_artifact_modifier = {
+	icon = piety_positive
+	monthly_piety = 0.1
+}

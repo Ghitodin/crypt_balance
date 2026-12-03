@@ -433,7 +433,7 @@ castle_01 = {
 	cost_gold = main_building_tier_1_cost
 	next_building = castle_02
 
-	levy = normal_building_levy_tier_2
+	levy = 175
 	max_garrison = normal_building_max_garrison_tier_1
 	garrison_reinforcement_factor = building_garrison_reinforcement_factor_tier_2
 	market_rite_modifier = {
@@ -1993,7 +1993,7 @@ castle_02 = {
 
 	next_building = castle_03
 
-	levy = normal_building_levy_tier_4
+	levy = 275
 	max_garrison = normal_building_max_garrison_tier_3
 	garrison_reinforcement_factor = building_garrison_reinforcement_factor_tier_4
 
@@ -3516,7 +3516,7 @@ castle_03 = {
 
 	next_building = castle_04
 
-	levy = normal_building_levy_tier_6
+	levy = 400
 	max_garrison = normal_building_max_garrison_tier_5
 	garrison_reinforcement_factor = building_garrison_reinforcement_factor_tier_6
 
@@ -5024,7 +5024,7 @@ castle_04 = {
 
 	cost_gold = main_building_tier_4_cost
 
-	levy = normal_building_levy_tier_8
+	levy = 535
 	max_garrison = normal_building_max_garrison_tier_7
 	garrison_reinforcement_factor = building_garrison_reinforcement_factor_tier_8
 

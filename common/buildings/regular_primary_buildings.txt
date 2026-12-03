@@ -1022,7 +1022,7 @@ pb_military_01 = {
 		building_recruitment_tribal_trigger = yes
 	}
 	cost_gold = district_tier_1_cost
-	levy = normal_building_levy_tier_1
+	levy = 50
 
 	is_enabled = {
 		is_county_capital = yes
@@ -1088,7 +1088,7 @@ pb_military_01 = {
 pb_military_02 = {
 	construction_time = district_tier_2_construction_time
 	cost_gold = district_tier_2_cost
-	levy = normal_building_levy_tier_2
+	levy = 75
 
 	is_enabled = {
 		is_county_capital = yes
@@ -1159,7 +1159,7 @@ pb_military_02 = {
 pb_military_03 = {
 	construction_time = district_tier_3_construction_time
 	cost_gold = district_tier_3_cost
-	levy = normal_building_levy_tier_3
+	levy = 100
 
 	is_enabled = {
 		is_county_capital = yes
@@ -1230,7 +1230,7 @@ pb_military_03 = {
 pb_military_04 = {
 	construction_time = district_tier_4_construction_time
 	cost_gold = district_tier_4_cost
-	levy = normal_building_levy_tier_4
+	levy = 125
 
 	is_enabled = {
 		is_county_capital = yes

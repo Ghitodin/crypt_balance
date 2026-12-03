@@ -225,7 +225,7 @@ ramparts_2 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		fort_level = normal_building_fort_level_tier_1
+		fort_level = normal_building_fort_level_tier_2
 		hostile_raid_time = 0.1
 	}
 	market_modifier = {
@@ -270,7 +270,7 @@ ramparts_3 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		fort_level = normal_building_fort_level_tier_2
+		fort_level = normal_building_fort_level_tier_3
 		hostile_raid_time = 0.1
 	}
 	market_modifier = {
@@ -315,7 +315,7 @@ ramparts_4 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		fort_level = normal_building_fort_level_tier_2
+		fort_level = normal_building_fort_level_tier_4
 		hostile_raid_time = 0.1
 	}
 	market_modifier = {
@@ -359,7 +359,7 @@ ramparts_5 = {
 	can_construct_showing_failures_only = {
 	}
 	province_modifier = {
-		fort_level = normal_building_fort_level_tier_3
+		fort_level = normal_building_fort_level_tier_5
 		hostile_raid_time = 0.1
 	}
 	market_modifier = {

@@ -378,6 +378,7 @@ hard_difficulty = {
 	knight_effectiveness_mult = 0.25 # THE MOD
 	men_at_arms_cap = 1 # THE MOD
 	men_at_arms_limit = 1 # THE MOD
+	domain_limit = 1 # THE MOD
 }
 
 hard_difficulty_player = {

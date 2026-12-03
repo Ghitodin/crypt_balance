@@ -683,6 +683,17 @@ pb_border_forts_01 = {
 		ai_general_building_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_new_district_modifier = yes
+		modifier = {
+			factor = 0.5
+			is_county_capital = yes
+			duchy.title_capital_county ?= county
+			scope:holder = {
+				OR = {
+					government_has_flag = government_is_feudal
+					government_has_flag = government_is_clan
+				}
+			}
+		}
 	}
 }
 
@@ -1082,6 +1093,17 @@ pb_military_01 = {
 		ai_general_building_modifier = yes
 		ai_military_district_modifier = yes
 		ai_regular_new_district_modifier = yes
+		modifier = {
+			factor = 1.5
+			is_county_capital = yes
+			duchy.title_capital_county ?= county
+			scope:holder = {
+				OR = {
+					government_has_flag = government_is_feudal
+					government_has_flag = government_is_clan
+				}
+			}
+		}
 	}
 }
 
@@ -4620,6 +4642,17 @@ pb_urban_housing_01 = {
 			}
 		}
 		ai_regular_new_district_modifier = yes
+		modifier = {
+			factor = 2
+			is_county_capital = yes
+			duchy.title_capital_county ?= county
+			scope:holder = {
+				OR = {
+					government_has_flag = government_is_feudal
+					government_has_flag = government_is_clan
+				}
+			}
+		}
 	}
 }
 

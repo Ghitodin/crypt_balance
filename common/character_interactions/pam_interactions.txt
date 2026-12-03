@@ -5365,7 +5365,15 @@ request_court_chaplain_cardinalate_interaction = {
 				}
 				custom_tooltip = {
 					text = request_court_chaplain_cardinalate_becomes_clerical_puppet_tt
-					scope:actor = { if = { limit = { scope:new_cardinal = { is_councillor_of = scope:actor } } fire_councillor = scope:new_cardinal } }
+					scope:actor = {
+						if = {
+							limit = {
+								cp:councillor_court_chaplain ?= scope:new_cardinal
+								exists = scope:new_cardinal.clerical_elector_title
+							}
+							always_fire_councillor = scope:new_cardinal
+						}
+					}
 					scope:new_cardinal = {
 						pam_make_clerical_ruler_puppet_effect = { PUPPETEER = scope:actor }
 					}
@@ -5374,7 +5382,15 @@ request_court_chaplain_cardinalate_interaction = {
 			else = {
 				custom_tooltip = {
 					text = request_court_chaplain_cardinalate_leaves_council_tt
-					scope:actor = { if = { limit = { scope:new_cardinal = { is_councillor_of = scope:actor } } fire_councillor = scope:new_cardinal } }
+					scope:actor = {
+						if = {
+							limit = {
+								cp:councillor_court_chaplain ?= scope:new_cardinal
+								exists = scope:new_cardinal.clerical_elector_title
+							}
+							always_fire_councillor = scope:new_cardinal
+						}
+					}
 				}
 			}
 			scope:new_cardinal = {

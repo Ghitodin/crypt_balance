@@ -616,9 +616,41 @@ standard_feast_cooldown_time = {
 min_feast_event_spacing = 10
 max_feast_event_spacing = 15
 
+# Existing feast and pilgrimage prices apply the era scale after this value.
+feast_and_pilgrimage_base_cost = {
+	value = standard_activity_base_gold_cost
+	multiply = 2
+	if = {
+		limit = { culture ?= { has_cultural_era_or_later = culture_era_early_medieval } }
+		if = {
+			limit = { primary_title.tier = tier_kingdom }
+			divide = 120
+			if = {
+				limit = { culture = { has_cultural_era_or_later = culture_era_high_medieval } }
+				multiply = 250
+			}
+			else = {
+				multiply = 200
+				divide = activity_cost_scale_by_era
+			}
+		}
+		else_if = {
+			limit = { primary_title.tier = tier_empire }
+			divide = 160
+			if = {
+				limit = { culture = { has_cultural_era_or_later = culture_era_high_medieval } }
+				multiply = 300
+			}
+			else = {
+				multiply = 250
+				divide = activity_cost_scale_by_era
+			}
+		}
+	}
+}
+
 feast_activity_cost = {
-	value = 0
-	add = { value = standard_activity_base_gold_cost multiply = 2 }
+	value = feast_and_pilgrimage_base_cost
 	if = {
 		limit = {
 			culture = {
@@ -770,8 +802,7 @@ feast_opinion_mediocre_food_value = {
 ### END FEASTS
 
 pilgrimage_base_cost = {
-	value = 0
-	add = { value = standard_activity_base_gold_cost multiply = 2 }
+	value = feast_and_pilgrimage_base_cost
 }
 
 # Activities charge standard_activity_base_gold_cost; this prices decision, event and refund costs

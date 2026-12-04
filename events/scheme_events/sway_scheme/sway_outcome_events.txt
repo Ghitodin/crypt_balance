@@ -161,14 +161,14 @@ sway_outcome.1001 = {
 							add_opinion = {
 								target = scope:owner
 								modifier = scheme_sway_and_compelled_to_submit_opinion
-								opinion = 50
+								opinion = 30
 							}
 						}
 						else = {
 							add_opinion = {
 								target = scope:owner
 								modifier = scheme_sway_opinion
-								opinion = 50
+								opinion = 30
 							}
 						}
 						scope:owner = {
@@ -312,14 +312,14 @@ sway_outcome.1002 = {
 							add_opinion = {
 								target = scope:owner
 								modifier = scheme_sway_and_compelled_to_submit_opinion
-								opinion = 50
+								opinion = 30
 							}
 						}
 						else = {
 							add_opinion = {
 								target = scope:owner
 								modifier = scheme_sway_opinion
-								opinion = 50
+								opinion = 30
 							}
 						}
 						scope:owner = {

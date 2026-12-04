@@ -4,8 +4,7 @@
 scheme_sway_opinion = {
 	monthly_change = 0.11
 	decaying = yes
-	max = 30
-	stacking = yes
+	stacking = no
 }
 
 # Misunderstandings

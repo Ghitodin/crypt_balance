@@ -922,6 +922,7 @@ province_size_level_3 = {
 	epidemic_resistance = -4
 	popular_opinion_add = -7
 	control_baseline_add = -10
+	prosperity_growth_factor = -0.1
 }
 
 province_size_level_4 = {
@@ -938,6 +939,7 @@ province_size_level_4 = {
 	epidemic_resistance = -6
 	popular_opinion_add = -10
 	control_baseline_add = -15
+	prosperity_growth_factor = -0.2
 }
 
 province_size_level_5 = {
@@ -954,6 +956,7 @@ province_size_level_5 = {
 	epidemic_resistance = -8
 	popular_opinion_add = -13
 	control_baseline_add = -20
+	prosperity_growth_factor = -0.3
 }
 
 province_size_level_6 = {
@@ -970,6 +973,7 @@ province_size_level_6 = {
 	epidemic_resistance = -10
 	popular_opinion_add = -16
 	control_baseline_add = -28
+	prosperity_growth_factor = -0.4
 }
 
 province_size_level_7 = {
@@ -986,6 +990,7 @@ province_size_level_7 = {
 	epidemic_resistance = -12
 	popular_opinion_add = -19
 	control_baseline_add = -35
+	prosperity_growth_factor = -0.5
 }
 
 province_size_level_8 = {
@@ -1002,6 +1007,7 @@ province_size_level_8 = {
 	epidemic_resistance = -14
 	popular_opinion_add = -22
 	control_baseline_add = -45
+	prosperity_growth_factor = -0.6
 }
 
 province_size_level_9 = {
@@ -1018,6 +1024,7 @@ province_size_level_9 = {
 	epidemic_resistance = -16
 	popular_opinion_add = -24
 	control_baseline_add = -58
+	prosperity_growth_factor = -0.7
 }
 
 province_size_level_10 = {
@@ -1035,6 +1042,7 @@ province_size_level_10 = {
 	epidemic_resistance = -20
 	popular_opinion_add = -26
 	control_baseline_add = -68
+	prosperity_growth_factor = -0.8
 }
 
 popular_opinion_level_0 = { #Hated

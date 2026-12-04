@@ -15,6 +15,7 @@
 	}
 
 	can_start_showing_failures_only = {
+		is_ai = yes
 		NOT = { is_activity_type_on_cooldown = activity_tour }
 		highest_held_title_tier >= tier_duchy
 		is_available = yes

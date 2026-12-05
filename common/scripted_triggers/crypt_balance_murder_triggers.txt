@@ -1,0 +1,105 @@
+# Root: the AI scheme owner.
+crypt_balance_ai_murder_self_interest_trigger = {
+	OR = {
+		ai_honor < 0
+		ai_compassion <= low_negative_ai_value
+	}
+	OR = {
+		ai_greed >= medium_positive_ai_value
+		has_trait = ambitious
+	}
+}
+
+# Scope: the prospective target of the AI scheme owner (root).
+crypt_balance_ai_has_murder_motive_trigger = {
+	OR = {
+		AND = {
+			root = { crypt_balance_ai_murder_self_interest_trigger = yes }
+			crypt_balance_murder_target_blocks_succession_trigger = yes
+		}
+		AND = {
+			root = {
+				ai_vengefulness >= medium_positive_ai_value
+				OR = {
+					ai_honor <= 0
+					ai_compassion <= low_negative_ai_value
+				}
+			}
+			OR = {
+				has_relation_rival = root
+				exposed_cheating_on_spouse_trigger = { SPOUSE = root }
+			}
+		}
+	}
+}
+
+crypt_balance_ai_overrides_murder_opinion_trigger = {
+	root = {
+		opinion = { target = prev value > 0 }
+	}
+	crypt_balance_ai_has_murder_motive_trigger = yes
+}
+
+crypt_balance_murder_target_blocks_succession_trigger = {
+	OR = {
+		any_held_title = {
+			tier >= root.highest_held_title_tier
+			place_in_line_of_succession = { target = root value <= 3 }
+		}
+		any_heir_title = {
+			holder != root
+			tier >= root.highest_held_title_tier
+			place_in_line_of_succession = { target = root value <= 3 }
+		}
+	}
+}
+
+# Run the standard scan, then include succession targets for ruthless rulers even at positive opinion.
+crypt_balance_build_murder_targets_trigger = {
+	build_murder_targets_trigger = yes
+	trigger_if = {
+		limit = { crypt_balance_ai_murder_self_interest_trigger = yes }
+		any_heir_title = {
+			count = all
+			trigger_if = {
+				limit = { tier >= root.highest_held_title_tier }
+				crypt_balance_add_murder_targets_from_title_trigger = yes
+			}
+		}
+		any_pretender_title = {
+			count = all
+			trigger_if = {
+				limit = { tier >= root.highest_held_title_tier }
+				crypt_balance_add_murder_targets_from_title_trigger = yes
+			}
+		}
+	}
+}
+
+crypt_balance_add_murder_targets_from_title_trigger = {
+	trigger_if = {
+		limit = { exists = holder }
+		holder = { crypt_balance_add_murder_target_trigger = yes }
+	}
+	trigger_if = {
+		limit = { exists = current_heir }
+		current_heir = { crypt_balance_add_murder_target_trigger = yes }
+	}
+}
+
+crypt_balance_add_murder_target_trigger = {
+	trigger_if = {
+		limit = {
+			this != root
+			NOR = {
+				is_in_list = murder_targets
+				has_opinion_modifier = { modifier = received_title_county target = root }
+				has_opinion_modifier = { modifier = received_title_duchy target = root }
+				has_opinion_modifier = { modifier = received_title_kingdom target = root }
+				has_opinion_modifier = { modifier = received_title_empire target = root }
+			}
+			crypt_balance_murder_target_blocks_succession_trigger = yes
+		}
+		add_to_temporary_list = murder_targets
+	}
+}

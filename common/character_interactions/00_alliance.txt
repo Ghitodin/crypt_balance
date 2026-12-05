@@ -750,7 +750,7 @@
 		}
 
 		modifier = {
-			add = -30
+			add = -100
 			scope:target.casus_belli.primary_attacker = scope:actor
 			exists = scope:recipient.dynasty
 			scope:target.casus_belli.primary_defender = { dynasty ?= scope:recipient.dynasty }

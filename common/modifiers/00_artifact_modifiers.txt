@@ -20,8 +20,8 @@ artifact_prowess_no_decorations_medium_tier_modifier = { prowess_no_portrait = 2
 artifact_prowess_no_decorations_high_tier_modifier = { prowess_no_portrait = 3 } # Bonus prowess given to weapons with no decorations. Independent from the other prowess modifiers so we can balance it separately.
 
 # Combat-related Modifiers
-artifact_knight_limit_1_modifier = { knight_limit = 1 }
-artifact_knight_limit_2_modifier = { knight_limit = 1 }
+artifact_knight_limit_1_modifier = { }
+artifact_knight_limit_2_modifier = { }
 #artifact_knight_limit_3_modifier = { knight_limit = 3 }
 #artifact_knight_limit_4_modifier = { knight_limit = 4 }
 
@@ -1055,7 +1055,6 @@ artifact_fake_papal_tiara_modifier = {
 	icon = prestige_positive
 	monthly_piety = -0.2
 	knight_effectiveness_mult = 0.1
-	knight_limit = 1
 	clergy_opinion = -3 # THE MOD
 }
 

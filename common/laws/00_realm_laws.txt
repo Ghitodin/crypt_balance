@@ -31,14 +31,6 @@
 crown_authority_0 = {
 	law_group_type = crown_authority
 	index = 0
-
-	modifier = {
-		belligerent_opinion = -10
-		barons_and_minor_landholders_opinion = 10
-		glory_hound_opinion = 5
-		parochial_opinion = 5
-		courtly_opinion = 5
-	}
 	flag = uses_crown_authority
 	flag = authority_level_0
 	flag = has_requirement_for_authority_level
@@ -67,12 +59,7 @@ crown_authority_1 = {
 	index = 1
 
 	modifier = {
-		belligerent_opinion = 5
-		barons_and_minor_landholders_opinion = -30
-		glory_hound_opinion = -15
-		parochial_opinion = -15
-		courtly_opinion = -5
-		minority_opinion = -10
+		direct_vassal_opinion = -10
 	}
 	flag = title_revocation_allowed
 	flag = vassal_retraction_allowed
@@ -152,13 +139,7 @@ crown_authority_2 = {
 	index = 2
 
 	modifier = {
-		belligerent_opinion = 10
-		barons_and_minor_landholders_opinion = -10
-		glory_hound_opinion = -10
-		parochial_opinion = -10
-		courtly_opinion = -5
-		zealot_opinion = -10
-		minority_opinion = -10
+		direct_vassal_opinion = -12
 		vassal_tax_contribution_mult = 0.1
 		vassal_levy_contribution_mult = 0.1
 	}
@@ -242,13 +223,7 @@ crown_authority_3 = {
 	index = 3
 
 	modifier = {
-		belligerent_opinion = 15
-		barons_and_minor_landholders_opinion = -20
-		glory_hound_opinion = -25
-		parochial_opinion = -25
-		courtly_opinion = -20
-		zealot_opinion = -20
-		minority_opinion = -30
+		direct_vassal_opinion = -13
 		vassal_tax_contribution_mult = 0.05
 		vassal_levy_contribution_mult = 0.05
 	}

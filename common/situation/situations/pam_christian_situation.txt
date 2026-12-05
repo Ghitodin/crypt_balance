@@ -1466,19 +1466,6 @@ the_christian_church = {
 			on_start = {
 				the_christian_church_fire_event_for_participant_players_effect = { EVENT = pam_the_christian_church.0056 }
 				pam_tenet_popularity_situation_crusade_phase_start_effect = yes
-				religion:christianity_religion = {
-					every_faith = {
-						limit = { has_variable = variable_ghw_cooldown }
-						remove_variable = variable_ghw_cooldown
-						religious_head ?= {
-							remove_decision_cooldown = pick_crusade_target_decision
-							if = {
-								limit = { has_variable = enact_a_bull_crusade_cooldown }
-								remove_variable = enact_a_bull_crusade_cooldown
-							}
-						}
-					}
-				}
 				pam_refire_great_schism_catalyst_effect = yes
 			}
 

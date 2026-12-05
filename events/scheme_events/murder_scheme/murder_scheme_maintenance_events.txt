@@ -204,7 +204,7 @@ murder_scheme_maintenance.1 = {
 					trigger = { crypt_balance_ai_overrides_murder_opinion_trigger = yes }
 					who = root
 					opinion_target = this
-					multiplier = -0.25
+					multiplier = -0.5
 				}
 				modifier = {
 					add = 30

@@ -622,7 +622,7 @@
 		base = -20
 
 		modifier = {
-			add = 30
+			add = 40
 			scope:actor = { is_ai = yes }
 			desc = CRYPT_BALANCE_WAR_CALL_AI_CALLER_REASON
 		}
@@ -718,18 +718,9 @@
 		}
 
 		opinion_modifier = {
-			trigger = { NOT = { scope:target.casus_belli.primary_attacker = scope:actor } }
 			who = scope:recipient
 			opinion_target = scope:actor
 			multiplier = 1.0
-			desc = AI_OPINION_REASON
-		}
-
-		opinion_modifier = {
-			trigger = { scope:target.casus_belli.primary_attacker = scope:actor }
-			who = scope:recipient
-			opinion_target = scope:actor
-			multiplier = 0.5
 			desc = AI_OPINION_REASON
 		}
 

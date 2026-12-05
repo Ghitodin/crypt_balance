@@ -181,6 +181,7 @@ gaelic_elective_succession_law = {
 		highest_held_title_tier >= tier_duchy
 	}
 	can_pass = {
+		is_ai = no
 		can_change_title_law_trigger = yes
 		custom_description = {
 			OR = {
@@ -189,6 +190,9 @@ gaelic_elective_succession_law = {
 			}
 			text = succession_laws_must_have_valid_tanistry_culture
 		}
+	}
+	ai_will_do = {
+		value = -1000
 	}
 	can_title_have = {
 		crypt_balance_mandatory_feudal_elective_title_trigger = no

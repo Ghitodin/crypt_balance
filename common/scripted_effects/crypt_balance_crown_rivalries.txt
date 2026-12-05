@@ -13,6 +13,21 @@ crypt_balance_resolve_claimant_faction_titles_effect = {
 	}
 }
 
+# The popular revolt outcome also runs when the ruler accepts the ultimatum.
+crypt_balance_resolve_populist_titles_effect = {
+	if = {
+		limit = { exists = scope:crypt_balance_faction_war_victory }
+		$RECIPIENT$ = { add_character_flag = crypt_balance_installing_populist_by_war }
+	}
+
+	resolve_title_and_vassal_change = $CHANGE$
+
+	if = {
+		limit = { exists = scope:crypt_balance_faction_war_victory }
+		$RECIPIENT$ = { remove_character_flag = crypt_balance_installing_populist_by_war }
+	}
+}
+
 crypt_balance_set_crown_rival_effect = {
 	if = {
 		limit = {

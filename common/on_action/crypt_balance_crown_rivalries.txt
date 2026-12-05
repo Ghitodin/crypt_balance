@@ -12,6 +12,13 @@ crypt_balance_crown_taken_in_war = {
 		scope:title = { tier = tier_kingdom }
 		OR = {
 			scope:transfer_type = flag:conquest_claim
+			scope:transfer_type = flag:conquest
+			scope:transfer_type = flag:conquest_holy_war
+			scope:transfer_type = flag:usurped
+			AND = {
+				scope:transfer_type = flag:conquest_populist
+				has_character_flag = crypt_balance_installing_populist_by_war
+			}
 			AND = {
 				scope:transfer_type = flag:faction_demand
 				has_character_flag = crypt_balance_installing_claimant_by_war

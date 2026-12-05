@@ -105,6 +105,9 @@ saxon_elective_succession_law = {
 		can_change_title_law_trigger = yes
 		culture = { has_cultural_parameter = witenagemot_succession_enabled }
 	}
+	ai_will_do = {
+		value = -1000
+	}
 	can_title_have = {
 		crypt_balance_mandatory_feudal_elective_title_trigger = no
 		can_title_have_law_general_trigger = yes
@@ -138,8 +141,12 @@ scandinavian_elective_succession_law = {
 		highest_held_title_tier >= tier_duchy
 	}
 	can_pass = {
+		is_ai = no
 		can_change_title_law_trigger = yes
 		culture = { has_cultural_parameter = scandinavian_elective_enabled }
+	}
+	ai_will_do = {
+		value = -1000
 	}
 	can_title_have = {
 		crypt_balance_mandatory_feudal_elective_title_trigger = no

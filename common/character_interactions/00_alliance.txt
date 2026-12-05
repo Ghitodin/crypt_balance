@@ -575,6 +575,7 @@
 	}
 
 	auto_accept = {
+		scope:target.casus_belli.primary_defender = scope:actor
 		OR = {
 			# Always accept a call from a Spouse
 			custom_description = {
@@ -618,7 +619,13 @@
 	}
 
 	ai_accept = {
-		base = 20
+		base = -20
+
+		modifier = {
+			add = 30
+			scope:actor = { is_ai = yes }
+			desc = CRYPT_BALANCE_WAR_CALL_AI_CALLER_REASON
+		}
 
 		modifier = {  # Conquerors do not help anyone but themselves
 			add = -1000
@@ -710,11 +717,53 @@
 			desc = WONT_FIGHT_OBEDIENT_REASON
 		}
 
-		opinion_modifier = { # Opinion Factor
+		opinion_modifier = {
+			trigger = { NOT = { scope:target.casus_belli.primary_attacker = scope:actor } }
 			who = scope:recipient
 			opinion_target = scope:actor
 			multiplier = 1.0
 			desc = AI_OPINION_REASON
+		}
+
+		opinion_modifier = {
+			trigger = { scope:target.casus_belli.primary_attacker = scope:actor }
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+			desc = AI_OPINION_REASON
+		}
+
+		opinion_modifier = {
+			trigger = { scope:target.casus_belli.primary_attacker = scope:actor }
+			who = scope:recipient
+			opinion_target = scope:target.casus_belli.primary_defender
+			multiplier = -1.0
+			desc = AI_OPINION_REASON
+		}
+
+		modifier = {
+			add = -30
+			scope:recipient = {
+				any_targeting_faction = { faction_power >= faction_power_threshold }
+			}
+			desc = CRYPT_BALANCE_WAR_CALL_STRONG_FACTION_REASON
+		}
+
+		modifier = {
+			add = -30
+			scope:target.casus_belli.primary_attacker = scope:actor
+			exists = scope:recipient.dynasty
+			scope:target.casus_belli.primary_defender = { dynasty ?= scope:recipient.dynasty }
+			NOT = { scope:actor.dynasty ?= scope:recipient.dynasty }
+			desc = CRYPT_BALANCE_WAR_CALL_AGAINST_DYNASTY_REASON
+		}
+
+		modifier = {
+			add = -30
+			scope:target.casus_belli.primary_defender = scope:actor
+			exists = scope:recipient.dynasty
+			scope:target.casus_belli.primary_attacker = { dynasty ?= scope:recipient.dynasty }
+			desc = CRYPT_BALANCE_WAR_CALL_AGAINST_DYNASTY_REASON
 		}
 
 		# Honor factor

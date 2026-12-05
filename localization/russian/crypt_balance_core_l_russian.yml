@@ -120,3 +120,6 @@
  crypt_balance_settlement_prosperity_level_100: "Процветание графства"
  crypt_balance_fill_vacant_chaplain_interaction: "Мне нужен новый [actor.GetCouncillorPosition( 'councillor_court_chaplain' ).GetPositionName]"
  crypt_balance_fill_vacant_chaplain_interaction_desc: "Бесплатно заполнить вакантное место в совете. Если среди придворных нет подходящего кандидата, ко двору присоединится новый священнослужитель."
+ CRYPT_BALANCE_WAR_CALL_STRONG_FACTION_REASON: "Сильная фракция против союзника: $VALUE|=+0$"
+ CRYPT_BALANCE_WAR_CALL_AGAINST_DYNASTY_REASON: "Война против члена династии союзника: $VALUE|=+0$"
+ CRYPT_BALANCE_WAR_CALL_AI_CALLER_REASON: "Призыв от правителя под управлением ИИ: $VALUE|=+0$"

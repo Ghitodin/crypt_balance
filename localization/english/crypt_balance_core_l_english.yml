@@ -120,3 +120,6 @@
  crypt_balance_settlement_prosperity_level_100: "County Prosperity"
  crypt_balance_fill_vacant_chaplain_interaction: "I Need a New [actor.GetCouncillorPosition( 'councillor_court_chaplain' ).GetPositionName]"
  crypt_balance_fill_vacant_chaplain_interaction_desc: "Fill the vacant council seat for free. If no courtier is eligible, a new cleric will join your court."
+ CRYPT_BALANCE_WAR_CALL_STRONG_FACTION_REASON: "Strong faction against the ally: $VALUE|=+0$"
+ CRYPT_BALANCE_WAR_CALL_AGAINST_DYNASTY_REASON: "War against a member of the ally's dynasty: $VALUE|=+0$"
+ CRYPT_BALANCE_WAR_CALL_AI_CALLER_REASON: "Call from an AI ruler: $VALUE|=+0$"

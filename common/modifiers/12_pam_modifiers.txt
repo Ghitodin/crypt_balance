@@ -1161,7 +1161,6 @@ pam_holy_myron_vessel_potent_modifier = {
 pam_chrismated_artifact_modifier = {
 	icon = piety_positive
 	monthly_piety = 0.25
-	zealot_opinion = 5
 }
 
 # Applied to the regnal artifact when the Holy Myron is spent during an anointment coronation.

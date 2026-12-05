@@ -247,12 +247,12 @@ artifact_court_grandeur_baseline_add_6_modifier = { court_grandeur_baseline_add 
 
 artifact_dynasty_opinion_1_modifier = { dynasty_opinion = 1 }
 artifact_dynasty_opinion_2_modifier = { dynasty_opinion = 1 }
-artifact_dynasty_opinion_3_modifier = { dynasty_opinion = 2 }
-artifact_dynasty_opinion_4_modifier = { dynasty_opinion = 2 }
-artifact_dynasty_opinion_5_modifier = { dynasty_opinion = 3 }
-artifact_dynasty_opinion_6_modifier = { dynasty_opinion = 3 }
-artifact_dynasty_opinion_7_modifier = { dynasty_opinion = 4 }
-artifact_dynasty_opinion_8_modifier = { dynasty_opinion = 4 }
+artifact_dynasty_opinion_3_modifier = { dynasty_opinion = 1 }
+artifact_dynasty_opinion_4_modifier = { dynasty_opinion = 1 }
+artifact_dynasty_opinion_5_modifier = { dynasty_opinion = 1 }
+artifact_dynasty_opinion_6_modifier = { dynasty_opinion = 1 }
+artifact_dynasty_opinion_7_modifier = { dynasty_opinion = 2 }
+artifact_dynasty_opinion_8_modifier = { dynasty_opinion = 2 }
 
 artifact_monthly_dynasty_prestige_1_modifier = { monthly_dynasty_prestige_mult = 0.02 }
 artifact_monthly_dynasty_prestige_2_modifier = { monthly_dynasty_prestige_mult = 0.03 }
@@ -332,7 +332,7 @@ artifact_happy_powerful_vassal_tax_contribution_mult_6_modifier = { happy_powerf
 artifact_happy_powerful_vassal_tax_contribution_mult_7_modifier = { happy_powerful_vassal_tax_contribution_mult = 0.07 }
 artifact_happy_powerful_vassal_tax_contribution_mult_8_modifier = { happy_powerful_vassal_tax_contribution_mult = 0.08 }
 
-artifact_general_opinion_1_modifier = { general_opinion = 2 }
+artifact_general_opinion_1_modifier = { general_opinion = 1 }
 
 artifact_courtly_tax_contribution_mult_1_modifier = { courtly_tax_contribution_mult = 0.01 }
 artifact_courtly_tax_contribution_mult_2_modifier = { courtly_tax_contribution_mult = 0.02 }
@@ -400,39 +400,39 @@ artifact_vassal_limit_8_modifier = { vassal_limit = 6 }
 
 artifact_vassal_opinion_penalty_1_modifier = { vassal_opinion = -3 }
 
-artifact_courtly_vassal_opinion_1_modifier = { courtly_opinion = 1 }
-artifact_courtly_vassal_opinion_2_modifier = { courtly_opinion = 2 }
-artifact_courtly_vassal_opinion_3_modifier = { courtly_opinion = 3 }
-artifact_courtly_vassal_opinion_4_modifier = { courtly_opinion = 4 }
+artifact_courtly_vassal_opinion_1_modifier = { courtly_opinion = 1 zealot_opinion = -1 }
+artifact_courtly_vassal_opinion_2_modifier = { courtly_opinion = 1 zealot_opinion = -1 }
+artifact_courtly_vassal_opinion_3_modifier = { courtly_opinion = 2 zealot_opinion = -1 }
+artifact_courtly_vassal_opinion_4_modifier = { courtly_opinion = 2 zealot_opinion = -1 }
 
-artifact_glory_hound_vassal_opinion_1_modifier = { glory_hound_opinion = 1 }
-artifact_glory_hound_vassal_opinion_2_modifier = { glory_hound_opinion = 2 }
-artifact_glory_hound_vassal_opinion_3_modifier = { glory_hound_opinion = 3 }
-artifact_glory_hound_vassal_opinion_4_modifier = { glory_hound_opinion = 4 }
+artifact_glory_hound_vassal_opinion_1_modifier = { glory_hound_opinion = 1 parochial_opinion = -1 }
+artifact_glory_hound_vassal_opinion_2_modifier = { glory_hound_opinion = 1 parochial_opinion = -1 }
+artifact_glory_hound_vassal_opinion_3_modifier = { glory_hound_opinion = 2 parochial_opinion = -1 }
+artifact_glory_hound_vassal_opinion_4_modifier = { glory_hound_opinion = 2 parochial_opinion = -1 }
 
-artifact_parochial_vassal_opinion_1_modifier = { parochial_opinion = 1 }
-artifact_parochial_vassal_opinion_2_modifier = { parochial_opinion = 2 }
-artifact_parochial_vassal_opinion_3_modifier = { parochial_opinion = 3 }
-artifact_parochial_vassal_opinion_4_modifier = { parochial_opinion = 4 }
+artifact_parochial_vassal_opinion_1_modifier = { parochial_opinion = 1 belligerent_opinion = -1 }
+artifact_parochial_vassal_opinion_2_modifier = { parochial_opinion = 1 belligerent_opinion = -1 }
+artifact_parochial_vassal_opinion_3_modifier = { parochial_opinion = 2 belligerent_opinion = -1 }
+artifact_parochial_vassal_opinion_4_modifier = { parochial_opinion = 2 belligerent_opinion = -1 }
 
-artifact_zealot_vassal_opinion_1_modifier = { zealot_opinion = 1 }
-artifact_zealot_vassal_opinion_2_modifier = { zealot_opinion = 2 }
-artifact_zealot_vassal_opinion_3_modifier = { zealot_opinion = 3 }
-artifact_zealot_vassal_opinion_4_modifier = { zealot_opinion = 4 }
+artifact_zealot_vassal_opinion_1_modifier = { zealot_opinion = 1 courtly_opinion = -1 }
+artifact_zealot_vassal_opinion_2_modifier = { zealot_opinion = 1 courtly_opinion = -1 }
+artifact_zealot_vassal_opinion_3_modifier = { zealot_opinion = 2 courtly_opinion = -1 }
+artifact_zealot_vassal_opinion_4_modifier = { zealot_opinion = 2 courtly_opinion = -1 }
 
-artifact_belligerent_vassal_opinion_1_modifier = { belligerent_opinion = 1 }
-artifact_belligerent_vassal_opinion_2_modifier = { belligerent_opinion = 3 }
-artifact_belligerent_vassal_opinion_3_modifier = { belligerent_opinion = 5 }
-artifact_belligerent_vassal_opinion_4_modifier = { belligerent_opinion = 8 }
+artifact_belligerent_vassal_opinion_1_modifier = { belligerent_opinion = 1 parochial_opinion = -1 }
+artifact_belligerent_vassal_opinion_2_modifier = { belligerent_opinion = 1 parochial_opinion = -1 }
+artifact_belligerent_vassal_opinion_3_modifier = { belligerent_opinion = 2 parochial_opinion = -1 }
+artifact_belligerent_vassal_opinion_4_modifier = { belligerent_opinion = 4 parochial_opinion = -2 }
 
 artifact_powerful_vassal_opinion_1_modifier = { powerful_vassal_opinion = 1 }
 artifact_powerful_vassal_opinion_2_modifier = { powerful_vassal_opinion = 1 }
-artifact_powerful_vassal_opinion_3_modifier = { powerful_vassal_opinion = 2 }
-artifact_powerful_vassal_opinion_4_modifier = { powerful_vassal_opinion = 2 }
-artifact_powerful_vassal_opinion_5_modifier = { powerful_vassal_opinion = 2 }
-artifact_powerful_vassal_opinion_6_modifier = { powerful_vassal_opinion = 3 }
-artifact_powerful_vassal_opinion_7_modifier = { powerful_vassal_opinion = 3 }
-artifact_powerful_vassal_opinion_8_modifier = { powerful_vassal_opinion = 3 }
+artifact_powerful_vassal_opinion_3_modifier = { powerful_vassal_opinion = 1 }
+artifact_powerful_vassal_opinion_4_modifier = { powerful_vassal_opinion = 1 }
+artifact_powerful_vassal_opinion_5_modifier = { powerful_vassal_opinion = 1 }
+artifact_powerful_vassal_opinion_6_modifier = { powerful_vassal_opinion = 1 }
+artifact_powerful_vassal_opinion_7_modifier = { powerful_vassal_opinion = 1 }
+artifact_powerful_vassal_opinion_8_modifier = { powerful_vassal_opinion = 1 }
 
 artifact_independent_ruler_opinion_1_modifier = { independent_ruler_opinion = 1 }
 artifact_independent_ruler_opinion_2_modifier = { independent_ruler_opinion = 2 }
@@ -462,20 +462,20 @@ artifact_build_gold_cost_4_modifier = { build_gold_cost = -0.04 }
 #artifact_build_gold_cost_7_modifier = { build_gold_cost = -0.07 }
 #artifact_build_gold_cost_8_modifier = { build_gold_cost = -0.08 }
 
-artifact_courtier_and_guest_opinion_1_modifier = { courtier_and_guest_opinion = 2 }
-artifact_courtier_and_guest_opinion_2_modifier = { courtier_and_guest_opinion = 4 }
-artifact_courtier_and_guest_opinion_3_modifier = { courtier_and_guest_opinion = 6 }
-artifact_courtier_and_guest_opinion_4_modifier = { courtier_and_guest_opinion = 8 }
-artifact_courtier_and_guest_opinion_5_modifier = { courtier_and_guest_opinion = 10 }
-artifact_courtier_and_guest_opinion_6_modifier = { courtier_and_guest_opinion = 12 }
-artifact_courtier_and_guest_opinion_7_modifier = { courtier_and_guest_opinion = 14 }
-artifact_courtier_and_guest_opinion_8_modifier = { courtier_and_guest_opinion = 16 }
+artifact_courtier_and_guest_opinion_1_modifier = { courtier_and_guest_opinion = 1 }
+artifact_courtier_and_guest_opinion_2_modifier = { courtier_and_guest_opinion = 1 }
+artifact_courtier_and_guest_opinion_3_modifier = { courtier_and_guest_opinion = 2 }
+artifact_courtier_and_guest_opinion_4_modifier = { courtier_and_guest_opinion = 2 }
+artifact_courtier_and_guest_opinion_5_modifier = { courtier_and_guest_opinion = 3 }
+artifact_courtier_and_guest_opinion_6_modifier = { courtier_and_guest_opinion = 3 }
+artifact_courtier_and_guest_opinion_7_modifier = { courtier_and_guest_opinion = 4 }
+artifact_courtier_and_guest_opinion_8_modifier = { courtier_and_guest_opinion = 4 }
 #artifact_courtier_and_guest_opinion_1_negative_modifier = { courtier_and_guest_opinion = -5 }
 
-artifact_attraction_opinion_1_modifier = { attraction_opinion = 4 }
-artifact_attraction_opinion_2_modifier = { attraction_opinion = 8 }
-artifact_attraction_opinion_3_modifier = { attraction_opinion = 12 }
-artifact_attraction_opinion_4_modifier = { attraction_opinion = 16 }
+artifact_attraction_opinion_1_modifier = { attraction_opinion = 1 }
+artifact_attraction_opinion_2_modifier = { attraction_opinion = 2 }
+artifact_attraction_opinion_3_modifier = { attraction_opinion = 3 }
+artifact_attraction_opinion_4_modifier = { attraction_opinion = 4 }
 
 artifact_attraction_opinion_negative_2_modifier = { attraction_opinion = -10 }
 artifact_stewardship_per_stress_level_1_modifier = { stewardship_per_stress_level = 1 }
@@ -898,7 +898,7 @@ artifact_killer_3_artifact_modifier = {
 artifact_killer_4_artifact_modifier = {
 	icon = blood_positive
 	monthly_prestige = 0.04
-	vassal_opinion = 2
+	vassal_opinion = 1
 	monthly_dynasty_prestige_mult = 0.05
 }
 
@@ -922,7 +922,6 @@ artifact_armor_3_artifact_modifier = {
 artifact_armor_4_artifact_modifier = {
 	icon = prowess_positive
 	prowess_no_portrait = 3
-	vassal_opinion = 2
 	enemy_hostile_scheme_phase_duration_add = miniscule_scheme_phase_duration_malus_value
 }
 
@@ -930,14 +929,11 @@ artifact_armor_knight_of_the_swan_artifact_modifier = {
 	icon = prowess_positive
 	prowess_no_portrait = 4
 	knight_effectiveness_mult = 0.06
-	courtier_and_guest_opinion = 15
-	attraction_opinion = 5
 	tyranny_loss_mult = 0.10
 }
 
 artifact_emperors_crown_artifact_modifier = {
 	icon = grandeur_positive
-	vassal_opinion = 2
 	short_reign_duration_mult = -0.1
 }
 

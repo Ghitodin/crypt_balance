@@ -16,8 +16,7 @@ ark_of_covenant_modifier = {
 koh_i_noor = {
 	court_grandeur_baseline_add = 6
 	monthly_dynasty_prestige_mult = 0.05
-	attraction_opinion = 10
-	general_opinion = 3
+	attraction_opinion = 3
 	monthly_prestige = 1
 }
 
@@ -61,7 +60,6 @@ banner_thankfulness = {
 
 alexander_the_great_armor_modifier = {
 	court_grandeur_baseline_add = 6
-	powerful_vassal_opinion = 5
 	happy_powerful_vassal_levy_contribution_mult = 0.2
 	light_cavalry_max_size_add = 1
 	light_cavalry_pursuit_mult = 0.2
@@ -100,7 +98,6 @@ reichskrone_modifier = {
 	monthly_dynasty_prestige_mult = 0.05
 	vassal_limit = 15
 	monthly_prestige_gain_per_happy_powerful_vassal_mult = 0.02
-	courtier_and_guest_opinion = 5
 }
 
 cintamani_modifier = {
@@ -212,7 +209,7 @@ goujian_sword_7_modifier = {
 }
 
 goujian_sword_8_modifier = {
-	courtier_and_guest_opinion = 5
+	courtier_and_guest_opinion = 1
 }
 
 mmaagha_kamalu_modifier = {
@@ -259,21 +256,21 @@ great_diamond_modifier = {
 	court_grandeur_baseline_add = 5
 	monthly_dynasty_prestige_mult = 0.04
 	monthly_prestige = 1
-	attraction_opinion = 5
+	attraction_opinion = 1
 }
 
 al_jabal_modifier = {
 	court_grandeur_baseline_add = 5
 	monthly_dynasty_prestige_mult = 0.04
 	monthly_prestige = 1
-	attraction_opinion = 5
+	attraction_opinion = 1
 }
 
 al_yatima_modifier = {
 	court_grandeur_baseline_add = 5
 	monthly_dynasty_prestige_mult = 0.04
 	monthly_prestige = 1
-	attraction_opinion = 5
+	attraction_opinion = 1
 }
 
 cup_jamshid_modifier = {
@@ -289,7 +286,6 @@ david_harp_modifier = {
 	monthly_piety_gain_per_knight_mult = 0.03
 	max_courting_schemes_add = 1
 	courting_scheme_phase_duration_add = major_scheme_phase_duration_bonus_value
-	attraction_opinion = 5
 }
 
 iron_crown_modifier = {
@@ -315,7 +311,6 @@ shankha_conch_modifier = {
 
 skull_cap_charlemagne_modifier = {
 	court_grandeur_baseline_add = 4
-	powerful_vassal_opinion = 4
 	knight_effectiveness_mult = 0.05
 	men_at_arms_maintenance = -0.05
 }
@@ -351,7 +346,7 @@ abhidhamma_pitaka_modifier = {
 	monthly_piety = 0.5
 	court_grandeur_baseline_add = 3
 	monthly_dynasty_prestige_mult = 0.05
-	direct_vassal_opinion = 2
+	direct_vassal_opinion = 1
 }
 
 durendal_modifier = {
@@ -359,7 +354,6 @@ durendal_modifier = {
 	monthly_prestige = 0.4
 	monthly_dynasty_prestige_mult = 0.05
 	knight_effectiveness_mult = 0.05
-	attraction_opinion = 5
 	defender_advantage = 3
 }
 
@@ -436,7 +430,7 @@ angelicas_ring_modifier = {
 	monthly_prestige = 0.5
 	monthly_dynasty_prestige_mult = 0.05
 	enemy_hostile_scheme_success_chance_add = -5
-	attraction_opinion = 10
+	attraction_opinion = 3
 }
 
 olifant_modifier = {
@@ -539,7 +533,7 @@ pentapyrgion_modifier = {
 	court_grandeur_baseline_add = 3
 	monthly_dynasty_prestige = 0.04
 	monthly_prestige = 0.25
-	powerful_vassal_opinion = 5
+	powerful_vassal_opinion = 1
 	happy_powerful_vassal_levy_contribution_mult = 0.04
 }
 
@@ -715,20 +709,21 @@ statue_four_tetrarchs_modifier = {
 statue_roman_woman_modifier = {
 	monthly_prestige = 0.5
 	monthly_influence_mult = 0.05
-	attraction_opinion = 5 
+	attraction_opinion = 1
 	owned_personal_scheme_success_chance_add = 10
 }
 
 hydraulic_organ_modifier = {
-	courtly_opinion = 10
-	courtier_opinion = 10
+	courtly_opinion = 4
+	courtier_opinion = 3
 	monthly_learning_lifestyle_xp_gain_mult = 0.05
 	learning_per_influence_level = 1
 	court_grandeur_baseline_add = 5
+	zealot_opinion = -2
 }
 
 double_moon_modifier = {
-	attraction_opinion = 2
+	attraction_opinion = 1
 	monthly_diplomacy_lifestyle_xp_gain_mult = 0.05
 	monthly_learning_lifestyle_xp_gain_mult = 0.05
 	courting_scheme_phase_duration_add = miniscule_scheme_phase_duration_bonus_value
@@ -787,8 +782,8 @@ mikazuki_munechika_sword_modifier = {
 odenta_sword_modifier = {
 	prowess_no_portrait = 2
 	monthly_prestige = 0.2
-	fellow_vassal_opinion = 10
-	vassal_opinion = 5
+	fellow_vassal_opinion = 3
+	vassal_opinion = 2
 }
 
 hamayumi_bow_modifier = {

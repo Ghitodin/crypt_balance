@@ -3213,7 +3213,15 @@ directed_great_holy_war = {
 					highest_held_title_tier >= tier_county
 					exists = scope:attacker.faith.great_holy_war
 					NOT = { scope:attacker.faith.great_holy_war = { has_pledged_defender = prev } }
-					scope:defender != top_liege
+					this != scope:defender
+					OR = {
+						scope:defender != top_liege
+						# Let the target's own vassals counterpledge to jihads.
+						AND = {
+							scope:attacker.religion = religion:islam_religion
+							target_is_liege_or_above = scope:defender
+						}
+					}
 				}
 				trigger_event = great_holy_war.0093 #AI counterpledging.
 			}

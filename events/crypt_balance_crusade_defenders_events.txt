@@ -1,0 +1,61 @@
+namespace = crypt_balance_crusade_defenders
+
+crypt_balance_crusade_defenders.0001 = {
+	hidden = yes
+
+	trigger = {
+		scope:crypt_balance_byzantine_crusade_war ?= {
+			using_cb = crusading_claim_cb
+			exists = casus_belli.primary_defender
+		}
+		is_ai = yes
+		is_landed = yes
+		highest_held_title_tier >= tier_county
+		is_at_war = no
+		is_imprisoned = no
+		is_incapable = no
+		faith = scope:crypt_balance_byzantine_crusade_war.casus_belli.primary_defender.faith
+		target_is_liege_or_above = scope:crypt_balance_byzantine_crusade_war.casus_belli.primary_defender
+		any_liege_or_above = {
+			count = all
+			NOT = { is_attacker_in_war = scope:crypt_balance_byzantine_crusade_war }
+		}
+	}
+
+	immediate = {
+		random_list = {
+			15 = {
+				scope:crypt_balance_byzantine_crusade_war = { add_defender = root }
+			}
+			85 = {
+				modifier = {
+					factor = 0.5
+					scope:crypt_balance_byzantine_crusade_war.casus_belli.primary_defender.capital_county = {
+						squared_distance = { target = root.capital_county value < 25000 }
+					}
+				}
+				modifier = {
+					factor = 0.75
+					scope:crypt_balance_byzantine_crusade_war.casus_belli.primary_defender.capital_county = {
+						squared_distance = { target = root.capital_county value < 50000 }
+					}
+				}
+				ai_value_modifier = {
+					ai_zeal = -1.0
+				}
+				modifier = {
+					factor = 2
+					has_trait = cynical
+				}
+				modifier = {
+					factor = 0.5
+					has_trait = zealous
+				}
+				modifier = {
+					factor = 0.75
+					highest_held_title_tier = tier_kingdom
+				}
+			}
+		}
+	}
+}

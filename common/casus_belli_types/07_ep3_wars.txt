@@ -2313,6 +2313,22 @@ crusading_claim_cb = {
 				add_achievement_flag_effect = { FLAG = achievement_bad_blood_flag }
 			}
 		}
+		root.war = { save_scope_as = crypt_balance_byzantine_crusade_war }
+		scope:defender = {
+			every_vassal_or_below = {
+				limit = {
+					is_ai = yes
+					is_landed = yes
+					highest_held_title_tier >= tier_county
+					faith = scope:defender.faith
+					this != scope:claimant
+				}
+				trigger_event = {
+					id = crypt_balance_crusade_defenders.0001
+					days = { 25 150 }
+				}
+			}
+		}
 		scope:attacker = {
 			random_character_war = {
 				limit = {

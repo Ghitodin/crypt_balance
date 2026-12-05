@@ -1615,8 +1615,11 @@ adopt_special_succession_decision = {
 	ai_will_do = {
 		base = 100
 		modifier = {
-			factor = 0
-			special_succession_witengamot_trigger = yes
+			add = -1000
+			OR = {
+				special_succession_witengamot_trigger = yes
+				special_succession_thing_trigger = yes
+			}
 		}
 	}
 }

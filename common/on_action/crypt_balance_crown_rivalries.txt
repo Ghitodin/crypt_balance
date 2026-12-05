@@ -1,0 +1,126 @@
+on_title_gain = {
+	on_actions = {
+		crypt_balance_continue_crown_rivalries
+		crypt_balance_crown_taken_in_war
+	}
+}
+
+crypt_balance_crown_taken_in_war = {
+	trigger = {
+		exists = scope:previous_holder.dynasty
+		NOT = { dynasty ?= scope:previous_holder.dynasty }
+		scope:title = { tier = tier_kingdom }
+		OR = {
+			scope:transfer_type = flag:conquest_claim
+			AND = {
+				scope:transfer_type = flag:faction_demand
+				has_character_flag = crypt_balance_installing_claimant_by_war
+			}
+		}
+	}
+
+	effect = {
+		scope:title = {
+			add_to_variable_list = {
+				name = crypt_balance_displaced_crown_dynasties
+				target = scope:previous_holder.dynasty
+				years = 50
+			}
+		}
+		scope:previous_holder = {
+			if = {
+				limit = {
+					is_alive = yes
+					NOT = { has_relation_nemesis = root }
+				}
+				set_relation_nemesis = {
+					target = root
+					reason = nemesis_crypt_balance_crown_taken_in_war
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				exists = scope:previous_holder.house
+				exists = root.house
+				house_relation_is_valid_to_start_trigger = {
+					HOUSE = scope:previous_holder.house
+					OTHER_HOUSE = root.house
+				}
+			}
+			if = {
+				limit = {
+					has_bp1_dlc_trigger = yes
+					exists = scope:previous_holder.house.house_head
+					exists = root.house.house_head
+					scope:previous_holder.house = {
+						NOT = {
+							any_house_relation = {
+								has_house_relation_level = feud
+								any_relation_house = { this = root.house }
+								has_variable = house_feud_reason
+							}
+						}
+					}
+				}
+				house_feud_start_effect = {
+					ACTOR = scope:previous_holder.house.house_head
+					TARGET = root.house.house_head
+					REASON = crypt_balance_crown_taken_in_war
+					ATTACKER = scope:previous_holder
+					VICTIM = root
+				}
+			}
+			else = {
+				scope:previous_holder.house = {
+					change_house_relation_effect = {
+						HOUSE = root.house
+						VALUE = -0.5
+						REASON = crypt_balance_crown_taken_in_war
+						CHAR = scope:previous_holder
+						TARGET_CHAR = root
+						TITLE = scope:title
+					}
+				}
+			}
+		}
+
+		scope:previous_holder.dynasty = {
+			crypt_balance_set_crown_dynasty_rivals_effect = { NEW_HOLDER = root }
+		}
+	}
+}
+
+crypt_balance_continue_crown_rivalries = {
+	trigger = {
+		scope:title = {
+			tier = tier_kingdom
+			has_variable_list = crypt_balance_displaced_crown_dynasties
+		}
+	}
+
+	effect = {
+		scope:title = {
+			if = {
+				limit = {
+					exists = root.dynasty
+					is_target_in_variable_list = {
+						name = crypt_balance_displaced_crown_dynasties
+						target = root.dynasty
+					}
+				}
+				remove_list_variable = {
+					name = crypt_balance_displaced_crown_dynasties
+					target = root.dynasty
+				}
+			}
+
+			every_in_list = {
+				variable = crypt_balance_displaced_crown_dynasties
+				limit = { NOT = { this ?= root.dynasty } }
+				crypt_balance_set_crown_dynasty_rivals_effect = { NEW_HOLDER = root }
+			}
+		}
+	}
+}

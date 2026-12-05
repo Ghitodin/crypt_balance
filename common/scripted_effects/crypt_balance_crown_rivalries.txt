@@ -1,0 +1,36 @@
+# The war and the accepted ultimatum use the same faction_demand transfer type.
+crypt_balance_resolve_claimant_faction_titles_effect = {
+	if = {
+		limit = { exists = scope:crypt_balance_faction_war_victory }
+		scope:the_claimant = { add_character_flag = crypt_balance_installing_claimant_by_war }
+	}
+
+	resolve_title_and_vassal_change = scope:change
+
+	if = {
+		limit = { exists = scope:crypt_balance_faction_war_victory }
+		scope:the_claimant = { remove_character_flag = crypt_balance_installing_claimant_by_war }
+	}
+}
+
+crypt_balance_set_crown_rival_effect = {
+	if = {
+		limit = {
+			is_alive = yes
+			this != $NEW_HOLDER$
+			NOT = { has_relation_rival = $NEW_HOLDER$ }
+		}
+		set_relation_rival = {
+			target = $NEW_HOLDER$
+			reason = rival_crypt_balance_dynastic_crown_lost
+		}
+	}
+}
+
+# Scope: the dynasty that lost the crown.
+crypt_balance_set_crown_dynasty_rivals_effect = {
+	dynast ?= { crypt_balance_set_crown_rival_effect = { NEW_HOLDER = $NEW_HOLDER$ } }
+	every_dynasty_house = {
+		house_head ?= { crypt_balance_set_crown_rival_effect = { NEW_HOLDER = $NEW_HOLDER$ } }
+	}
+}

@@ -837,7 +837,7 @@ pb_walls_01 = {
 	next_building = pb_walls_02
 
 	ai_value = {
-		base = 10
+		base = 15
 		ai_defensive_need_modifier = yes
 		ai_walls_building_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 15 }
@@ -4618,7 +4618,7 @@ pb_urban_housing_01 = {
 	next_building = pb_urban_housing_02
 
 	ai_value = {
-		base = 10
+		base = 11
 		#Do I have Food? If so build this.
 		ai_urban_housing_modifier = yes
 		ai_economical_building_preference_modifier = yes

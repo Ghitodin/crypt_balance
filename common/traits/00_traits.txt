@@ -1186,6 +1186,7 @@ lifestyle_reveler = {
 
 	# Modifiers
 	courtly_opinion = 5
+	zealot_opinion = -5
 	intrigue = 1
 	same_opinion = 5
 	trade_category_alcohol_xp_gain_mult = 0.1
@@ -8970,13 +8971,13 @@ pilgrim = {
 		parameter = basic_pilgrimage_rewards
 		monthly_piety_gain_mult = 0.05
 		zealot_opinion = 3
+		courtly_opinion = -3
 	}
 	
 	rite_modifier = {
 		parameter = mandatory_pilgrimage
 		monthly_piety_gain_mult = 0.35 #offset the -0.25 and add 0.1
 		same_faith_opinion = 2
-		zealot_opinion = 3
 		clergy_opinion = 3
 	}
 	
@@ -8991,14 +8992,14 @@ pilgrim = {
 			rite_modifier = {
 				parameter = basic_pilgrimage_rewards
 				monthly_piety_gain_mult = 0.1
-				zealot_opinion = 5
+				zealot_opinion = 1
+				courtly_opinion = -1
 				learning = 1
 			}
 			
 			rite_modifier = {
 				parameter = mandatory_pilgrimage
 				monthly_piety_gain_mult = 0.4 #offset the -0.25 and add 0.15
-				zealot_opinion = 5
 				clergy_opinion = 5
 			}
 
@@ -9014,7 +9015,8 @@ pilgrim = {
 			rite_modifier = {
 				parameter = basic_pilgrimage_rewards
 				monthly_piety_gain_mult = 0.1
-				zealot_opinion = 7
+				zealot_opinion = 1
+				courtly_opinion = -1
 				different_culture_opinion = 5
 				learning = 2
 			}
@@ -9022,7 +9024,6 @@ pilgrim = {
 			rite_modifier = {
 				parameter = mandatory_pilgrimage
 				monthly_piety_gain_mult = 0.4 #offset the -0.25 and add 0.15
-				zealot_opinion = 7
 				clergy_opinion = 7
 			}
 
@@ -9672,6 +9673,8 @@ faith_warrior = {
 	
 	clergy_opinion = 15
 	same_faith_opinion = 5
+	different_faith_opinion = -50
+	courtly_opinion = -10
 	
 	ruler_designer_cost = 50
 
@@ -16531,7 +16534,7 @@ education_republican_knowledge_5 = {
 tourney_participant = {
 
 	prowess = 1
-	belligerent_opinion = 10
+	belligerent_opinion = 2
 
 	ruler_designer_cost = 5
 

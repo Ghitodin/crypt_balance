@@ -1105,7 +1105,7 @@ noble_townhouses_5 = {
 
 # Suburb
 # Gives: province: province_size_baseline_add, control_baseline_add; market: trade_category_carpentry_supplies_sell_price_mult, trade_category_comforts_sell_price_mult, trade_category_alcohol_sell_price_mult
-# Needs: trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> province_size_baseline_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
+# Needs: trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> popular_opinion_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
 suburb_1 = {
 	type_icon = "holding_buildings/tribe.dds"
 	next_building = suburb_2
@@ -1145,6 +1145,11 @@ suburb_1 = {
 		trade_good_category = trade_category_comforts
 		amount = basic_resource_need
 
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_alcohol
@@ -1184,7 +1189,7 @@ suburb_1 = {
 
 # Shanties & Garden Plots
 # Gives: province: province_size_baseline_add, control_baseline_add; market: trade_category_carpentry_supplies_sell_price_mult, trade_category_comforts_sell_price_mult, trade_category_alcohol_sell_price_mult
-# Needs: trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> province_size_baseline_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
+# Needs: trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> popular_opinion_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
 suburb_2 = {
 	next_building = suburb_3
 	cost_gold = regular_building_cost_tier_2
@@ -1225,6 +1230,11 @@ suburb_2 = {
 
 		can_be_filled_multiple_times = 2
 
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_alcohol
@@ -1267,7 +1277,7 @@ suburb_2 = {
 
 # Houses and Workshops
 # Gives: province: province_size_baseline_add, control_baseline_add; market: trade_category_carpentry_supplies_sell_price_mult, trade_category_comforts_sell_price_mult, trade_category_alcohol_sell_price_mult
-# Needs: trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> province_size_baseline_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
+# Needs: trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> popular_opinion_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
 suburb_3 = {
 	next_building = suburb_4
 	cost_gold = regular_building_cost_tier_3
@@ -1308,6 +1318,11 @@ suburb_3 = {
 
 		can_be_filled_multiple_times = 3
 
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_alcohol
@@ -1350,7 +1365,7 @@ suburb_3 = {
 
 # Wage-Laborers Housing
 # Gives: province: province_size_baseline_add, control_baseline_add; market: trade_category_carpentry_supplies_sell_price_mult, trade_category_comforts_sell_price_mult, trade_category_alcohol_sell_price_mult
-# Needs: trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> province_size_baseline_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
+# Needs: trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> popular_opinion_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
 suburb_4 = {
 	next_building = suburb_5
 	cost_gold = regular_building_cost_tier_4
@@ -1391,6 +1406,11 @@ suburb_4 = {
 
 		can_be_filled_multiple_times = 4
 
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_alcohol
@@ -1433,7 +1453,7 @@ suburb_4 = {
 
 # Suburban Mansions
 # Gives: province: province_size_baseline_add, control_baseline_add; market: trade_category_carpentry_supplies_sell_price_mult, trade_category_comforts_sell_price_mult, trade_category_alcohol_sell_price_mult
-# Needs: trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> province_size_baseline_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
+# Needs: trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> popular_opinion_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
 suburb_5 = {
 	cost_gold = regular_building_cost_tier_5
 	construction_time = construction_time_5_years
@@ -1473,6 +1493,11 @@ suburb_5 = {
 
 		can_be_filled_multiple_times = 5
 
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = 1
+			}
+		}
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_alcohol

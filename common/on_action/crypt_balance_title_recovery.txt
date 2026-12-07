@@ -1,0 +1,66 @@
+on_title_gain = {
+	on_actions = {
+		crypt_balance_finish_title_recovery
+		crypt_balance_record_lost_title
+	}
+}
+
+crypt_balance_finish_title_recovery = {
+	trigger = {
+		root.house ?= { var:crypt_balance_recovery_title ?= scope:title }
+	}
+
+	effect = {
+		house = {
+			remove_variable = crypt_balance_recovery_title
+			remove_variable = crypt_balance_recovery_former_holder
+		}
+	}
+}
+
+crypt_balance_record_lost_title = {
+	trigger = {
+		scope:title = {
+			tier >= tier_county
+			tier <= tier_kingdom
+		}
+		exists = scope:previous_holder.house
+		NOT = { root.house ?= scope:previous_holder.house }
+		OR = {
+			scope:transfer_type = flag:conquest
+			scope:transfer_type = flag:conquest_claim
+			scope:transfer_type = flag:conquest_holy_war
+			scope:transfer_type = flag:usurped
+			AND = {
+				scope:transfer_type = flag:faction_demand
+				has_character_flag = crypt_balance_installing_claimant_by_war
+			}
+			AND = {
+				scope:transfer_type = flag:conquest_populist
+				has_character_flag = crypt_balance_installing_populist_by_war
+			}
+		}
+		scope:previous_holder.house = {
+			# Keep the current objective unless a higher title is lost.
+			OR = {
+				NOT = { crypt_balance_has_title_to_recover_trigger = yes }
+				var:crypt_balance_recovery_title ?= { tier < scope:title.tier }
+			}
+		}
+	}
+
+	effect = {
+		scope:previous_holder.house = {
+			set_variable = {
+				name = crypt_balance_recovery_title
+				value = scope:title
+				years = 50
+			}
+			set_variable = {
+				name = crypt_balance_recovery_former_holder
+				value = scope:previous_holder
+				years = 50
+			}
+		}
+	}
+}

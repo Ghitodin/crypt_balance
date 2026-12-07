@@ -1184,7 +1184,7 @@ on_claimant_faction_war_win_common = {
 		}
 	}
 
-	# Add mutual opinion bonuses between claimant and faction members, as well as a hook on the claimant if possible.
+	# Add mutual opinion bonuses and grant a hook if the claimant is a player.
 	$ATTACKER$.joined_faction = {
 		every_faction_member = {
 			custom = FACTION_CLAIMANT_EVERY_FACTION_MEMBER
@@ -1203,6 +1203,7 @@ on_claimant_faction_war_win_common = {
 			}
 			if = {
 				limit = {
+					$ATTACKER$.joined_faction.special_character = { is_ai = no }
 					can_add_hook = {
 						type = favor_hook
 						target = $ATTACKER$.joined_faction.special_character
@@ -2899,7 +2900,7 @@ on_ceremonial_claimant_faction_war_win_common = {
 		}
 	}
 
-	# Add mutual opinion bonuses between claimant and faction members, as well as a hook on the claimant if possible.
+	# Add mutual opinion bonuses and grant a hook if the claimant is a player.
 	every_in_list = {
 		custom = FACTION_CLAIMANT_EVERY_FACTION_MEMBER
 		list = supporters
@@ -2918,6 +2919,7 @@ on_ceremonial_claimant_faction_war_win_common = {
 		}
 		if = {
 			limit = {
+				scope:the_claimant = { is_ai = no }
 				can_add_hook = {
 					type = favor_hook
 					target = scope:the_claimant

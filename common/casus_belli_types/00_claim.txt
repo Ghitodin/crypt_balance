@@ -585,5 +585,14 @@
 
 		multiply = aggressive_cb_ai_score_mult
 		multiply = common_cb_ai_score_mult
+
+		if = {
+			limit = {
+				scope:attacker = { crypt_balance_can_pursue_title_recovery_trigger = yes }
+				scope:target ?= scope:attacker.house.var:crypt_balance_recovery_title
+				scope:claimant.house ?= scope:attacker.house
+			}
+			multiply = 2
+		}
 	}
 }

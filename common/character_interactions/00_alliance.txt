@@ -1978,6 +1978,32 @@ negotiate_alliance_interaction = {
 			}
 		}
 
+		modifier = {
+			add = 55
+			scope:puppet_or_actor = {
+				crypt_balance_can_pursue_title_recovery_trigger = yes
+				OR = {
+					has_claim_on = house.var:crypt_balance_recovery_title
+					house = {
+						house_head ?= prev
+						any_house_member = {
+							is_alive = yes
+							has_claim_on = scope:puppet_or_actor.house.var:crypt_balance_recovery_title
+						}
+					}
+				}
+			}
+			scope:recipient = {
+				current_military_strength >= scope:puppet_or_actor.fifty_percent_of_current_military_strength
+				NOR = {
+					this = scope:puppet_or_actor.house.var:crypt_balance_recovery_title.holder
+					this = scope:puppet_or_actor.house.var:crypt_balance_recovery_title.holder.top_liege
+					is_allied_to = scope:puppet_or_actor.house.var:crypt_balance_recovery_title.holder
+					is_allied_to = scope:puppet_or_actor.house.var:crypt_balance_recovery_title.holder.top_liege
+				}
+			}
+		}
+
 		modifier = { # Clans always want alliances with Vassals
 			add = 100
 			scope:puppet_or_actor = {

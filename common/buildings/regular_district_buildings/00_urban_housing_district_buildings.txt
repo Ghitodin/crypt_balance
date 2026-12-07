@@ -169,7 +169,7 @@ communal_wells_5 = {
 
 # Burgage Plots
 # Gives: province: province_size_baseline_add, artisan_tax_mult; market: trade_good_stone_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
-# Needs: trade_good_stone -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
+# Needs: trade_good_stone -> prosperity_growth; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
 burgage_plots_1 = {
 	type_icon = "old_buildings/farm_estates.dds"
 	next_building = burgage_plots_2
@@ -193,7 +193,7 @@ burgage_plots_1 = {
 
 		modifiers = {
 			province_modifier = {
-				monthly_artisan_tax = 0.009
+				prosperity_growth = low_prosperity_tier_1
 			}
 		}
 	}
@@ -235,7 +235,7 @@ burgage_plots_1 = {
 
 # Thatched Cottages
 # Gives: province: province_size_baseline_add, artisan_tax_mult; market: trade_good_stone_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
-# Needs: trade_good_stone -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
+# Needs: trade_good_stone -> prosperity_growth; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
 burgage_plots_2 = {
 	next_building = burgage_plots_3
 	cost_gold = regular_building_cost_tier_2
@@ -261,7 +261,7 @@ burgage_plots_2 = {
 
 		modifiers = {
 			province_modifier = {
-				monthly_artisan_tax = 0.009
+				prosperity_growth = low_prosperity_tier_1
 			}
 		}
 	}
@@ -306,7 +306,7 @@ burgage_plots_2 = {
 
 # Tiled-Roof Houses
 # Gives: province: province_size_baseline_add, artisan_tax_mult; market: trade_good_stone_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
-# Needs: trade_good_stone -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
+# Needs: trade_good_stone -> prosperity_growth; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
 burgage_plots_3 = {
 	next_building = burgage_plots_4
 	cost_gold = regular_building_cost_tier_3
@@ -332,7 +332,7 @@ burgage_plots_3 = {
 
 		modifiers = {
 			province_modifier = {
-				monthly_artisan_tax = 0.009
+				prosperity_growth = low_prosperity_tier_1
 			}
 		}
 	}
@@ -377,7 +377,7 @@ burgage_plots_3 = {
 
 # Stone Houses
 # Gives: province: province_size_baseline_add, artisan_tax_mult; market: trade_good_stone_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
-# Needs: trade_good_stone -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
+# Needs: trade_good_stone -> prosperity_growth; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
 burgage_plots_4 = {
 	next_building = burgage_plots_5
 	cost_gold = regular_building_cost_tier_4
@@ -403,7 +403,7 @@ burgage_plots_4 = {
 
 		modifiers = {
 			province_modifier = {
-				monthly_artisan_tax = 0.009
+				prosperity_growth = low_prosperity_tier_1
 			}
 		}
 	}
@@ -448,7 +448,7 @@ burgage_plots_4 = {
 
 # Subdivided Tenements
 # Gives: province: province_size_baseline_add, artisan_tax_mult; market: trade_good_stone_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
-# Needs: trade_good_stone -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
+# Needs: trade_good_stone -> prosperity_growth; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
 burgage_plots_5 = {
 	cost_gold = regular_building_cost_tier_5
 	construction_time = construction_time_5_years
@@ -473,7 +473,7 @@ burgage_plots_5 = {
 
 		modifiers = {
 			province_modifier = {
-				monthly_artisan_tax = 0.009
+				prosperity_growth = low_prosperity_tier_1
 			}
 		}
 	}

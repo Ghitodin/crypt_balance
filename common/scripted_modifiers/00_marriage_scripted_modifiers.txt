@@ -2373,21 +2373,21 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 			scope:puppet_or_actor = {
 				if = {
 					limit = { has_legitimacy_flag = increased_marriage_acceptance }
-					add = 25
+					add = 12.5
 				}
 				else_if = {
 					limit = {
 						highest_held_title_tier <= tier_kingdom
 						has_legitimacy_flag = very_increased_marriage_acceptance
 					}
-					add = 50
+					add = 25
 				}
 				else_if = {
 					limit = {
 						highest_held_title_tier <= tier_duchy
 						has_legitimacy_flag = extra_increased_marriage_acceptance
 					}
-					add = 100
+					add = 50
 				}
 			}
 		}

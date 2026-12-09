@@ -1,0 +1,89 @@
+# War scope. Great holy wars and the Byzantine crusade use their own defender rules.
+crypt_balance_is_territorial_defensive_war_trigger = {
+	primary_attacker.top_liege != primary_defender.top_liege
+	using_civil_war_cb_trigger = no
+	OR = {
+		using_de_jure_cb_trigger = yes
+		using_conquest_cb_trigger = yes
+		using_non_ghw_holy_war_cb_trigger = yes
+		using_cb = invasion_war
+		using_cb = clan_invasion_war
+		using_cb = mongol_realm_invasion_war
+		using_cb = pax_romana_invasion_war
+		using_cb = sons_of_lothbrok_invasion_cb
+		using_cb = raiktor_conquest_cb
+		using_cb = nomadic_conquest_cb
+		using_cb = nomadic_conquest_duchy_cb
+		using_cb = mpo_nomad_invasion_cb
+		using_cb = mpo_nomad_duchy_invasion_cb
+		using_cb = admin_barbarian_conquest_cb
+		using_cb = grand_campaign_kingdom_invasion_cb
+		using_cb = japan_soryo_conquest_county_cb
+		using_cb = japan_soryo_conquest_county_landless_cb
+		using_cb = japan_imperial_reconquest_cb
+		using_cb = trade_county_conquest_cb
+	}
+}
+
+# Character scope. Use actual holders, including of counties under a de jure war target.
+crypt_balance_vassal_has_territory_at_stake_trigger = {
+	save_temporary_scope_as = threatened_vassal
+	$WAR$.casus_belli = {
+		any_target_title = {
+			is_landless_type_title = no
+			# A claim on the liege's primary title alone does not put the vassal's land at stake.
+			NAND = {
+				$WAR$ = { using_cb = claim_cb }
+				this = $WAR$.primary_defender.primary_title
+			}
+			OR = {
+				AND = {
+					tier >= tier_county
+					holder ?= {
+						OR = {
+							this = scope:threatened_vassal
+							is_vassal_or_below_of = scope:threatened_vassal
+						}
+					}
+				}
+				AND = {
+					tier > tier_county
+					any_de_jure_county = {
+						holder ?= {
+							OR = {
+								this = scope:threatened_vassal
+								is_vassal_or_below_of = scope:threatened_vassal
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Character scope. Also used when a player answers an offer after time has passed.
+crypt_balance_vassal_can_offer_defense_trigger = {
+	is_alive = yes
+	is_ai = yes
+	is_landed = yes
+	highest_held_title_tier >= tier_county
+	is_imprisoned = no
+	is_incapable = no
+	is_vassal_or_below_of = $DEFENDER$
+	save_temporary_scope_as = defense_joiner
+	$WAR$ ?= {
+		primary_defender = $DEFENDER$
+		NOT = { is_participant = scope:defense_joiner }
+		save_temporary_scope_as = target
+	}
+	joiner_not_already_in_another_war_with_any_target_war_participants_trigger = {
+		WARRIOR = $DEFENDER$
+		JOINER = scope:defense_joiner
+	}
+	can_join_war_liege_vassal_check_trigger = {
+		WARRIOR = $DEFENDER$
+		JOINER = scope:defense_joiner
+	}
+	crypt_balance_vassal_has_territory_at_stake_trigger = { WAR = $WAR$ }
+}

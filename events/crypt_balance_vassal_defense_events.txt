@@ -1,0 +1,107 @@
+namespace = crypt_balance_vassal_defense
+
+crypt_balance_vassal_defense.0001 = {
+	hidden = yes
+
+	trigger = {
+		any_character_war = {
+			this = scope:threatened_vassal_war
+			primary_defender = root
+		}
+	}
+
+	immediate = {
+		every_vassal_or_below = {
+			limit = {
+				crypt_balance_vassal_can_offer_defense_trigger = {
+					WAR = scope:threatened_vassal_war
+					DEFENDER = root
+				}
+			}
+			save_scope_as = offering_vassal
+			random_list = {
+				90 = {
+					if = {
+						limit = { root = { is_ai = yes } }
+						crypt_balance_accept_vassal_defense_effect = yes
+					}
+					else = {
+						scope:threatened_vassal_war = { save_scope_as = target }
+						root = { trigger_event = crypt_balance_vassal_defense.0002 }
+					}
+				}
+				10 = {
+					# An explicitly targeted holding is a stronger motive than a distant overlord's loss.
+					modifier = {
+						factor = 0
+						scope:threatened_vassal_war.casus_belli = {
+							any_target_title = {
+								tier >= tier_county
+								is_landless_type_title = no
+								holder ?= scope:offering_vassal
+							}
+						}
+					}
+					modifier = {
+						add = 40
+						scope:threatened_vassal_war = {
+							using_cb = claim_cb
+							casus_belli = {
+								NOT = {
+									any_target_title = {
+										holder ?= { is_vassal_or_below_of = root }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+crypt_balance_vassal_defense.0002 = {
+	type = character_event
+	title = join_war_interaction
+	desc = join_war_interaction_notification
+	theme = war
+	left_portrait = scope:offering_vassal
+
+	trigger = {
+		any_character_war = {
+			this = scope:threatened_vassal_war
+			primary_defender = root
+		}
+		scope:offering_vassal ?= {
+			crypt_balance_vassal_can_offer_defense_trigger = {
+				WAR = scope:threatened_vassal_war
+				DEFENDER = root
+			}
+		}
+	}
+
+	option = {
+		name = REPLY_ANSWER_YES
+		if = {
+			limit = {
+				any_character_war = {
+					this = scope:threatened_vassal_war
+					primary_defender = root
+				}
+				scope:offering_vassal ?= {
+					crypt_balance_vassal_can_offer_defense_trigger = {
+						WAR = scope:threatened_vassal_war
+						DEFENDER = root
+					}
+				}
+			}
+			crypt_balance_accept_vassal_defense_effect = yes
+		}
+	}
+
+	option = {
+		name = REPLY_ANSWER_NO
+		fallback = yes
+	}
+}

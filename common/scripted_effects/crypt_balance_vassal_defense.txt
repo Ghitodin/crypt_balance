@@ -1,0 +1,12 @@
+crypt_balance_accept_vassal_defense_effect = {
+	scope:threatened_vassal_war = {
+		hidden_effect = { set_called_to = scope:offering_vassal }
+		add_defender = scope:offering_vassal
+	}
+	scope:offering_vassal = {
+		add_to_variable_list = {
+			name = joined_as_ally
+			target = scope:threatened_vassal_war
+		}
+	}
+}

@@ -1,0 +1,16 @@
+on_war_started = {
+	on_actions = { crypt_balance_vassal_defense_on_war_started }
+}
+
+crypt_balance_vassal_defense_on_war_started = {
+	trigger = {
+		scope:war ?= { crypt_balance_is_territorial_defensive_war_trigger = yes }
+	}
+
+	effect = {
+		scope:war = { save_scope_as = threatened_vassal_war }
+		scope:defender = {
+			trigger_event = { id = crypt_balance_vassal_defense.0001 days = 1 }
+		}
+	}
+}

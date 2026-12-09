@@ -676,7 +676,7 @@ pb_border_forts_01 = {
 	next_building = pb_border_forts_02
 
 	ai_value = {
-		base = 9.7
+		base = 1
 		ai_border_threat_modifier = yes
 		culture_likely_to_fortify_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -723,7 +723,7 @@ pb_border_forts_02 = {
 	next_building = pb_border_forts_03
 
 	ai_value = {
-		base = 9.7
+		base = 1
 		ai_border_threat_modifier = yes
 		culture_likely_to_fortify_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -759,7 +759,7 @@ pb_border_forts_03 = {
 	next_building = pb_border_forts_04
 
 	ai_value = {
-		base = 9.7
+		base = 1
 		ai_border_threat_modifier = yes
 		culture_likely_to_fortify_modifier = yes
 		directive_to_fortify_modifier = yes
@@ -792,7 +792,7 @@ pb_border_forts_04 = {
 	}
 
 	ai_value = {
-		base = 9.7
+		base = 1
 		ai_border_threat_modifier = yes
 		culture_likely_to_fortify_modifier = yes
 		directive_to_fortify_modifier = yes

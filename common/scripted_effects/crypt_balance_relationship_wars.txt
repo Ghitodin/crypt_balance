@@ -42,9 +42,16 @@ crypt_balance_try_relationship_war_join_effect = {
 			is_in_debt = no
 			is_at_war = no
 			crypt_balance_crown_war_bold_trigger = yes
+			NOT = {
+				any_targeting_faction = {
+					OR = {
+						any_faction_member = { always = yes }
+						any_faction_county_member = { always = yes }
+					}
+				}
+			}
 			# Stay out when a personal relationship gives a reason to support each side.
 			NOR = {
-				any_targeting_faction = { always = yes }
 				has_relation_friend = $OPPOSE$
 				has_relation_best_friend = $OPPOSE$
 				has_relation_rival = $SUPPORT$

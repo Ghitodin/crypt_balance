@@ -1,0 +1,29 @@
+﻿on_war_started = { on_actions = { crypt_balance_queue_relationship_war_reinforcements } }
+quarterly_playable_pulse = { on_actions = { crypt_balance_retry_relationship_war_reinforcements } }
+
+crypt_balance_queue_relationship_war_reinforcements = {
+	trigger = { exists = scope:war.primary_defender }
+	effect = {
+		scope:war = { save_scope_as = crypt_balance_relationship_war }
+		scope:war.primary_defender = {
+			trigger_event = { on_action = crypt_balance_check_relationship_war_reinforcements days = 7 }
+		}
+	}
+}
+
+crypt_balance_check_relationship_war_reinforcements = {
+	trigger = {
+		any_character_war = { this = scope:crypt_balance_relationship_war }
+	}
+	effect = { scope:crypt_balance_relationship_war = { crypt_balance_check_relationship_war_effect = yes } }
+}
+
+crypt_balance_retry_relationship_war_reinforcements = {
+	trigger = { is_at_war = yes }
+	effect = {
+		every_character_war = {
+			limit = { primary_defender = root }
+			crypt_balance_check_relationship_war_effect = yes
+		}
+	}
+}

@@ -1,0 +1,76 @@
+# War scope. Only external claims to a kingdom currently held by the defender.
+crypt_balance_is_external_crown_claim_war_trigger = {
+	using_cb = claim_cb
+	primary_attacker.top_liege != primary_defender.top_liege
+	primary_defender = { save_temporary_scope_as = crypt_balance_current_crown_holder }
+	casus_belli = {
+		any_target_title = {
+			tier = tier_kingdom
+			holder ?= scope:crypt_balance_current_crown_holder
+		}
+	}
+}
+
+crypt_balance_crown_war_personal_enemy_trigger = {
+	OR = {
+		has_relation_rival = scope:crypt_balance_crown_defender
+		has_relation_nemesis = scope:crypt_balance_crown_defender
+	}
+}
+
+crypt_balance_crown_war_coward_trigger = {
+	OR = {
+		ai_boldness <= -25
+		has_trait = craven
+	}
+}
+
+crypt_balance_crown_war_bold_trigger = {
+	ai_boldness >= 25
+	crypt_balance_crown_war_coward_trigger = no
+}
+
+crypt_balance_crown_war_low_acceptance_trigger = {
+	culture = {
+		this != scope:crypt_balance_crown_attacker.culture
+		cultural_acceptance = {
+			target = scope:crypt_balance_crown_attacker.culture
+			value <= 20
+		}
+	}
+}
+
+crypt_balance_can_defect_in_crown_war_trigger = {
+	trigger_if = {
+		limit = { crypt_balance_crown_war_personal_enemy_trigger = yes }
+		trigger_if = {
+			limit = { crypt_balance_crown_war_coward_trigger = yes }
+			scope:crypt_balance_crown_war = { var:crypt_balance_crown_severe_months >= 2 }
+		}
+	}
+	trigger_else = {
+		trigger_if = {
+			limit = { scope:crypt_balance_crown_defender = { is_ai = yes } }
+			opinion = { target = scope:crypt_balance_crown_defender value <= -80 }
+		}
+		trigger_else = {
+			opinion = { target = scope:crypt_balance_crown_defender value <= -65 }
+		}
+		crypt_balance_crown_war_coward_trigger = no
+		trigger_if = {
+			limit = { crypt_balance_crown_war_low_acceptance_trigger = yes }
+			crypt_balance_crown_war_bold_trigger = yes
+		}
+	}
+}
+
+crypt_balance_can_defend_in_crown_war_trigger = {
+	trigger_if = {
+		limit = { scope:crypt_balance_crown_defender = { is_ai = yes } }
+		opinion = { target = scope:crypt_balance_crown_defender value >= 65 }
+	}
+	trigger_else = {
+		opinion = { target = scope:crypt_balance_crown_defender value >= 80 }
+	}
+	crypt_balance_crown_war_bold_trigger = yes
+}

@@ -1,0 +1,199 @@
+# War scope. The quarterly pulse also starts checks for wars already active in a save.
+crypt_balance_schedule_crown_war_vassal_check_effect = {
+	primary_defender = { save_temporary_scope_as = crypt_balance_crown_check_owner }
+	if = {
+		limit = { NOT = { var:crypt_balance_crown_check_pending ?= scope:crypt_balance_crown_check_owner } }
+		if = {
+			limit = { NOT = { var:crypt_balance_crown_last_defender ?= scope:crypt_balance_crown_check_owner } }
+			set_variable = { name = crypt_balance_crown_last_defender value = scope:crypt_balance_crown_check_owner }
+			set_variable = { name = crypt_balance_crown_bad_months value = 0 }
+			set_variable = { name = crypt_balance_crown_severe_months value = 0 }
+		}
+		set_variable = { name = crypt_balance_crown_check_pending value = scope:crypt_balance_crown_check_owner days = 45 }
+		save_scope_as = crypt_balance_crown_war
+		primary_defender = { trigger_event = { on_action = crypt_balance_check_crown_war_vassals months = 1 } }
+	}
+}
+
+crypt_balance_update_crown_war_vassals_effect = {
+	set_local_variable = { name = crypt_balance_crown_attack_power value = 0 }
+	set_local_variable = { name = crypt_balance_crown_defense_power value = 0 }
+	every_war_attacker = {
+		limit = {
+			save_temporary_scope_as = crypt_balance_crown_war_attacker_participant
+			NOT = {
+				scope:crypt_balance_crown_war = {
+					is_target_in_variable_list = {
+						name = crypt_balance_crown_war_defectors
+						target = scope:crypt_balance_crown_war_attacker_participant
+					}
+				}
+			}
+		}
+		change_local_variable = { name = crypt_balance_crown_attack_power add = military_power }
+	}
+	every_war_defender = {
+		change_local_variable = { name = crypt_balance_crown_defense_power add = military_power }
+	}
+	save_scope_value_as = {
+		name = crypt_balance_crown_power_ratio
+		value = {
+			value = local_var:crypt_balance_crown_attack_power
+			divide = { value = local_var:crypt_balance_crown_defense_power min = 1 }
+		}
+	}
+	if = {
+		limit = { attacker_war_score >= 40 scope:crypt_balance_crown_power_ratio >= 1.4 }
+		set_variable = {
+			name = crypt_balance_crown_severe_months
+			value = { value = var:crypt_balance_crown_severe_months add = 1 max = 2 }
+		}
+	}
+	else = { set_variable = { name = crypt_balance_crown_severe_months value = 0 } }
+	if = {
+		limit = { attacker_war_score >= 15 scope:crypt_balance_crown_power_ratio >= 1.15 }
+		set_variable = {
+			name = crypt_balance_crown_bad_months
+			value = { value = var:crypt_balance_crown_bad_months add = 1 max = 2 }
+		}
+		if = {
+			limit = { var:crypt_balance_crown_bad_months >= 2 }
+			crypt_balance_roll_crown_war_vassals_effect = yes
+		}
+	}
+	else = { set_variable = { name = crypt_balance_crown_bad_months value = 0 } }
+}
+
+crypt_balance_roll_crown_war_vassals_effect = {
+	save_scope_as = target # Used by the vanilla war-join eligibility checks.
+	primary_attacker = { save_scope_as = crypt_balance_crown_attacker }
+	primary_defender = {
+		save_scope_as = crypt_balance_crown_defender
+		every_vassal = {
+			limit = {
+				is_ai = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_county
+				is_imprisoned = no
+				is_incapable = no
+				save_temporary_scope_as = crypt_balance_crown_war_candidate
+				scope:crypt_balance_crown_war = {
+					NOT = { is_participant = scope:crypt_balance_crown_war_candidate }
+					NOT = {
+						is_target_in_variable_list = {
+							name = crypt_balance_crown_war_defectors
+							target = scope:crypt_balance_crown_war_candidate
+						}
+					}
+				}
+			}
+			save_scope_as = crypt_balance_crown_war_joiner
+			if = {
+				limit = {
+					crypt_balance_can_defect_in_crown_war_trigger = yes
+					joiner_not_already_in_another_war_with_any_target_war_participants_trigger = {
+						WARRIOR = scope:crypt_balance_crown_attacker
+						JOINER = scope:crypt_balance_crown_war_joiner
+					}
+				}
+				crypt_balance_roll_crown_war_join_effect = { SIDE = flag:attacker }
+			}
+			else_if = {
+				limit = {
+					crypt_balance_can_defend_in_crown_war_trigger = yes
+					joiner_not_already_in_another_war_with_any_target_war_participants_trigger = {
+						WARRIOR = scope:crypt_balance_crown_defender
+						JOINER = scope:crypt_balance_crown_war_joiner
+					}
+					can_join_war_liege_vassal_check_trigger = {
+						WARRIOR = scope:crypt_balance_crown_defender
+						JOINER = scope:crypt_balance_crown_war_joiner
+					}
+				}
+				crypt_balance_roll_crown_war_join_effect = { SIDE = flag:defender }
+			}
+		}
+	}
+}
+
+crypt_balance_roll_crown_war_join_effect = {
+	save_scope_value_as = {
+		name = crypt_balance_crown_join_chance
+		value = {
+			value = 2
+			if = { limit = { scope:crypt_balance_crown_power_ratio >= 1.25 } add = 1 }
+			if = { limit = { scope:crypt_balance_crown_power_ratio >= 1.35 } add = 1 }
+			if = { limit = { scope:crypt_balance_crown_power_ratio >= 1.45 } add = 1 }
+			if = {
+				limit = { $SIDE$ = flag:attacker }
+				if = { limit = { crypt_balance_crown_war_bold_trigger = yes } add = 1 }
+				if = {
+					limit = { opinion = { target = scope:crypt_balance_crown_defender value <= -90 } }
+					add = 1
+				}
+				if = {
+					limit = { opinion = { target = scope:crypt_balance_crown_attacker value >= 40 } }
+					add = 2
+				}
+				if = {
+					limit = { opinion = { target = scope:crypt_balance_crown_attacker value <= -40 } }
+					subtract = 2
+				}
+				if = {
+					limit = { crypt_balance_crown_war_low_acceptance_trigger = yes }
+					subtract = 2
+				}
+				else_if = {
+					limit = {
+						culture = {
+							this != scope:crypt_balance_crown_attacker.culture
+							cultural_acceptance = { target = scope:crypt_balance_crown_attacker.culture value <= 50 }
+						}
+					}
+					subtract = 1
+				}
+				if = {
+					limit = { crypt_balance_crown_war_personal_enemy_trigger = yes }
+					add = 30
+					max = 40
+				}
+				else = { max = 5 }
+			}
+			else = {
+				if = { limit = { scope:crypt_balance_crown_war.attacker_war_score >= 40 } add = 1 }
+				if = {
+					limit = { opinion = { target = scope:crypt_balance_crown_attacker value <= -40 } }
+					add = 1
+				}
+				if = {
+					limit = { opinion = { target = scope:crypt_balance_crown_attacker value >= 40 } }
+					subtract = 2
+				}
+				max = 5
+			}
+			min = 0
+		}
+	}
+	random = {
+		chance = scope:crypt_balance_crown_join_chance
+		scope:crypt_balance_crown_war = {
+			set_called_to = scope:crypt_balance_crown_war_joiner
+			if = {
+				limit = { $SIDE$ = flag:attacker }
+				add_attacker = scope:crypt_balance_crown_war_joiner
+				if = {
+					limit = { is_attacker = scope:crypt_balance_crown_war_joiner }
+					add_to_variable_list = {
+						name = crypt_balance_crown_war_defectors
+						target = scope:crypt_balance_crown_war_joiner
+					}
+				}
+			}
+			else = { add_defender = scope:crypt_balance_crown_war_joiner }
+		}
+		if = {
+			limit = { scope:crypt_balance_crown_war = { is_participant = scope:crypt_balance_crown_war_joiner } }
+			add_to_variable_list = { name = joined_as_ally target = scope:crypt_balance_crown_war }
+		}
+	}
+}

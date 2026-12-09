@@ -1,0 +1,69 @@
+on_war_started = { on_actions = { crypt_balance_start_crown_war_vassal_checks } }
+on_war_transferred = { on_actions = { crypt_balance_start_crown_war_vassal_checks } }
+quarterly_playable_pulse = { on_actions = { crypt_balance_resume_crown_war_vassal_checks } }
+on_war_won_defender = { on_actions = { crypt_balance_punish_crown_war_defectors } }
+
+crypt_balance_start_crown_war_vassal_checks = {
+	trigger = { scope:war ?= { crypt_balance_is_external_crown_claim_war_trigger = yes } }
+	effect = { scope:war = { crypt_balance_schedule_crown_war_vassal_check_effect = yes } }
+}
+
+crypt_balance_resume_crown_war_vassal_checks = {
+	trigger = { is_at_war = yes }
+	effect = {
+		every_character_war = {
+			limit = {
+				primary_defender = root
+				crypt_balance_is_external_crown_claim_war_trigger = yes
+			}
+			crypt_balance_schedule_crown_war_vassal_check_effect = yes
+		}
+	}
+}
+
+crypt_balance_check_crown_war_vassals = {
+	trigger = {
+		any_character_war = {
+			this = scope:crypt_balance_crown_war
+			primary_defender = root
+			var:crypt_balance_crown_check_pending ?= root
+			crypt_balance_is_external_crown_claim_war_trigger = yes
+		}
+	}
+	effect = {
+		scope:crypt_balance_crown_war = {
+			remove_variable = crypt_balance_crown_check_pending
+			crypt_balance_update_crown_war_vassals_effect = yes
+			crypt_balance_schedule_crown_war_vassal_check_effect = yes
+		}
+	}
+}
+
+crypt_balance_punish_crown_war_defectors = {
+	trigger = {
+		scope:war ?= { has_variable_list = crypt_balance_crown_war_defectors }
+	}
+	effect = {
+		scope:war = {
+			every_in_list = {
+				variable = crypt_balance_crown_war_defectors
+				limit = { is_alive = yes }
+				if = {
+					limit = { has_trait = loyal }
+					remove_trait = loyal
+				}
+			if = {
+				limit = { NOT = { has_trait = disloyal } }
+				add_trait = disloyal
+			}
+				save_temporary_scope_as = crypt_balance_convicted_defector
+				scope:defender = {
+					add_opinion = {
+						target = scope:crypt_balance_convicted_defector
+						modifier = treachery_opinion
+					}
+				}
+			}
+		}
+	}
+}

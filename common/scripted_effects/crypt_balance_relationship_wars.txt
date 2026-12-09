@@ -1,0 +1,73 @@
+﻿# War scope. Take candidates from direct relationships with the two war leaders.
+crypt_balance_check_relationship_war_effect = {
+	save_scope_as = crypt_balance_relationship_war
+	save_scope_as = target # Required by the vanilla liege/vassal war-join check.
+	primary_attacker = { save_scope_as = crypt_balance_relationship_attacker }
+	primary_defender = { save_scope_as = crypt_balance_relationship_defender }
+	crypt_balance_check_relationship_war_side_effect = {
+		SUPPORT = scope:crypt_balance_relationship_attacker
+		OPPOSE = scope:crypt_balance_relationship_defender
+		SIDE = flag:attacker
+	}
+	crypt_balance_check_relationship_war_side_effect = {
+		SUPPORT = scope:crypt_balance_relationship_defender
+		OPPOSE = scope:crypt_balance_relationship_attacker
+		SIDE = flag:defender
+	}
+}
+
+crypt_balance_check_relationship_war_side_effect = {
+	$SUPPORT$ = {
+		every_relation = {
+			type = friend
+			crypt_balance_try_relationship_war_join_effect = { SUPPORT = $SUPPORT$ OPPOSE = $OPPOSE$ SIDE = $SIDE$ }
+		}
+	}
+	$OPPOSE$ = {
+		every_relation = {
+			type = rival
+			crypt_balance_try_relationship_war_join_effect = { SUPPORT = $SUPPORT$ OPPOSE = $OPPOSE$ SIDE = $SIDE$ }
+		}
+	}
+}
+
+crypt_balance_try_relationship_war_join_effect = {
+	if = {
+		limit = {
+			is_ai = yes
+			is_landed = yes
+			highest_held_title_tier >= tier_county
+			is_imprisoned = no
+			is_incapable = no
+			is_in_debt = no
+			is_at_war = no
+			crypt_balance_crown_war_bold_trigger = yes
+			# Stay out when a personal relationship gives a reason to support each side.
+			NOR = {
+				any_targeting_faction = { always = yes }
+				has_relation_friend = $OPPOSE$
+				has_relation_best_friend = $OPPOSE$
+				has_relation_rival = $SUPPORT$
+				has_relation_nemesis = $SUPPORT$
+			}
+			save_temporary_scope_as = crypt_balance_relationship_candidate
+			can_join_war_liege_vassal_check_trigger = {
+				WARRIOR = $SUPPORT$
+				JOINER = scope:crypt_balance_relationship_candidate
+			}
+		}
+		save_scope_as = crypt_balance_relationship_joiner
+		scope:crypt_balance_relationship_war = {
+			set_called_to = scope:crypt_balance_relationship_joiner
+			if = {
+				limit = { $SIDE$ = flag:attacker }
+				add_attacker = scope:crypt_balance_relationship_joiner
+			}
+			else = { add_defender = scope:crypt_balance_relationship_joiner }
+		}
+		if = {
+			limit = { scope:crypt_balance_relationship_war = { is_participant = scope:crypt_balance_relationship_joiner } }
+			add_to_variable_list = { name = joined_as_ally target = scope:crypt_balance_relationship_war }
+		}
+	}
+}

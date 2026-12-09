@@ -17,10 +17,13 @@ crypt_balance_check_relationship_war_effect = {
 }
 
 crypt_balance_check_relationship_war_side_effect = {
-	$SUPPORT$ = {
-		every_relation = {
-			type = friend
-			crypt_balance_try_relationship_war_join_effect = { SUPPORT = $SUPPORT$ OPPOSE = $OPPOSE$ SIDE = $SIDE$ }
+	if = {
+		limit = { $SIDE$ = flag:defender }
+		$SUPPORT$ = {
+			every_relation = {
+				type = friend
+				crypt_balance_try_relationship_war_join_effect = { SUPPORT = $SUPPORT$ OPPOSE = $OPPOSE$ SIDE = $SIDE$ }
+			}
 		}
 	}
 	$OPPOSE$ = {

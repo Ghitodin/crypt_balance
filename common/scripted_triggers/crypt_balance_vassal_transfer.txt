@@ -1,0 +1,12 @@
+﻿# Character scope: the vassal being transferred.
+crypt_balance_can_grant_vassal_to_recipient_trigger = {
+	trigger_if = {
+		limit = { scope:recipient.liege ?= scope:puppet_or_actor }
+		primary_title = { save_temporary_scope_as = crypt_balance_transferred_vassal_title }
+		scope:recipient = {
+			any_held_title = {
+				is_de_jure_liege_or_above_target = scope:crypt_balance_transferred_vassal_title
+			}
+		}
+	}
+}

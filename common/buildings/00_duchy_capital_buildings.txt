@@ -888,7 +888,6 @@ burial_site_01 = {
 		court_grandeur_baseline_add = 2
 		owned_legend_spread_mult = 0.2
 		legitimacy_gain_mult = 0.1
-		stress_gain_mult = -0.1 # THE MOD
 	}
 	duchy_capital_county_modifier = {
 		popular_opinion_add = building_miniscule_popular_opinion_gain
@@ -910,7 +909,7 @@ burial_site_01 = {
 	flag = duchy_building
 
 	ai_value = {
-		base = 15
+		base = 10
 		ai_pious_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
 		ai_popular_opinion_need_modifier = yes
@@ -941,7 +940,6 @@ burial_site_02 = {
 		court_grandeur_baseline_add = 3
 		owned_legend_spread_mult = 0.25
 		legitimacy_gain_mult = 0.125
-		stress_gain_mult = -0.15 # THE MOD
 	}
 	duchy_capital_county_modifier = {
 		popular_opinion_add = building_miniscule_popular_opinion_gain
@@ -961,7 +959,7 @@ burial_site_02 = {
 	flag = duchy_building
 
 	ai_value = {
-		base = 15
+		base = 10
 		ai_pious_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
 		ai_popular_opinion_need_modifier = yes
@@ -992,7 +990,6 @@ burial_site_03 = {
 		court_grandeur_baseline_add = 4
 		owned_legend_spread_mult = 0.3
 		legitimacy_gain_mult = 0.15
-		stress_gain_mult = -0.2 # THE MOD
 	}
 	duchy_capital_county_modifier = {
 		popular_opinion_add = building_minor_popular_opinion_gain
@@ -1012,7 +1009,7 @@ burial_site_03 = {
 	flag = duchy_building
 
 	ai_value = {
-		base = 15
+		base = 10
 		ai_pious_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
 		ai_popular_opinion_need_modifier = yes
@@ -1161,7 +1158,7 @@ royal_garden_01 = {
 	flag = duchy_building
 
 	ai_value = {
-		base = 15
+		base = 10
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -1209,7 +1206,7 @@ royal_garden_02 = {
 	flag = duchy_building
 
 	ai_value = {
-		base = 15
+		base = 10
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -1257,7 +1254,7 @@ royal_garden_03 = {
 	flag = duchy_building
 
 	ai_value = {
-		base = 15
+		base = 10
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -1390,10 +1387,9 @@ leisure_palace_01 = {
 
 	character_modifier = {
 		monthly_prestige_gain_mult = 0.05
-		stress_loss_mult = 0.1
-		owned_hostile_scheme_success_chance_add = 10
+		stress_loss_mult = 0.15
+		owned_hostile_scheme_success_chance_add = 5
 		owned_personal_scheme_success_chance_add = 5
-		monthly_dynasty_prestige_mult = 0.03 # THE MOD
 	}
 
 	next_building = leisure_palace_02
@@ -1446,10 +1442,9 @@ leisure_palace_02 = {
 
 	character_modifier = {
 		monthly_prestige_gain_mult = 0.075
-		stress_loss_mult = 0.15
+		stress_loss_mult = 0.2
 		owned_hostile_scheme_success_chance_add = 10
 		owned_personal_scheme_success_chance_add = 10
-		monthly_dynasty_prestige_mult = 0.04 # THE MOD
 	}
 
 	next_building = leisure_palace_03
@@ -1486,10 +1481,9 @@ leisure_palace_03 = {
 
 	character_modifier = {
 		monthly_prestige_gain_mult = 0.1
-		stress_loss_mult = 0.2
-		owned_hostile_scheme_success_chance_add = 20
+		stress_loss_mult = 0.25
+		owned_hostile_scheme_success_chance_add = 15
 		owned_personal_scheme_success_chance_add = 15
-		monthly_dynasty_prestige_mult = 0.05 # THE MOD
 	}
 
 	next_building = leisure_palace_04
@@ -1615,18 +1609,11 @@ royal_forest_01 = {
 	flag = duchy_building
 
 	ai_value = {
-		base = 15
+		base = 10
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_duchy_district_building_modifier = { LEVEL = 1 }
-	}
-	character_modifier = {
-		diplomacy = 1 # THE MOD
-		monthly_prestige_gain_mult = 0.05
-		stress_gain_mult = -0.1
-		owned_personal_scheme_success_chance_add = 10 # THE MOD
-		monthly_dynasty_prestige_mult = 0.03 # THE MOD
 	}
 }
 
@@ -1660,18 +1647,11 @@ royal_forest_02 = {
 	flag = duchy_building
 
 	ai_value = {
-		base = 15
+		base = 10
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_duchy_district_building_modifier = { LEVEL = 2 }
-	}
-	character_modifier = {
-		diplomacy = 2 # THE MOD
-		monthly_prestige_gain_mult = 0.07
-		stress_gain_mult = -0.15
-		owned_personal_scheme_success_chance_add = 15 # THE MOD
-		monthly_dynasty_prestige_mult = 0.04 # THE MOD
 	}
 }
 
@@ -1705,18 +1685,11 @@ royal_forest_03 = {
 	flag = duchy_building
 
 	ai_value = {
-		base = 15
+		base = 10
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_duchy_district_building_modifier = { LEVEL = 3 }
-	}
-	character_modifier = {
-		diplomacy = 3 # THE MOD
-		monthly_prestige_gain_mult = 0.1
-		stress_gain_mult = -0.2
-		owned_personal_scheme_success_chance_add = 20 # THE MOD
-		monthly_dynasty_prestige_mult = 0.05 # THE MOD
 	}
 }
 

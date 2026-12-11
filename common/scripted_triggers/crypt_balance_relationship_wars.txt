@@ -1,0 +1,54 @@
+crypt_balance_relationship_war_available_trigger = {
+	is_landed = yes
+	highest_held_title_tier >= tier_county
+	is_imprisoned = no
+	is_incapable = no
+	is_in_debt = no
+	is_at_war = no
+	NOT = {
+		any_targeting_faction = {
+			OR = {
+				any_faction_member = { always = yes }
+				any_faction_county_member = { always = yes }
+			}
+		}
+	}
+}
+
+# War scope. scope:recipient is the leader the player offers to support.
+crypt_balance_player_relationship_war_trigger = {
+	scope:actor = {
+		is_ai = no
+		crypt_balance_relationship_war_available_trigger = yes
+	}
+	trigger_if = {
+		limit = { primary_defender = scope:recipient }
+		primary_attacker = { save_temporary_scope_as = crypt_balance_relationship_war_opponent }
+		scope:actor = {
+			OR = {
+				has_relation_friend = scope:recipient
+				has_relation_best_friend = scope:recipient
+				has_relation_rival = scope:crypt_balance_relationship_war_opponent
+				has_relation_nemesis = scope:crypt_balance_relationship_war_opponent
+			}
+		}
+	}
+	trigger_else = {
+		primary_attacker = scope:recipient
+		primary_defender = { save_temporary_scope_as = crypt_balance_relationship_war_opponent }
+		scope:actor = {
+			OR = {
+				has_relation_rival = scope:crypt_balance_relationship_war_opponent
+				has_relation_nemesis = scope:crypt_balance_relationship_war_opponent
+			}
+		}
+	}
+	scope:actor = {
+		NOR = {
+			has_relation_friend = scope:crypt_balance_relationship_war_opponent
+			has_relation_best_friend = scope:crypt_balance_relationship_war_opponent
+			has_relation_rival = scope:recipient
+			has_relation_nemesis = scope:recipient
+		}
+	}
+}

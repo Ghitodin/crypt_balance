@@ -2471,8 +2471,16 @@ join_war_interaction = {
 			}
 		}
 
-		# special exception for liege trying to put down his vassal's peasant revolt
 		trigger_if = {
+			limit = {
+				scope:recipient = {
+					any_character_war = { crypt_balance_player_relationship_war_trigger = yes }
+				}
+			}
+			always = yes
+		}
+		# special exception for liege trying to put down his vassal's peasant revolt
+		trigger_else_if = {
 			limit = {
 				scope:actor = { target_is_vassal_or_below = scope:recipient }
 			}
@@ -2677,8 +2685,13 @@ join_war_interaction = {
 			# recipient is war leader
 			is_war_leader = scope:recipient
 
-			# special exception for tributaries and suzerains to fight for one another
 			trigger_if = {
+				limit = { crypt_balance_player_relationship_war_trigger = yes }
+				always = yes
+			}
+
+			# special exception for tributaries and suzerains to fight for one another
+			trigger_else_if = {
 				limit = {
 					OR = {
 						scope:actor = {

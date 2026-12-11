@@ -885,7 +885,7 @@ burial_site_01 = {
 
 	character_modifier = {
 		monthly_piety = 0.3
-		court_grandeur_baseline_add = 2
+		court_grandeur_baseline_add = 1
 		owned_legend_spread_mult = 0.2
 		legitimacy_gain_mult = 0.1
 	}
@@ -937,7 +937,7 @@ burial_site_02 = {
 
 	character_modifier = {
 		monthly_piety = 0.4
-		court_grandeur_baseline_add = 3
+		court_grandeur_baseline_add = 2
 		owned_legend_spread_mult = 0.25
 		legitimacy_gain_mult = 0.125
 	}
@@ -987,7 +987,7 @@ burial_site_03 = {
 
 	character_modifier = {
 		monthly_piety = 0.5
-		court_grandeur_baseline_add = 4
+		court_grandeur_baseline_add = 3
 		owned_legend_spread_mult = 0.3
 		legitimacy_gain_mult = 0.15
 	}
@@ -1037,7 +1037,7 @@ burial_site_04 = {
 
 	character_modifier = {
 		monthly_piety = 0.75
-		court_grandeur_baseline_add = 5
+		court_grandeur_baseline_add = 4
 		owned_legend_spread_mult = 0.35
 		legitimacy_gain_mult = 0.175
 	}
@@ -1087,7 +1087,7 @@ burial_site_05 = {
 
 	character_modifier = {
 		monthly_piety = 1
-		court_grandeur_baseline_add = 6
+		court_grandeur_baseline_add = 5
 		owned_legend_spread_mult = 0.4
 		legitimacy_gain_mult = 0.2
 	}
@@ -1142,7 +1142,7 @@ royal_garden_01 = {
 	character_modifier = {
 		monthly_prestige_gain_mult = 0.05
 		stress_gain_mult = -0.1
-		court_grandeur_baseline_add = 4
+		court_grandeur_baseline_add = 1
 	}
 	duchy_capital_county_modifier = {
 		popular_opinion_add = building_miniscule_popular_opinion_gain
@@ -1192,7 +1192,7 @@ royal_garden_02 = {
 	character_modifier = {
 		monthly_prestige_gain_mult = 0.075
 		stress_gain_mult = -0.15
-		court_grandeur_baseline_add = 6
+		court_grandeur_baseline_add = 2
 	}
 	duchy_capital_county_modifier = {
 		popular_opinion_add = building_miniscule_popular_opinion_gain
@@ -1240,7 +1240,7 @@ royal_garden_03 = {
 	character_modifier = {
 		monthly_prestige_gain_mult = 0.1
 		stress_gain_mult = -0.2
-		court_grandeur_baseline_add = 8
+		court_grandeur_baseline_add = 3
 	}
 	duchy_capital_county_modifier = {
 		popular_opinion_add = building_minor_popular_opinion_gain
@@ -1288,7 +1288,7 @@ royal_garden_04 = {
 	character_modifier = {
 		monthly_prestige_gain_mult = 0.125
 		stress_gain_mult = -0.25
-		court_grandeur_baseline_add = 10
+		court_grandeur_baseline_add = 4
 	}
 	duchy_capital_county_modifier = {
 		popular_opinion_add = building_minor_popular_opinion_gain
@@ -1336,7 +1336,7 @@ royal_garden_05 = {
 	character_modifier = {
 		monthly_prestige_gain_mult = 0.15
 		stress_gain_mult = -0.3
-		court_grandeur_baseline_add = 12
+		court_grandeur_baseline_add = 5
 	}
 	duchy_capital_county_modifier = {
 		popular_opinion_add = building_moderate_popular_opinion_gain

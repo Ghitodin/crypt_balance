@@ -8218,7 +8218,7 @@ strong = {
 		physique_bad
 	}
 	prowess = 4
-	health = 0.5
+	health = 0.25
 	physical = yes
 	
 	culture_modifier = {

@@ -298,7 +298,7 @@ iron_crown_modifier = {
 }
 
 nikephoros_crown_modifier = {
-	monthly_martial_lifestyle_xp_gain_mult = 0.15
+	monthly_martial_lifestyle_xp_gain_mult = 0.075
 	court_grandeur_baseline_add = 4
 	heavy_cavalry_maintenance_mult = -0.1
 }
@@ -339,7 +339,7 @@ sutta_pitaka_modifier = {
 	monthly_piety = 0.5
 	court_grandeur_baseline_add = 3
 	monthly_dynasty_prestige_mult = 0.05
-	monthly_learning_lifestyle_xp_gain_mult = 0.15
+	monthly_learning_lifestyle_xp_gain_mult = 0.075
 }
 
 abhidhamma_pitaka_modifier = {
@@ -716,7 +716,7 @@ statue_roman_woman_modifier = {
 hydraulic_organ_modifier = {
 	courtly_opinion = 4
 	courtier_opinion = 3
-	monthly_learning_lifestyle_xp_gain_mult = 0.05
+	monthly_learning_lifestyle_xp_gain_mult = 0.025
 	learning_per_influence_level = 1
 	court_grandeur_baseline_add = 5
 	zealot_opinion = -2
@@ -724,8 +724,8 @@ hydraulic_organ_modifier = {
 
 double_moon_modifier = {
 	attraction_opinion = 1
-	monthly_diplomacy_lifestyle_xp_gain_mult = 0.05
-	monthly_learning_lifestyle_xp_gain_mult = 0.05
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.025
+	monthly_learning_lifestyle_xp_gain_mult = 0.025
 	courting_scheme_phase_duration_add = miniscule_scheme_phase_duration_bonus_value
 	seduce_scheme_phase_duration_add = miniscule_scheme_phase_duration_bonus_value
 }
@@ -834,13 +834,13 @@ eight_fold_chest_modifier = {
 artifact_chinese_armillary_sphere = {
 	legitimacy_gain_mult = 0.08
 	cultural_head_fascination_mult = 0.1
-	monthly_learning_lifestyle_xp_gain_mult = 0.1
+	monthly_learning_lifestyle_xp_gain_mult = 0.05
 	learning = 2
 	court_grandeur_baseline_add = 3
 }
 
 complete_essentials_for_the_military_classics = {
-	monthly_martial_lifestyle_xp_gain_mult = 0.15
+	monthly_martial_lifestyle_xp_gain_mult = 0.075
 	court_grandeur_baseline_add = 4
 	knight_effectiveness_mult = 0.05
 	heavy_infantry_toughness_mult = 0.05

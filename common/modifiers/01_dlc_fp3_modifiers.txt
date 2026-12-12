@@ -404,7 +404,7 @@ fp3_artifact_shahnameh_modifier = {
 fp3_artifact_persian_epic_modifier = {
 	court_grandeur_baseline_add = 3
 	monthly_dynasty_prestige_mult = 0.05
-	monthly_diplomacy_lifestyle_xp_gain_mult = 0.1
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.05
 }
 
 fp3_broken_icehouses_county_modifier = {

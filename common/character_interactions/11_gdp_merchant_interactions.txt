@@ -3057,6 +3057,11 @@ loan_money_interaction = {
 		}
 	}
 	can_send = {
+		# AI merchants only offer loans to AI rulers.
+		OR = {
+			scope:actor = { is_ai = no }
+			scope:recipient = { is_ai = yes }
+		}
 		scope:recipient = {
 			is_landed_or_landless_administrative = yes
 			gdp_loan_money_eligible_borrower_trigger = yes

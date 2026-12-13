@@ -68,10 +68,10 @@ asawira = { #Iranian knights in early caliphal armies. Can be restored as a mili
 tarkhan = {
 	type = heavy_cavalry
 	
-	damage = 77
-	toughness = 27
-	pursuit = 27
-	screen = 9
+	damage = 110
+	toughness = 30
+	pursuit = 30
+	screen = 10
 	
 	control_value = 10
 

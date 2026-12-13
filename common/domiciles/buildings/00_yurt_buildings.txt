@@ -93,7 +93,7 @@ yurt_main_01 = {
 	character_modifier = {
 		domicile_external_slots_capacity_add = 2
 		domicile_monthly_prestige_add = 1
-		domicile_monthly_gold_add = 0.125
+		domicile_monthly_gold_add = 0.25
 		additional_fort_level = 1
 	}
 
@@ -132,7 +132,7 @@ yurt_main_02 = {
 		domicile_external_slots_capacity_add = 1
 		domicile_monthly_prestige_add = 0.5
 		herd_capacity_mult = 0.05
-		domicile_monthly_gold_add = 0.125
+		domicile_monthly_gold_add = 0.25
 	}
 
 	province_modifier = {
@@ -180,7 +180,7 @@ yurt_main_03 = {
 
 	character_modifier = {
 		domicile_external_slots_capacity_add = 1
-		domicile_monthly_gold_add = 0.125
+		domicile_monthly_gold_add = 0.25
 		domicile_monthly_prestige_add = 0.5
 		herd_capacity_mult = 0.05
 		additional_fort_level = 1
@@ -236,7 +236,7 @@ yurt_main_04 = {
 
 	character_modifier = {
 		domicile_external_slots_capacity_add = 1
-		domicile_monthly_gold_add = 0.125
+		domicile_monthly_gold_add = 0.25
 		domicile_monthly_prestige_add = 0.5
 		herd_capacity_mult = 0.05
 		additional_fort_level = 1
@@ -293,7 +293,7 @@ yurt_main_05 = {
 
 	character_modifier = {
 		domicile_external_slots_capacity_add = 1
-		domicile_monthly_gold_add = 0.25
+		domicile_monthly_gold_add = 0.5
 		domicile_monthly_prestige_add = 0.5
 		herd_capacity_mult = 0.05
 		additional_fort_level = 2
@@ -348,7 +348,7 @@ yurt_main_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.25
+		domicile_monthly_gold_add = 0.50
 		additional_fort_level = 2
 		domicile_monthly_prestige_add = 0.5
 		herd_capacity_mult = 0.05
@@ -5367,6 +5367,8 @@ mass_warfare_yurt_01 = {
 	}
 
 	character_modifier = {
+		men_at_arms_cap = 1
+		men_at_arms_limit = 1
 		archer_cavalry_damage_mult = 0.1
 		light_cavalry_damage_mult = 0.1
 		nomadic_horde_damage_mult = 0.1
@@ -5532,6 +5534,7 @@ mass_warfare_yurt_05 = {
 	}
 
 	character_modifier = {
+		men_at_arms_limit = 1
 	}
 
 	parameters = {
@@ -5571,6 +5574,7 @@ mass_warfare_yurt_06 = {
 	}
 
 	character_modifier = {
+		men_at_arms_cap = 1
 		men_at_arms_limit = 1
 		archer_cavalry_toughness_mult = 0.1
 		light_cavalry_toughness_mult = 0.1
@@ -5617,6 +5621,8 @@ lcav_yurt_01 = {
 	}
 
 	character_modifier = {
+		archer_cavalry_max_size_add = 1
+		light_cavalry_max_size_add = 1
 		archer_cavalry_pursuit_add = 10
 		light_cavalry_pursuit_add = 10
 		movement_speed = 0.05
@@ -5709,6 +5715,8 @@ lcav_yurt_04 = {
 	}
 
 	character_modifier = {
+		archer_cavalry_max_size_add = 1
+		light_cavalry_max_size_add = 1
 		movement_speed = 0.05
 	}
 
@@ -5772,6 +5780,8 @@ lcav_yurt_06 = {
 	}
 
 	character_modifier = {
+		archer_cavalry_max_size_add = 1
+		light_cavalry_max_size_add = 1
 		archer_cavalry_toughness_mult = 0.2
 		light_cavalry_toughness_mult = 0.2
 		movement_speed = 0.05
@@ -5841,6 +5851,8 @@ foot_archer_yurt_02 = {
 	}
 
 	character_modifier = {
+		archers_max_size_add = 1
+		skirmishers_max_size_add = 1
 	}
 
 	ai_value = {
@@ -5959,8 +5971,8 @@ foot_archer_yurt_06 = {
 	}
 
 	character_modifier = {
-		archers_max_size_add = 1
-		skirmishers_max_size_add = 1
+		archers_max_size_add = 2
+		skirmishers_max_size_add = 2
 	}
 
 	ai_value = {
@@ -6775,7 +6787,7 @@ court_yurt_01 = {
 		cowed_vassal_herd_contribution_mult = 0.04
 		owned_hostile_scheme_success_chance_add = 4
 		owned_personal_scheme_success_chance_add = 4
-		tributary_tax_mult = 0.02
+		tributary_tax_mult = 0.04
 		vassal_herd_contribution_mult = 0.04
 		herd_capacity_mult = 0.04
 	}
@@ -6811,7 +6823,7 @@ court_yurt_02 = {
 
 	character_modifier = {
 		owned_personal_scheme_success_chance_add = 2
-		tributary_tax_mult = 0.02
+		tributary_tax_mult = 0.04
 		vassal_herd_contribution_mult = 0.04
 		cowed_vassal_herd_contribution_mult = 0.04
 		owned_hostile_scheme_success_chance_add = 4
@@ -6850,7 +6862,7 @@ court_yurt_03 = {
 	}
 
 	character_modifier = {
-		tributary_tax_mult = 0.02
+		tributary_tax_mult = 0.04
 		owned_personal_scheme_success_chance_add = 4
 		vassal_herd_contribution_mult = 0.04
 		cowed_vassal_herd_contribution_mult = 0.04
@@ -6894,7 +6906,7 @@ court_yurt_04 = {
 	}
 
 	character_modifier = {
-		tributary_tax_mult = 0.02
+		tributary_tax_mult = 0.04
 		owned_personal_scheme_success_chance_add = 6
 		vassal_herd_contribution_mult = 0.04
 		cowed_vassal_herd_contribution_mult = 0.04
@@ -6944,7 +6956,7 @@ court_yurt_05 = {
 	}
 
 	character_modifier = {
-		tributary_tax_mult = 0.02
+		tributary_tax_mult = 0.04
 		owned_personal_scheme_success_chance_add = 6
 		vassal_herd_contribution_mult = 0.04
 		cowed_vassal_herd_contribution_mult = 0.04
@@ -6990,7 +7002,7 @@ court_yurt_06 = {
 	}
 
 	character_modifier = {
-		tributary_tax_mult = 0.02
+		tributary_tax_mult = 0.04
 		owned_personal_scheme_success_chance_add = 6
 		vassal_herd_contribution_mult = 0.04
 		cowed_vassal_herd_contribution_mult = 0.04
@@ -7038,7 +7050,7 @@ tributary_yurt_01 = {
 	}
 
 	character_modifier = {
-		tributary_tax_mult = 0.02
+		tributary_tax_mult = 0.04
 	}
 
 	ai_value = {
@@ -7067,7 +7079,7 @@ tributary_yurt_02 = {
 	}
 
 	character_modifier = {
-		tributary_tax_mult = 0.02
+		tributary_tax_mult = 0.04
 	}
 
 	parameters = {
@@ -7100,7 +7112,7 @@ tributary_yurt_03 = {
 	}
 
 	character_modifier = {
-		tributary_tax_mult = 0.02
+		tributary_tax_mult = 0.04
 	}
 
 	parameters = {
@@ -7133,7 +7145,7 @@ tributary_yurt_04 = {
 	}
 
 	character_modifier = {
-		tributary_tax_mult = 0.02
+		tributary_tax_mult = 0.04
 	}
 
 	parameters = {
@@ -7166,7 +7178,7 @@ tributary_yurt_05 = {
 	}
 
 	character_modifier = {
-		tributary_tax_mult = 0.02
+		tributary_tax_mult = 0.04
 	}
 
 	parameters = {
@@ -7199,7 +7211,7 @@ tributary_yurt_06 = {
 	}
 
 	character_modifier = {
-		tributary_tax_mult = 0.02
+		tributary_tax_mult = 0.04
 	}
 
 	parameters = {
@@ -12115,7 +12127,7 @@ trade_yurt_01 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.3
 		monthly_income_from_herd_mult = 0.005
 	}
 
@@ -12163,7 +12175,7 @@ trade_yurt_02 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.3
 		monthly_income_from_herd_mult = 0.005
 	}
 
@@ -12211,7 +12223,7 @@ trade_yurt_03 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.3
 		monthly_income_from_herd_mult = 0.01
 	}
 
@@ -12259,7 +12271,7 @@ trade_yurt_04 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.3
 		monthly_income_from_herd_mult = 0.01
 	}
 
@@ -12312,7 +12324,7 @@ trade_yurt_05 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.3
 		monthly_income_from_herd_mult = 0.015
 	}
 
@@ -12361,7 +12373,7 @@ trade_yurt_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.25
+		domicile_monthly_gold_add = 0.5
 		monthly_income_from_herd_mult = 0.015
 	}
 
@@ -12410,7 +12422,7 @@ paiza_yurt_01 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.3
 	}
 
 	ai_value = {
@@ -12439,7 +12451,7 @@ paiza_yurt_02 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.3
 	}
 
 	parameters = {
@@ -12473,7 +12485,7 @@ paiza_yurt_03 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.3
 	}
 
 	parameters = {
@@ -12507,7 +12519,7 @@ paiza_yurt_04 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.3
 	}
 
 	province_modifier = {
@@ -12545,7 +12557,7 @@ paiza_yurt_05 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.3
 	}
 
 	parameters = {
@@ -12584,7 +12596,7 @@ paiza_yurt_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.25
+		domicile_monthly_gold_add = 0.5
 	}
 
 	province_modifier = {
@@ -12824,7 +12836,7 @@ merchant_yurt_01 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = 0.2
 	}
 
 	ai_value = {
@@ -12853,7 +12865,7 @@ merchant_yurt_02 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = 0.2
 	}
 
 	parameters = {
@@ -12886,7 +12898,7 @@ merchant_yurt_03 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = 0.2
 	}
 
 	parameters = {
@@ -12919,7 +12931,7 @@ merchant_yurt_04 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = 0.2
 	}
 
 	parameters = {
@@ -12952,7 +12964,7 @@ merchant_yurt_05 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = 0.2
 	}
 
 	parameters = {
@@ -12985,7 +12997,7 @@ merchant_yurt_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.3
 	}
 
 	parameters = {
@@ -13022,7 +13034,7 @@ fertility_trade_yurt_01 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.1
 		character_capital_monthly_county_fertility_growth_add = 0.02
 	}
 
@@ -13056,7 +13068,7 @@ fertility_trade_yurt_02 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.1
 		character_capital_monthly_county_fertility_growth_add = 0.02
 	}
 
@@ -13090,7 +13102,7 @@ fertility_trade_yurt_03 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.1
 		character_capital_monthly_county_fertility_growth_add = 0.02
 	}
 
@@ -13124,7 +13136,7 @@ fertility_trade_yurt_04 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.1
 		character_capital_monthly_county_fertility_growth_add = 0.02
 	}
 
@@ -13158,7 +13170,7 @@ fertility_trade_yurt_05 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.1
 		character_capital_monthly_county_fertility_growth_add = 0.02
 	}
 
@@ -13192,7 +13204,7 @@ fertility_trade_yurt_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.125
+		domicile_monthly_gold_add = 0.25
 		character_capital_monthly_county_fertility_growth_add = 0.05
 	}
 

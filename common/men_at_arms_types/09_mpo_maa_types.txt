@@ -84,10 +84,10 @@ torch_bearers = {
 kheshig = {
 	type = archer_cavalry
 	
-	damage = 66
-	toughness = 42
-	pursuit = 17
-	screen = 25
+	damage = 94
+	toughness = 60
+	pursuit = 24
+	screen = 36
 	
 	control_value = 6
 
@@ -126,10 +126,10 @@ kheshig = {
 steppe_raiders = {
 	type = light_cavalry
 	
-	damage = 19
-	toughness = 13
-	pursuit = 26
-	screen = 26
+	damage = 22
+	toughness = 15
+	pursuit = 30
+	screen = 30
 	
 	control_value = 4
 
@@ -171,10 +171,10 @@ steppe_raiders = {
 heavy_horse_archers = {
 	type = archer_cavalry
 	
-	damage = 60
-	toughness = 27
-	pursuit = 16
-	screen = 16
+	damage = 92
+	toughness = 42
+	pursuit = 24
+	screen = 24
 	
 	control_value = 4
 
@@ -228,9 +228,9 @@ heavy_horse_archers = {
 nomad_lancers = {
 	type = heavy_cavalry
 	
-	damage = 77
-	toughness = 26
-	pursuit = 17
+	damage = 120
+	toughness = 30
+	pursuit = 20
 	screen = 0
 	
 	control_value = 6

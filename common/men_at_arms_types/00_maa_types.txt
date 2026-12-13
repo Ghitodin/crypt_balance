@@ -88,7 +88,6 @@ bowmen = {
 
 	counters = {
 		skirmishers = 1
-		archer_cavalry = 0.5
 	}
 
 	can_recruit = {

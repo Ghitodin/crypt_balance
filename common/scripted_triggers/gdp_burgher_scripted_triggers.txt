@@ -264,7 +264,14 @@ gdp_can_agitate_county_trigger = {
 }
 
 gdp_county_can_be_agitated_trigger = {
+	# Crypt Balance disables civic unrest and retains the ACTOR argument.
 	always = no
+	holder ?= {
+		this != $ACTOR$
+		burgher_liege_valid_trigger = yes
+		is_landed = yes
+	}
+	burgher_county_is_urban_trigger = yes
 }
 
 burgher_county_has_league_charter_trigger = {

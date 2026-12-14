@@ -1,0 +1,2 @@
+﻿l_russian:
+ msg_smuggling_affects_trade_desc: "Контрабанда в графстве [county.GetDefinitiveName] нарушила местную торговлю."

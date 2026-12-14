@@ -1,0 +1,2 @@
+﻿l_english:
+ msg_smuggling_affects_trade_desc: "Smugglers operating in [county.GetDefinitiveName] have disrupted local trade."

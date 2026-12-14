@@ -964,6 +964,10 @@ can_name_after_birth = {
 can_adopt_court_language = {
 	in_diplomatic_range = scope:target
 	NOT = { has_title = title:k_papal_state } # The Papacy always keeps Latin, so never let the AI shop around
+	OR = {
+		faith.religion = scope:target.faith.religion
+		scope:their_language_counties >= crypt_balance_court_language_minimum_local_counties
+	}
 }
 
 

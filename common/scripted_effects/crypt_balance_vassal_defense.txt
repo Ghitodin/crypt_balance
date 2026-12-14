@@ -1,4 +1,4 @@
-crypt_balance_accept_vassal_defense_effect = {
+﻿crypt_balance_accept_vassal_defense_effect = {
 	scope:threatened_vassal_war = {
 		hidden_effect = { set_called_to = scope:offering_vassal }
 		add_defender = scope:offering_vassal

@@ -1,4 +1,4 @@
-quarterly_playable_pulse = {
+﻿quarterly_playable_pulse = {
 	on_actions = { crypt_balance_player_court_first_child }
 }
 

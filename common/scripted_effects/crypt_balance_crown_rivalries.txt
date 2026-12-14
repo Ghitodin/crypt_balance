@@ -1,4 +1,4 @@
-# The war and the accepted ultimatum use the same faction_demand transfer type.
+﻿# The war and the accepted ultimatum use the same faction_demand transfer type.
 crypt_balance_resolve_claimant_faction_titles_effect = {
 	if = {
 		limit = { exists = scope:crypt_balance_faction_war_victory }

@@ -1,4 +1,4 @@
-namespace = crypt_balance_vassal_defense
+﻿namespace = crypt_balance_vassal_defense
 
 crypt_balance_vassal_defense.0001 = {
 	hidden = yes

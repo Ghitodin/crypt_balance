@@ -1,4 +1,4 @@
-on_title_gain = {
+﻿on_title_gain = {
 	on_actions = {
 		crypt_balance_continue_crown_rivalries
 		crypt_balance_crown_taken_in_war

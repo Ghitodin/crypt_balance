@@ -1,4 +1,4 @@
-# Scope: the house that lost the title.
+﻿# Scope: the house that lost the title.
 crypt_balance_has_title_to_recover_trigger = {
 	var:crypt_balance_recovery_title ?= {
 		exists = holder

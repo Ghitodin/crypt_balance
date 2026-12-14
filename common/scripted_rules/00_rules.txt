@@ -966,7 +966,13 @@ can_adopt_court_language = {
 	NOT = { has_title = title:k_papal_state } # The Papacy always keeps Latin, so never let the AI shop around
 	OR = {
 		faith.religion = scope:target.faith.religion
-		scope:their_language_counties >= crypt_balance_court_language_minimum_local_counties
+		AND = {
+			save_temporary_scope_value_as = {
+				name = crypt_balance_court_language_local_county_threshold
+				value = crypt_balance_court_language_minimum_local_counties
+			}
+			scope:their_language_counties >= scope:crypt_balance_court_language_local_county_threshold
+		}
 	}
 }
 

@@ -2605,7 +2605,7 @@ request_realm_priest_replacement_interaction = {
 			#Costs more to send for your monk relatives
 			if = {
 				limit = {
-					scope:secondary_recipient = {
+					scope:secondary_recipient ?= {
 						NOR = {
 							is_vassal_or_below_of = scope:actor
 							is_courtier_of = scope:actor

@@ -1,4 +1,4 @@
-on_war_started = { on_actions = { crypt_balance_start_crown_war_vassal_checks } }
+﻿on_war_started = { on_actions = { crypt_balance_start_crown_war_vassal_checks } }
 on_war_transferred = { on_actions = { crypt_balance_start_crown_war_vassal_checks } }
 quarterly_playable_pulse = { on_actions = { crypt_balance_resume_crown_war_vassal_checks } }
 on_war_won_defender = { on_actions = { crypt_balance_punish_crown_war_defectors } }

@@ -1,4 +1,4 @@
-# Root: the AI scheme owner.
+﻿# Root: the AI scheme owner.
 crypt_balance_ai_murder_self_interest_trigger = {
 	OR = {
 		ai_honor < 0

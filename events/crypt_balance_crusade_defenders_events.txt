@@ -1,4 +1,4 @@
-namespace = crypt_balance_crusade_defenders
+﻿namespace = crypt_balance_crusade_defenders
 
 crypt_balance_crusade_defenders.0001 = {
 	hidden = yes

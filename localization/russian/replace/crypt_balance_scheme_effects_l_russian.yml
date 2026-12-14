@@ -1,0 +1,2 @@
+﻿l_russian:
+ FORBID_FROM_SCHEME_EFFECT_THIRD: "[CHARACTER.GetShortUIName|U] больше не [Select_CString(CHARACTER.IsLocalPlayer, 'будете', 'будет')] участвовать в происках [SCHEME.GetName|LV] против цели «[SCHEME.GetTarget.GetName]»"

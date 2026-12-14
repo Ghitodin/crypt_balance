@@ -1,4 +1,4 @@
-# War scope. Only external claims to a kingdom currently held by the defender.
+﻿# War scope. Only external claims to a kingdom currently held by the defender.
 crypt_balance_is_external_crown_claim_war_trigger = {
 	using_cb = claim_cb
 	primary_attacker.top_liege != primary_defender.top_liege

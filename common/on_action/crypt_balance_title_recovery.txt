@@ -1,4 +1,4 @@
-on_title_gain = {
+﻿on_title_gain = {
 	on_actions = {
 		crypt_balance_finish_title_recovery
 		crypt_balance_record_lost_title

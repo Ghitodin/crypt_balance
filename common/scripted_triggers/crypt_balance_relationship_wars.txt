@@ -1,4 +1,4 @@
-crypt_balance_relationship_war_available_trigger = {
+﻿crypt_balance_relationship_war_available_trigger = {
 	is_landed = yes
 	highest_held_title_tier >= tier_county
 	is_imprisoned = no

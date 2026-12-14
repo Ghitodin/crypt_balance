@@ -1,4 +1,4 @@
-# War scope. Great holy wars and the Byzantine crusade use their own defender rules.
+﻿# War scope. Great holy wars and the Byzantine crusade use their own defender rules.
 crypt_balance_is_territorial_defensive_war_trigger = {
 	primary_attacker.top_liege != primary_defender.top_liege
 	using_civil_war_cb_trigger = no

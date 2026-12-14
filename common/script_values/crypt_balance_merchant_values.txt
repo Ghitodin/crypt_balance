@@ -1,4 +1,4 @@
-# Character scope: merchant clients of this patron, across all holdings.
+﻿# Character scope: merchant clients of this patron, across all holdings.
 crypt_balance_free_merchant_client_slots = {
 	value = invite_merchants_max_capital_merchants_value
 	every_tributary = {

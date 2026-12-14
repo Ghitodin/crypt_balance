@@ -1,4 +1,4 @@
-# War scope. The quarterly pulse also starts checks for wars already active in a save.
+﻿# War scope. The quarterly pulse also starts checks for wars already active in a save.
 crypt_balance_schedule_crown_war_vassal_check_effect = {
 	primary_defender = { save_temporary_scope_as = crypt_balance_crown_check_owner }
 	if = {

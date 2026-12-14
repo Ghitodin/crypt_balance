@@ -1,4 +1,4 @@
-on_war_started = {
+﻿on_war_started = {
 	on_actions = { crypt_balance_vassal_defense_on_war_started }
 }
 

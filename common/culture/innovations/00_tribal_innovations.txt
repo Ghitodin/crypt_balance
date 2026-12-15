@@ -282,10 +282,6 @@ innovation_gavelkind = {
 	unlock_law = confederate_partition_succession_law
 	
 
-	county_modifier = { # THE MOD
-	#   domain_limit = 1
-	    building_slot_add = 1 # THE MOD
-	}
 	flag = global_regular
 	flag = tribal_era_regular
 	

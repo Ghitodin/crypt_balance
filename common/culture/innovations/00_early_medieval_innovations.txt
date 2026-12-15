@@ -330,9 +330,6 @@ innovation_hereditary_rule = {
 			multiply = 0
 		}
 	}
-	county_modifier = { # THE MOD
-		building_slot_add = 1 
-	}
 }
 
 innovation_manorialism = {

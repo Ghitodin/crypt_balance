@@ -1371,7 +1371,7 @@ holy_site_imam_ali_mosque_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -1452,7 +1452,7 @@ holy_site_great_mosque_of_mecca_01 = {
 	}
 
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	
 	market_modifier = {
@@ -1495,7 +1495,7 @@ holy_site_great_mosque_of_mecca_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -1582,7 +1582,7 @@ holy_site_great_mosque_of_cordoba_01 = {
 	}
 	
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_incense_sell_price_mult = special_building_need_sell_price
@@ -1637,7 +1637,7 @@ holy_site_great_mosque_of_cordoba_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -1864,7 +1864,7 @@ holy_site_great_mosque_of_samarra_01 = {
 	}
 
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 
 	on_complete = {
@@ -2642,7 +2642,7 @@ holy_site_prophetic_mosque_01 = {
 	}
 
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_incense_sell_price_mult = special_building_need_sell_price
@@ -2686,7 +2686,7 @@ holy_site_prophetic_mosque_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -2758,7 +2758,7 @@ doges_palace_01 = {
 		levy_size = 1
 		defender_holding_advantage = 10
 		travel_danger = -20
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_spices_sell_price_mult = special_building_need_sell_price
@@ -2822,7 +2822,7 @@ doges_palace_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -2855,7 +2855,7 @@ walls_of_genoa_01 = {
 		fort_level = 2
 		monthly_commerce_tax = 2
 		travel_danger = -20
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_textiles_sell_price_mult = special_building_need_sell_price
@@ -2932,7 +2932,7 @@ visby_ringmur_01 = {
 	province_modifier = {
 		garrison_size = 0.25
 		fort_level = 1
-		prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline_small
 	}
 	market_modifier = {
 		trade_good_stone_sell_price_mult = special_building_need_sell_price
@@ -3078,7 +3078,7 @@ theodosian_walls_01 = {
 		garrison_size = 1
 		travel_danger = -20
 		control_baseline_add = 10
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	county_modifier = {
 		hostile_raid_time = 0.5
@@ -3679,7 +3679,7 @@ alhambra_01 = {
 		stationed_maa_toughness_mult = normal_maa_toughness_tier_1
 		stationed_siege_weapon_siege_value_mult = normal_maa_siege_value_tier_1
 		travel_danger = -10
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_stone_sell_price_mult = special_building_need_sell_price
@@ -3718,7 +3718,7 @@ alhambra_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -3763,7 +3763,7 @@ alhambra_02 = {
 		stationed_maa_toughness_mult = normal_maa_toughness_tier_2
 		stationed_siege_weapon_siege_value_mult = normal_maa_siege_value_tier_2
 		travel_danger = -20
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	county_modifier = {
 		control_baseline_add = 5
@@ -3819,7 +3819,7 @@ alhambra_02 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -3855,7 +3855,7 @@ citadel_of_aleppo_01 = {
 		stationed_maa_toughness_mult = normal_maa_toughness_tier_1
 		stationed_siege_weapon_siege_value_mult = normal_maa_siege_value_tier_1
 		travel_danger = -10
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_stone_sell_price_mult = special_building_need_sell_price
@@ -3894,7 +3894,7 @@ citadel_of_aleppo_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.005 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 5
 			}
 		}
 	}
@@ -3934,7 +3934,7 @@ citadel_of_aleppo_02 = {
 		stationed_maa_toughness_mult = normal_maa_toughness_tier_2
 		stationed_siege_weapon_siege_value_mult = normal_maa_siege_value_tier_2
 		travel_danger = -20
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_stone_sell_price_mult = special_building_need_sell_price
@@ -3980,7 +3980,7 @@ citadel_of_aleppo_02 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.005 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 5
 			}
 		}
 	}
@@ -4022,7 +4022,7 @@ house_of_wisdom_01 = {
 		control_baseline_add = 10
 	}
 	province_modifier = {
-		prosperity_growth = 0.09 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 90
 		trade_good_books_paper_production_add = 25
 	}
 	
@@ -4059,7 +4059,7 @@ house_of_wisdom_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -4159,7 +4159,7 @@ the_tower_of_london_01 = {
 		stationed_maa_toughness_mult = normal_maa_toughness_tier_2
 		stationed_siege_weapon_siege_value_mult = normal_maa_siege_value_tier_2
 		travel_danger = -20
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 		monthly_civic_tax = 0.5
 	}
 	market_modifier = {
@@ -4330,7 +4330,7 @@ notre_dame_01 = {
 	}
 	province_modifier = {
 		trade_good_books_paper_production_add = special_building_books_output
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_incense_sell_price_mult = special_building_need_sell_price
@@ -4389,7 +4389,7 @@ notre_dame_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -4613,7 +4613,7 @@ ananda_temple_01 = {
 	}
 	province_modifier = {
 		monthly_religious_tax = 1
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 
 	on_complete = {
@@ -4657,7 +4657,7 @@ ananda_temple_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -4719,7 +4719,7 @@ the_friday_mosque_01 = {
 		religious_tax_mult = 0.2
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 
 	on_complete = {
@@ -4759,7 +4759,7 @@ the_friday_mosque_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -4875,7 +4875,7 @@ palace_of_aachen_01 = {
 	}
 
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	market_modifier = {
@@ -4911,7 +4911,7 @@ palace_of_aachen_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -4977,7 +4977,7 @@ hagia_sophia_01 = {
 	}
 	province_modifier = {
 		trade_good_books_paper_production_add = special_building_books_output
-		prosperity_growth = 0.05 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 50
 	}
 
 	on_complete = {
@@ -5029,7 +5029,7 @@ hagia_sophia_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -5101,7 +5101,7 @@ hagia_sophia_02 = {
 	}
 	province_modifier = {
 		trade_good_books_paper_production_add = special_building_books_output
-		prosperity_growth = 0.05 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 50
 	}
 
 	on_complete = {
@@ -5151,7 +5151,7 @@ hagia_sophia_02 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -5211,7 +5211,7 @@ dome_of_the_rock_01 = {
 	}
 
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 
 	on_complete = {
@@ -5255,7 +5255,7 @@ dome_of_the_rock_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -5331,7 +5331,7 @@ temple_in_jerusalem_01 = {
 	}
 
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 
 	on_complete = {
@@ -5373,7 +5373,7 @@ temple_in_jerusalem_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -5657,7 +5657,7 @@ generic_university = {
 		monthly_dynasty_prestige = 0.25
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
@@ -5749,7 +5749,7 @@ al_azhar_university = {
 		monthly_dynasty_prestige = 0.25
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	
 	ai_value = {
@@ -5795,7 +5795,7 @@ al_azhar_university = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -5847,7 +5847,7 @@ sankore_university = {
 		monthly_dynasty_prestige = 0.25
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
@@ -5926,7 +5926,7 @@ siena_university = {
 		monthly_dynasty_prestige = 0.25
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
@@ -6005,7 +6005,7 @@ nalanda_university = {
 		monthly_dynasty_prestige = 0.25
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
@@ -6050,7 +6050,7 @@ nalanda_university = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -7058,7 +7058,7 @@ city_wall_of_toledo_01 = {
 		garrison_size = 0.25
 		fort_level = 2
 		travel_danger = -20
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	market_modifier = {
 		trade_good_stone_sell_price_mult = special_building_need_sell_price
@@ -8009,7 +8009,7 @@ ark_of_bukhara_01 = {
 		fort_level = good_building_fort_level_tier_2
 		stationed_maa_damage_mult = normal_maa_damage_tier_1
 		stationed_maa_toughness_mult = normal_maa_toughness_tier_1
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	county_modifier = {
 		hostile_raid_time = 0.25
@@ -8062,7 +8062,7 @@ ark_of_bukhara_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -8103,7 +8103,7 @@ shah_i_zinda_01 = {
 	}
 
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_stone_sell_price_mult = special_building_need_sell_price
@@ -8131,7 +8131,7 @@ shah_i_zinda_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -8168,7 +8168,7 @@ shah_i_zinda_02 = {
 	}
 	
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_incense_sell_price_mult = special_building_need_sell_price
@@ -8207,7 +8207,7 @@ shah_i_zinda_02 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -8628,7 +8628,7 @@ hagios_demetrios = {
 
 	province_modifier = {
 		monthly_religious_tax = 0.5
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 
 	on_complete = {
@@ -8672,7 +8672,7 @@ hagios_demetrios = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -9044,7 +9044,7 @@ patras_castle = {
 		garrison_size = 0.2
 		stationed_maa_damage_mult = normal_maa_damage_tier_1
 		stationed_maa_toughness_mult = normal_maa_toughness_tier_1
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	market_modifier = {
@@ -9757,7 +9757,7 @@ apollinare_nuovo = {
 	}
 	province_modifier = {
 		trade_good_books_paper_production_add = special_building_books_output
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	market_modifier = {
 		trade_category_precious_metals_sell_price_mult = special_building_need_sell_price
@@ -10952,7 +10952,7 @@ yungang_grottoes_01 = {
 	
 
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_incense_sell_price_mult = special_building_need_sell_price
@@ -11224,7 +11224,7 @@ giant_wild_goose_pagoda_01 = {
 		religious_tax_mult = 0.1
 	}
 	province_modifier = {
-		prosperity_growth = 0.09 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 90
 		trade_good_books_paper_production_add = special_building_books_output
 	}
 	market_modifier = {
@@ -11268,7 +11268,7 @@ giant_wild_goose_pagoda_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -11319,7 +11319,7 @@ kaifeng_palace_01 = {
 		civic_tax_mult = 0.3
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_silk_sell_price_mult = special_building_need_sell_price
@@ -11383,7 +11383,7 @@ kaifeng_palace_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -11544,7 +11544,7 @@ quanzhou_seaport_01 = {
 	}
 	province_modifier = {
 		monthly_commerce_tax = 2
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	
 	market_modifier = {
@@ -11580,7 +11580,7 @@ quanzhou_seaport_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -11630,7 +11630,7 @@ angkor_wat_01 = {
 	}
 	province_modifier = {
 		monthly_religious_tax = 1
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 
 	on_complete = {
@@ -11674,7 +11674,7 @@ angkor_wat_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -11718,7 +11718,7 @@ citadel_thang_long_01 = {
 		fort_level = 2
 		defender_holding_advantage = 5
 		stationed_maa_damage_mult = normal_maa_damage_tier_1
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_wood_sell_price_mult = special_building_need_sell_price
@@ -11743,7 +11743,7 @@ citadel_thang_long_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -11786,7 +11786,7 @@ citadel_thang_long_02 = {
 		fort_level = 4
 		defender_holding_advantage = 10
 		stationed_maa_damage_mult = normal_maa_damage_tier_2
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	
 	market_modifier = {
@@ -11822,7 +11822,7 @@ citadel_thang_long_02 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -12094,7 +12094,7 @@ herat_bazaar_01 = {
 	province_modifier = {
 		monthly_commerce_tax = 2
 		travel_danger = -10
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	county_culture_modifier = {
 		parameter = silk_road_market_owner_bonuses
@@ -12139,7 +12139,7 @@ herat_bazaar_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -12168,7 +12168,7 @@ herat_bazaar_02 = {
 	province_modifier = {
 		travel_danger = -15
 		monthly_commerce_tax = 2
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	county_culture_modifier = {
 		parameter = silk_road_market_owner_bonuses
@@ -12214,7 +12214,7 @@ herat_bazaar_02 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -12736,7 +12736,7 @@ lahur_bazaar_01 = {
 	province_modifier = {
 		monthly_commerce_tax = 2
 		travel_danger = -10
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	county_culture_modifier = {
 		parameter = silk_road_market_owner_bonuses
@@ -12781,7 +12781,7 @@ lahur_bazaar_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -12808,7 +12808,7 @@ lahur_bazaar_02 = {
 	province_modifier = {
 		travel_danger = -15
 		monthly_commerce_tax = 2
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	county_culture_modifier = {
 		parameter = silk_road_market_owner_bonuses
@@ -12854,7 +12854,7 @@ lahur_bazaar_02 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -13503,7 +13503,7 @@ heian_palace_01 = {
 	province_modifier = {
 		fort_level = 2
 		defender_holding_advantage = 5
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_silk_sell_price_mult = special_building_need_sell_price
@@ -13530,7 +13530,7 @@ heian_palace_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -13654,7 +13654,7 @@ kofuku_ji_01 = {
 	}
 
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	
 	ai_value = {
@@ -13690,7 +13690,7 @@ kofuku_ji_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -13894,7 +13894,7 @@ hakata_port_01 = {
 	
 	province_modifier = {
 		monthly_commerce_tax = 2
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	
 	market_modifier = {
@@ -13955,7 +13955,7 @@ hwangnyongsa_01 = {
 	}
 
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	
 	ai_value = {
@@ -13991,7 +13991,7 @@ hwangnyongsa_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -14025,7 +14025,7 @@ byeokran_port_01 = {
 	
 	province_modifier = {
 		monthly_commerce_tax = 2
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	market_modifier = {
@@ -14060,7 +14060,7 @@ byeokran_port_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -14727,7 +14727,7 @@ gongsanseong_fortress_01 = {
 		stationed_maa_toughness_mult = normal_maa_toughness_tier_2
 		stationed_siege_weapon_siege_value_mult = normal_maa_siege_value_tier_1
 		travel_danger = -20
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_rice_sell_price_mult = special_building_need_sell_price
@@ -14752,7 +14752,7 @@ gongsanseong_fortress_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.005 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 5
 			}
 		}
 	}
@@ -14809,7 +14809,7 @@ white_deer_grotto_academy_01 = {
 		cultural_head_fascination_mult = 0.05
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
@@ -14900,7 +14900,7 @@ shigu_academy_01 = {
 		monthly_dynasty_prestige = 0.1
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
@@ -14991,7 +14991,7 @@ culai_academy_01 = {
 		monthly_prestige = 0.05
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
@@ -15082,7 +15082,7 @@ lize_academy_01 = {
 		prestige_level_impact_mult = 0.15
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
@@ -15161,7 +15161,7 @@ maoshan_academy_01 = {
 	}
 	
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
@@ -15241,7 +15241,7 @@ tiantai_monasteries_01 = {
 	}
 	
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 		trade_good_tea_production_add = special_building_tea_output
 	}
 	
@@ -15337,7 +15337,7 @@ jizu_shan_temples_01 = {
 		religious_tax_mult = 0.1
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
@@ -15431,7 +15431,7 @@ nanhua_temple_01 = {
 		religious_tax_mult = 0.1
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {

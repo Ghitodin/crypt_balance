@@ -679,7 +679,7 @@ temple_citadel_01 = {
 		building_slots_for_host_district = 1
 		fort_level = normal_building_fort_level_tier_1
 		monthly_religious_tax = poor_building_tax_halved_tier_2
-		prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = holding_primary_province_size_baseline_tier_1
 		stationed_maa_toughness_mult = low_maa_toughness_tier_1
 		stationed_maa_damage_mult = low_maa_damage_tier_1
 	}
@@ -2415,7 +2415,7 @@ temple_citadel_02 = {
 		building_slots_for_host_district = 2
 		fort_level = good_building_fort_level_tier_2
 		monthly_religious_tax = poor_building_tax_halved_tier_4
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = holding_primary_province_size_baseline_tier_2
 		stationed_maa_toughness_mult = low_maa_toughness_tier_2
 		stationed_maa_damage_mult = low_maa_damage_tier_2
 	}
@@ -4063,7 +4063,7 @@ temple_citadel_03 = {
 		building_slots_for_host_district = 3
 		fort_level = good_building_fort_level_tier_3
 		monthly_religious_tax = poor_building_tax_halved_tier_6
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = holding_primary_province_size_baseline_tier_3
 		stationed_maa_toughness_mult = low_maa_toughness_tier_3
 		stationed_maa_damage_mult = low_maa_damage_tier_3
 	}
@@ -5684,7 +5684,7 @@ temple_citadel_04 = {
 		building_slots_for_host_district = 4
 		fort_level = good_building_fort_level_tier_4
 		monthly_religious_tax = poor_building_tax_halved_tier_8
-		prosperity_growth = 0.025 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = holding_primary_province_size_baseline_tier_4
 		stationed_maa_toughness_mult = low_maa_toughness_tier_4
 		stationed_maa_damage_mult = low_maa_damage_tier_4
 	}

@@ -71,7 +71,7 @@ kyz_kala_01 = {
 	province_modifier = {
 		defender_holding_advantage = normal_building_advantage_tier_3
 		fort_level = good_building_fort_level_tier_2
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	market_modifier = {
 		trade_good_silk_sell_price_mult = special_building_need_sell_price
@@ -91,7 +91,7 @@ kyz_kala_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -139,7 +139,7 @@ cluny_abbey_01 = {
 		control_baseline_add = 5
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	on_complete = {
 		#Regular Mandala Boon
@@ -352,7 +352,7 @@ damascus_mosque_01 = {
 		control_baseline_add = 5
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_good_glass_sell_price_mult = special_building_need_sell_price
@@ -391,7 +391,7 @@ damascus_mosque_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}
@@ -485,7 +485,7 @@ wartburg_01 = {
 		fort_level = normal_building_fort_level_tier_3
 		stationed_maa_damage_mult = normal_maa_damage_tier_1
 		stationed_maa_toughness_mult = normal_maa_toughness_tier_1
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 		control_baseline_add = 10
 	}
 	market_modifier = {
@@ -738,7 +738,7 @@ somapura_university_01 = {
 		civic_tax_mult = 0.1
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	ai_value = {
 		base = 10
@@ -813,7 +813,7 @@ duomo_florence_01 = {
 	}
 	province_modifier = {
 		trade_good_books_paper_production_add = special_building_books_output
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	market_modifier = {
 		trade_good_books_paper_buy_price_mult = special_building_production_buy_price
@@ -894,7 +894,7 @@ duomo_florence_02 = {
 	province_modifier = {
 		build_speed = -0.1
 		trade_good_books_paper_production_add = special_building_books_output
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	market_modifier = {
 		trade_good_books_paper_buy_price_mult = special_building_production_buy_price
@@ -977,7 +977,7 @@ duomo_florence_03 = {
 	province_modifier = {
 		build_speed = -0.2
 		trade_good_books_paper_production_add = special_building_books_output
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	market_modifier = {
 		trade_good_books_paper_buy_price_mult = special_building_production_buy_price
@@ -1061,7 +1061,7 @@ duomo_florence_04 = {
 	province_modifier = {
 		build_speed = -0.3
 		trade_good_books_paper_production_add = special_building_books_output
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	market_modifier = {
 		trade_good_books_paper_buy_price_mult = special_building_production_buy_price
@@ -1199,7 +1199,7 @@ al_qarawiyyin_university_01 = {
 		civic_tax_mult = 0.1
 	}
 	province_modifier = {
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	ai_value = {
 		base = 10
@@ -1263,7 +1263,7 @@ kairouan_basins_01 = {
 	province_modifier = {
 		hostile_raid_time = 0.5
 		defender_holding_advantage = normal_building_advantage_tier_2
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = 20
 	}
 	market_modifier = {
 		trade_category_cereals_buy_price_mult = special_building_production_buy_price
@@ -1286,7 +1286,7 @@ kairouan_basins_01 = {
 
 		modifiers = {
 			province_modifier = {
-				prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+				province_size_baseline_add = 10
 			}
 		}
 	}

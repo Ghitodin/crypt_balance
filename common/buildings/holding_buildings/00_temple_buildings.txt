@@ -785,7 +785,7 @@ temple_01 = {
 	province_modifier = {
 		building_slots_for_host_district = 1
 		monthly_religious_tax = poor_building_tax_halved_tier_2
-		prosperity_growth = 0.01 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = holding_primary_province_size_baseline_tier_1
 		stationed_maa_toughness_mult = low_maa_toughness_tier_1
 		stationed_maa_damage_mult = low_maa_damage_tier_1
 		stationed_siege_weapon_siege_value_mult = low_maa_siege_value_tier_1
@@ -2658,7 +2658,7 @@ temple_02 = {
 
 		monthly_religious_tax = poor_building_tax_halved_tier_4
 
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = holding_primary_province_size_baseline_tier_2
 		stationed_maa_toughness_mult = low_maa_toughness_tier_2
 		stationed_maa_damage_mult = low_maa_damage_tier_2
 		stationed_siege_weapon_siege_value_mult = low_maa_siege_value_tier_2
@@ -4367,7 +4367,7 @@ temple_03 = {
 
 		monthly_religious_tax = poor_building_tax_halved_tier_6
 
-		prosperity_growth = 0.02 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = holding_primary_province_size_baseline_tier_3
 		stationed_maa_toughness_mult = low_maa_toughness_tier_3
 		stationed_maa_damage_mult = low_maa_damage_tier_3
 		stationed_siege_weapon_siege_value_mult = low_maa_siege_value_tier_3
@@ -6058,7 +6058,7 @@ temple_04 = {
 
 		monthly_religious_tax = poor_building_tax_halved_tier_8
 
-		prosperity_growth = 0.025 # Crypt Balance: settlement size is driven by prosperity.
+		province_size_baseline_add = holding_primary_province_size_baseline_tier_4
 		stationed_maa_toughness_mult = low_maa_toughness_tier_4
 		stationed_maa_damage_mult = low_maa_damage_tier_4
 		stationed_siege_weapon_siege_value_mult = low_maa_siege_value_tier_4

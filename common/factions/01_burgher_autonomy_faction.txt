@@ -184,12 +184,16 @@
 
 		trigger_if = {
 			limit = { faction_is_at_war = no }
-			faction_target = { burgher_liege_valid_trigger = yes }
+			faction_target = { burgher_liege_valid_base_trigger = yes }
 		}
 	}
 
 	is_county_valid = {
 		holder = scope:faction.faction_target
+		trigger_if = {
+			limit = { scope:faction = { faction_is_at_war = no } }
+			popular_opinion < burgher_popular_opinion_limit_value # The county should leave if opinion goes above the limit
+		}
 	}
 
 	is_character_valid = {

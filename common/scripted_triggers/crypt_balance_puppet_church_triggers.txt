@@ -1,0 +1,15 @@
+﻿crypt_balance_puppet_church_cooldown_ready_trigger = {
+	trigger_if = {
+		limit = { scope:is_puppet_action ?= yes }
+		custom_tooltip = {
+			text = crypt_balance_puppet_church_cooldown_tt
+			trigger_if = {
+				limit = { scope:puppet_or_actor = { has_title = title:k_papal_state } }
+				title:k_papal_state = { NOT = { has_variable = $COOLDOWN$ } }
+			}
+			trigger_else = {
+				scope:puppet_or_actor = { NOT = { has_variable = $COOLDOWN$ } }
+			}
+		}
+	}
+}

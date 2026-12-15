@@ -3286,6 +3286,19 @@ sway_courtier_to_my_rite_interaction = {
 		}
 	}
 
+	can_send = {
+		crypt_balance_puppet_church_cooldown_ready_trigger = {
+			COOLDOWN = crypt_balance_puppet_sway_rite_cooldown
+		}
+	}
+
+	on_send = {
+		crypt_balance_start_puppet_church_cooldown_effect = {
+			COOLDOWN = crypt_balance_puppet_sway_rite_cooldown
+			YEARS = 5
+		}
+	}
+
 	on_accept = {
 		pam_sway_to_rite_on_accept_effect = yes
 	}
@@ -3600,6 +3613,19 @@ sway_vassal_to_my_rite_interaction = {
 			scope:hook = yes
 			scope:puppet_or_actor = { has_strong_hook = scope:recipient }
 			NOT = { scope:recipient = { has_character_flag = ai_will_not_convert } }
+		}
+	}
+
+	can_send = {
+		crypt_balance_puppet_church_cooldown_ready_trigger = {
+			COOLDOWN = crypt_balance_puppet_sway_rite_cooldown
+		}
+	}
+
+	on_send = {
+		crypt_balance_start_puppet_church_cooldown_effect = {
+			COOLDOWN = crypt_balance_puppet_sway_rite_cooldown
+			YEARS = 5
 		}
 	}
 
@@ -4046,6 +4072,19 @@ sway_ruler_to_my_rite_interaction = {
 			scope:hook = yes
 			scope:puppet_or_actor = { has_strong_hook = scope:recipient }
 			NOT = { scope:recipient = { has_character_flag = ai_will_not_convert } }
+		}
+	}
+
+	can_send = {
+		crypt_balance_puppet_church_cooldown_ready_trigger = {
+			COOLDOWN = crypt_balance_puppet_sway_rite_cooldown
+		}
+	}
+
+	on_send = {
+		crypt_balance_start_puppet_church_cooldown_effect = {
+			COOLDOWN = crypt_balance_puppet_sway_rite_cooldown
+			YEARS = 5
 		}
 	}
 
@@ -4850,6 +4889,19 @@ appoint_cardinal_interaction = {
 				}
 			}
 			always =  yes
+		}
+	}
+
+	can_send = {
+		crypt_balance_puppet_church_cooldown_ready_trigger = {
+			COOLDOWN = crypt_balance_puppet_appoint_cardinal_cooldown
+		}
+	}
+
+	on_send = {
+		crypt_balance_start_puppet_church_cooldown_effect = {
+			COOLDOWN = crypt_balance_puppet_appoint_cardinal_cooldown
+			YEARS = 10
 		}
 	}
 
@@ -5685,6 +5737,19 @@ destroy_cardinalate_interaction = {
 
 	cost = {
 		piety = major_piety_value
+	}
+
+	can_send = {
+		crypt_balance_puppet_church_cooldown_ready_trigger = {
+			COOLDOWN = crypt_balance_puppet_remove_cardinal_cooldown
+		}
+	}
+
+	on_send = {
+		crypt_balance_start_puppet_church_cooldown_effect = {
+			COOLDOWN = crypt_balance_puppet_remove_cardinal_cooldown
+			YEARS = 10
+		}
 	}
 
 	on_accept = {

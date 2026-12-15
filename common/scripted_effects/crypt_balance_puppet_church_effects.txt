@@ -1,0 +1,25 @@
+﻿crypt_balance_start_puppet_church_cooldown_effect = {
+	if = {
+		limit = { scope:is_puppet_action ?= yes }
+		# The Papacy keeps its cooldowns during a change of holder.
+		if = {
+			limit = { scope:puppet_or_actor = { has_title = title:k_papal_state } }
+			title:k_papal_state = {
+				set_variable = {
+					name = $COOLDOWN$
+					value = yes
+					years = $YEARS$
+				}
+			}
+		}
+		else = {
+			scope:puppet_or_actor = {
+				set_variable = {
+					name = $COOLDOWN$
+					value = yes
+					years = $YEARS$
+				}
+			}
+		}
+	}
+}

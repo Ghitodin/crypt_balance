@@ -4,6 +4,8 @@
 guild_district = {
 	primary_building = pb_guild_01
 	
+	district_track = urban
+
 	#East Asia
 	background = {
 		trigger = {
@@ -74,6 +76,8 @@ guild_district = {
 market_district = {
 	primary_building = pb_market_01
 	
+	district_track = urban
+
 	#East Asia
 	background = {
 		trigger = {
@@ -152,6 +156,8 @@ market_district = {
 port_district = {
 	primary_building = pb_port_01
 	
+	district_track = urban
+
 	#East Asia
 	background = {
 		trigger = {
@@ -206,7 +212,10 @@ port_district = {
 		}
 	}
 	
-	unlocked_by = urban_housing_district
+	unlocked_by = {
+		urban_housing_district
+		tribal_holding_district
+	}
 
 	show_disabled = yes
 
@@ -290,16 +299,17 @@ border_forts_district = {
 
 	can_construct_potential = {
 		OR = {
-			crypt_balance_secondary_castle_or_temple_trigger = yes
-			county = {
-				this != scope:holder.top_liege.capital_county
-				any_neighboring_county = {
-					exists = holder
-					holder.top_liege != scope:holder.top_liege
+			AND = {
+				province_has_district = villages_district
+				OR = {
+					has_holding_type = castle_holding
+					has_holding_type = temple_citadel_holding
 				}
 			}
+			crypt_balance_secondary_castle_or_temple_trigger = yes
 		}
 	}
+	
 
 	buildings = {
 		watchtowers_1
@@ -471,7 +481,7 @@ bureaucratic_district = {
 			text = bureaucratic_district_ledger_or_administrative_trigger
 			trigger_if = {
 				limit = {
-					province_owner = { NOT = { government_has_flag = government_is_administrative } }
+					province_owner = { NOT = { government_has_mechanic = administrative } }
 				}
 				culture = { has_innovation = innovation_ledger }
 			}
@@ -485,7 +495,7 @@ bureaucratic_district = {
 			text = bureaucratic_district_ledger_or_administrative_trigger
 			trigger_if = {
 				limit = {
-					province_owner = { NOT = { government_has_flag = government_is_administrative } }
+					province_owner = { NOT = { government_has_mechanic = administrative } }
 				}
 				culture = { has_innovation = innovation_ledger }
 			}
@@ -639,6 +649,8 @@ household_district = {
 temple_district = {
 	primary_building = pb_temple_01
 	
+	district_track = urban
+
 	#Islamic
 	background = {
 		trigger = {
@@ -777,6 +789,8 @@ temple_district = {
 religious_community_district = {
 	primary_building = pb_religious_community_01
 	
+	district_track = rural
+
 	#Eastern Christian
 	background = {
 		trigger = {
@@ -914,6 +928,8 @@ mandala_district = {
 patrician_district = {
 	primary_building = pb_patrician_01
 	
+	district_track = urban
+
 	#East Asia
 	background = {
 		trigger = {
@@ -977,6 +993,8 @@ patrician_district = {
 entertainment_district = {
 	primary_building = pb_entertainment_01
 	
+	district_track = urban
+
 	#East Asia
 	background = {
 		trigger = {
@@ -1192,6 +1210,8 @@ urban_housing_district = {
 manor_houses_district = {
 	primary_building = pb_manor_houses_01
 	
+	district_track = rural
+
 	#East Asia
 	background = {
 		trigger = {
@@ -1264,6 +1284,8 @@ manor_houses_district = {
 villages_district = {
 	primary_building = pb_villages_01
 	
+	district_track = rural
+
 	#East Asia
 	background = {
 		trigger = {

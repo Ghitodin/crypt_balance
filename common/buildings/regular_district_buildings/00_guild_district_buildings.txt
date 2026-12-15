@@ -123,7 +123,7 @@ brewers_guild_1 = {
 
 	next_building = brewers_guild_2
 
-	type_icon = "resource_buildings/breweries.dds"
+	type_icon = "regular_buildings/brewers_guild.dds"
 
 	ai_value = {
 		base = 10
@@ -639,7 +639,7 @@ luxury_carpet_workshop_1 = {
 
 	next_building = luxury_carpet_workshop_2
 
-	type_icon = "resource_buildings/wool_buildings.dds"
+	type_icon = "regular_buildings/fine_tailor.dds"
 	
 	ai_value = {
 		base = 10
@@ -918,7 +918,7 @@ guild_carpenters_1 = {
 
 	next_building = guild_carpenters_2
 
-	type_icon = "resource_buildings/carpenter.dds"
+	type_icon = "regular_buildings/carpenters_guild.dds"
 
 	ai_value = {
 		base = 10
@@ -1196,7 +1196,7 @@ guild_butchery_1 = {
 
 	next_building = guild_butchery_2
 
-	type_icon = "resource_buildings/butchery.dds"
+	type_icon = "regular_buildings/butchers_guild.dds"
 
 	ai_value = {
 		base = 10
@@ -1529,7 +1529,7 @@ guild_builders_1 = {
 
 	next_building = guild_builders_2
 
-	type_icon = "resource_buildings/stone_masons.dds"
+	type_icon = "regular_buildings/builders_guild.dds"
 
 	ai_value = {
 		base = 10
@@ -1927,7 +1927,7 @@ guild_tannery_1 = {
 
 	next_building = guild_tannery_2
 
-	type_icon = "resource_buildings/tannery.dds"
+	type_icon = "regular_buildings/tanners_guild.dds"
 
 	ai_value = {
 		base = 10
@@ -2345,7 +2345,7 @@ guild_parchment_workshop_1 = {
 
 	next_building = guild_parchment_workshop_2
 
-	type_icon = "resource_buildings/paper_buildings.dds"
+	type_icon = "regular_buildings/parchment_workshop.dds"
 
 	ai_value = {
 		base = 10
@@ -3341,7 +3341,7 @@ weavers_guild_1 = {
 
 	next_building = weavers_guild_2
 
-	type_icon = "resource_buildings/textile_weavery.dds"
+	type_icon = "regular_buildings/weavers_guild.dds"
 
 	ai_value = {
 		base = 10
@@ -3728,7 +3728,7 @@ guild_textiles_silk_1 = {
 
 	next_building = guild_textiles_silk_2
 
-	type_icon = "resource_buildings/silk_buildings.dds"
+	type_icon = "regular_buildings/silk_weavers_guild.dds"
 
 	ai_value = {
 		base = 10
@@ -4092,7 +4092,7 @@ guild_glassmakers_1 = {
 
 	next_building = guild_glassmakers_2
 
-	type_icon = "resource_buildings/forest_glass.dds"
+	type_icon = "regular_buildings/glassmakers_guild.dds"
 
 	ai_value = {
 		base = 10
@@ -4376,7 +4376,7 @@ guild_goldsmiths_1 = {
 
 	next_building = guild_goldsmiths_2
 
-	type_icon = "resource_buildings/jeweller.dds"
+	type_icon = "regular_buildings/goldsmiths_guild.dds"
 
 	ai_value = {
 		base = 10
@@ -4716,7 +4716,7 @@ guild_lacquerware_1 = {
 
 	next_building = guild_lacquerware_2
 
-	type_icon = "resource_buildings/lacquerware_workshop.dds"
+	type_icon = "regular_buildings/lacquerers_guild.dds"
 
 	ai_value = {
 		base = 10
@@ -5044,7 +5044,7 @@ guild_apothecaries_1 = {
 
 	next_building = guild_apothecaries_2
 
-	type_icon = "resource_buildings/spice_apothecary.dds"
+	type_icon = "regular_buildings/apothecary_guild.dds"
 
 	ai_value = {
 		base = 10
@@ -5417,7 +5417,7 @@ guild_ceramics_1 = {
 
 	next_building = guild_ceramics_2
 
-	type_icon = "resource_buildings/porcelain_buildings.dds"
+	type_icon = "regular_buildings/pottery_guild.dds"
 
 	ai_value = {
 		base = 10
@@ -5878,9 +5878,12 @@ guild_hall_1 = {
 	character_modifier = {
 		monthly_prestige = 0.1
 	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
 	trade_good_need = {
 		trade_good = trade_good_books_paper
-		amount = guild_resource_need
+		amount = basic_resource_need
 		modifiers = {
 			province_modifier = {
 				trade_category_books_production_mult = 0.1
@@ -5897,7 +5900,7 @@ guild_hall_1 = {
 
 	next_building = guild_hall_2
 
-	type_icon = "regular_buildings/guild_halls.dds"
+	type_icon = "regular_buildings/confraternity_halls.dds"
 
 	ai_value = {
 		base = 10
@@ -5950,9 +5953,20 @@ guild_hall_2 = {
 	character_modifier = {
 		monthly_prestige = 0.2
 	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		not_parameter = clothes_need_suppressed
+		trade_category_clothes_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = leather_forbidden
+		trade_good_textiles_sell_price_mult = price_basic_building_1
+	}
 	trade_good_need = {
 		trade_good = trade_good_books_paper
-		amount = guild_resource_need
+		amount = basic_resource_need
 		can_be_filled_multiple_times = 2
 		modifiers = {
 			province_modifier = {
@@ -5969,7 +5983,7 @@ guild_hall_2 = {
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_clothes
-		amount = guild_resource_need
+		amount = basic_resource_need
 		not_rite_parameter = clothes_need_suppressed
 		can_be_filled_multiple_times = 2
 		modifiers = {
@@ -5980,7 +5994,7 @@ guild_hall_2 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_textiles
-		amount = guild_resource_need
+		amount = basic_resource_need
 		rite_parameter = leather_forbidden
 		can_be_filled_multiple_times = 2
 		modifiers = {
@@ -6044,9 +6058,21 @@ guild_hall_3 = {
 	character_modifier = {
 		monthly_prestige = 0.3
 	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		not_parameter = clothes_need_suppressed
+		trade_category_clothes_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = leather_forbidden
+		trade_good_textiles_sell_price_mult = price_basic_building_1
+	}
 	trade_good_need = {
 		trade_good = trade_good_books_paper
-		amount = guild_resource_need
+		amount = basic_resource_need
 		can_be_filled_multiple_times = 3
 		modifiers = {
 			province_modifier = {
@@ -6063,7 +6089,7 @@ guild_hall_3 = {
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_clothes
-		amount = guild_resource_need
+		amount = basic_resource_need
 		not_rite_parameter = clothes_need_suppressed
 		can_be_filled_multiple_times = 3
 		modifiers = {
@@ -6074,7 +6100,7 @@ guild_hall_3 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_textiles
-		amount = guild_resource_need
+		amount = basic_resource_need
 		rite_parameter = leather_forbidden
 		can_be_filled_multiple_times = 3
 		modifiers = {
@@ -6085,10 +6111,11 @@ guild_hall_3 = {
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_luxury_consumption
-		amount = guild_resource_need
+		amount = basic_resource_need
 		can_be_filled_multiple_times = 3
 		modifiers = {
 			province_modifier = {
+
 				monthly_province_size_change_when_below_baseline_add = regular_building_province_size_baseline_increase_tier_1
 			}
 		}
@@ -6149,9 +6176,22 @@ guild_hall_4 = {
 	character_modifier = {
 		monthly_prestige = 0.4
 	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+		trade_category_precious_metals_sell_price_mult = price_metal_building_1
+	}
+	market_rite_modifier = {
+		not_parameter = clothes_need_suppressed
+		trade_category_clothes_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = leather_forbidden
+		trade_good_textiles_sell_price_mult = price_basic_building_1
+	}
 	trade_good_need = {
 		trade_good = trade_good_books_paper
-		amount = guild_resource_need
+		amount = basic_resource_need
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
@@ -6168,7 +6208,7 @@ guild_hall_4 = {
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_clothes
-		amount = guild_resource_need
+		amount = basic_resource_need
 		not_rite_parameter = clothes_need_suppressed
 		can_be_filled_multiple_times = 4
 		modifiers = {
@@ -6179,7 +6219,7 @@ guild_hall_4 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_textiles
-		amount = guild_resource_need
+		amount = basic_resource_need
 		rite_parameter = leather_forbidden
 		can_be_filled_multiple_times = 4
 		modifiers = {
@@ -6190,17 +6230,18 @@ guild_hall_4 = {
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_luxury_consumption
-		amount = guild_resource_need
+		amount = basic_resource_need
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
+
 				monthly_province_size_change_when_below_baseline_add = regular_building_province_size_baseline_increase_tier_1
 			}
 		}
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_precious_metals
-		amount = precious_metals_resource_need
+		amount = basic_resource_need
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
@@ -6265,9 +6306,23 @@ guild_hall_5 = {
 	character_modifier = {
 		monthly_prestige = 0.5
 	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+		trade_category_precious_metals_sell_price_mult = price_metal_building_1
+		trade_category_luxury_items_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		not_parameter = clothes_need_suppressed
+		trade_category_clothes_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = leather_forbidden
+		trade_good_textiles_sell_price_mult = price_basic_building_1
+	}
 	trade_good_need = {
 		trade_good = trade_good_books_paper
-		amount = guild_resource_need
+		amount = basic_resource_need
 		can_be_filled_multiple_times = 5
 		modifiers = {
 			province_modifier = {
@@ -6284,7 +6339,7 @@ guild_hall_5 = {
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_clothes
-		amount = guild_resource_need
+		amount = basic_resource_need
 		not_rite_parameter = clothes_need_suppressed
 		can_be_filled_multiple_times = 5
 		modifiers = {
@@ -6295,7 +6350,7 @@ guild_hall_5 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_textiles
-		amount = guild_resource_need
+		amount = basic_resource_need
 		rite_parameter = leather_forbidden
 		can_be_filled_multiple_times = 5
 		modifiers = {
@@ -6306,17 +6361,18 @@ guild_hall_5 = {
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_luxury_consumption
-		amount = guild_resource_need
+		amount = basic_resource_need
 		can_be_filled_multiple_times = 5
 		modifiers = {
 			province_modifier = {
+
 				monthly_province_size_change_when_below_baseline_add = regular_building_province_size_baseline_increase_tier_1
 			}
 		}
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_precious_metals
-		amount = precious_metals_resource_need
+		amount = basic_resource_need
 		can_be_filled_multiple_times = 5
 		modifiers = {
 			province_modifier = {
@@ -6326,7 +6382,7 @@ guild_hall_5 = {
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_luxury_items
-		amount = guild_resource_need
+		amount = basic_resource_need
 		can_be_filled_multiple_times = 5
 		modifiers = {
 			province_modifier = {
@@ -6356,7 +6412,7 @@ guild_hall_5 = {
 # Gives: character: monthly_piety
 # Needs: trade_category_clothes -> province: popular_opinion_add
 guild_charities_1 = {
-	type_icon = "regular_buildings/guild_charities.dds"
+	type_icon = "regular_buildings/soup_kitchen.dds"
 	next_building = guild_charities_2
 	cost_gold = regular_building_cost_tier_1
 	construction_time = construction_time_6_months
@@ -6386,7 +6442,7 @@ guild_charities_1 = {
 		not_rite_parameter = clothes_need_suppressed
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6397,7 +6453,7 @@ guild_charities_1 = {
 		rite_parameter = tenet_philanthropia_doubled_charity
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6407,7 +6463,7 @@ guild_charities_1 = {
 		rite_parameter = leather_forbidden
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6459,7 +6515,7 @@ guild_charities_2 = {
 
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6473,7 +6529,7 @@ guild_charities_2 = {
 
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6486,7 +6542,7 @@ guild_charities_2 = {
 
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6538,7 +6594,7 @@ guild_charities_3 = {
 
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6552,7 +6608,7 @@ guild_charities_3 = {
 
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6565,7 +6621,7 @@ guild_charities_3 = {
 
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6617,7 +6673,7 @@ guild_charities_4 = {
 
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6631,7 +6687,7 @@ guild_charities_4 = {
 
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6644,7 +6700,7 @@ guild_charities_4 = {
 
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6695,7 +6751,7 @@ guild_charities_5 = {
 
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6709,7 +6765,7 @@ guild_charities_5 = {
 
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -6722,7 +6778,7 @@ guild_charities_5 = {
 
 		modifiers = {
 			province_modifier = {
-				popular_opinion_add = building_tiny_popular_opinion_gain
+				popular_opinion_add = charities_popular_opinion_per_need
 			}
 		}
 	}
@@ -7335,7 +7391,7 @@ guild_notary_5 = {
 
 # Court of Law
 guild_court_of_law_1 = {
-	type_icon = regular_buildings/guild_court_of_law.dds
+	type_icon = regular_buildings/court_of_law.dds
 	next_building = guild_court_of_law_2
 	cost_gold = regular_building_cost_tier_1
 	construction_time = construction_time_6_months
@@ -7894,7 +7950,7 @@ scribe_shop_5 = {
 # Gives: character: monthly_piety; market: trade_good_books_paper_sell_price_mult
 # Needs: trade_good_books_paper -> province: monthly_civic_tax
 scholarly_guilds_1 = {
-	type_icon = "regular_buildings/scholarly_guilds.dds"
+	type_icon = "regular_buildings/scholalry_guild.dds"
 	next_building = scholarly_guilds_2
 	cost_gold = regular_building_cost_tier_1
 	construction_time = construction_time_6_months

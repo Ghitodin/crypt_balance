@@ -183,6 +183,7 @@ outbreak_chance_minor_mult_value = {
 	#Era pacing
 	if = {
 		limit = {
+			exists = culture
 			culture = {
 				has_cultural_era_or_later = culture_era_late_medieval
 			}
@@ -191,6 +192,7 @@ outbreak_chance_minor_mult_value = {
 	}
 	else_if = {
 		limit = {
+			exists = culture
 			culture = {
 				has_cultural_era_or_later = culture_era_early_medieval
 			}
@@ -199,6 +201,7 @@ outbreak_chance_minor_mult_value = {
 	}
 	else_if = {
 		limit = {
+			exists = culture
 			culture = {
 				has_cultural_era_or_later = culture_era_tribal
 			}
@@ -384,6 +387,7 @@ outbreak_chance_major_mult_value = {
 	#Era pacing
 	if = {
 		limit = {
+			exists = culture
 			culture = {
 				has_cultural_era_or_later = culture_era_high_medieval
 			}
@@ -392,6 +396,7 @@ outbreak_chance_major_mult_value = {
 	}
 	else_if = {
 		limit = {
+			exists = culture
 			culture = {
 				has_cultural_era_or_later = culture_era_early_medieval
 			}
@@ -400,6 +405,7 @@ outbreak_chance_major_mult_value = {
 	}
 	else_if = {
 		limit = {
+			exists = culture
 			culture = {
 				has_cultural_era_or_later = culture_era_tribal
 			}
@@ -576,6 +582,7 @@ outbreak_chance_apocalyptic_mult_value = {
 	#Era pacing
 	if = {
 		limit = {
+			exists = culture
 			culture = {
 				has_cultural_era_or_later = culture_era_late_medieval
 			}
@@ -584,6 +591,7 @@ outbreak_chance_apocalyptic_mult_value = {
 	}
 	else_if = {
 		limit = {
+			exists = culture
 			culture = {
 				has_cultural_era_or_later = culture_era_high_medieval
 			}
@@ -592,6 +600,7 @@ outbreak_chance_apocalyptic_mult_value = {
 	}
 	else_if = {
 		limit = {
+			exists = culture
 			culture = {
 				has_cultural_era_or_later = culture_era_tribal
 			}

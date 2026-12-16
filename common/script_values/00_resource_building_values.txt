@@ -382,28 +382,28 @@ resource_tier_9_main_income = 0.9
 resource_tier_10_main_income = 1
 
 #Luxuries & Precious Metals
-luxuries_resource_tier_1_main_income = 0.17
-luxuries_resource_tier_2_main_income = 0.31
-luxuries_resource_tier_3_main_income = 0.41
-luxuries_resource_tier_4_main_income = 0.61
-luxuries_resource_tier_5_main_income = 0.81
-luxuries_resource_tier_6_main_income = 1
-luxuries_resource_tier_7_main_income = 1.11
-luxuries_resource_tier_8_main_income = 1.33
-luxuries_resource_tier_9_main_income = 1.5
+luxuries_resource_tier_1_main_income = 0.2
+luxuries_resource_tier_2_main_income = 0.4
+luxuries_resource_tier_3_main_income = 0.6
+luxuries_resource_tier_4_main_income = 0.8
+luxuries_resource_tier_5_main_income = 1
+luxuries_resource_tier_6_main_income = 1.2
+luxuries_resource_tier_7_main_income = 1.4
+luxuries_resource_tier_8_main_income = 1.6
+luxuries_resource_tier_9_main_income = 1.8
 luxuries_resource_tier_10_main_income = 2
 
 #Mines
-mine_resource_tier_1_main_income = 0.161
-mine_resource_tier_2_main_income = 0.26
-mine_resource_tier_3_main_income = 0.411
-mine_resource_tier_4_main_income = 0.61
-mine_resource_tier_5_main_income = 0.67
-mine_resource_tier_6_main_income = 0.89
-mine_resource_tier_7_main_income = 1
-mine_resource_tier_8_main_income = 1.21
-mine_resource_tier_9_main_income = 1.274
-mine_resource_tier_10_main_income = 1.44
+mine_resource_tier_1_main_income = 0.175
+mine_resource_tier_2_main_income = 0.35
+mine_resource_tier_3_main_income = 0.525
+mine_resource_tier_4_main_income = 0.7
+mine_resource_tier_5_main_income = 0.875
+mine_resource_tier_6_main_income = 1.05
+mine_resource_tier_7_main_income = 1.225
+mine_resource_tier_8_main_income = 1.4
+mine_resource_tier_9_main_income = 1.575
+mine_resource_tier_10_main_income = 1.75
 
 #Shared by every need that only multiplies the production of the building it sits in
 tax_mult_per_production_need = 0.02
@@ -503,7 +503,7 @@ guild_prosperity_per_production_need = 0.01
 ##### Market district #####
 
 #Tailors
-tailor_per_textiles_income = 0.3
+tailor_per_textiles_income = 0.4
 tailor_alum_dyes_mult = 0.025
 
 ##### Special mines #####
@@ -562,10 +562,10 @@ tribal_economic_tax_mult_tier_2 = 0.05
 tribal_economic_tax_mult_tier_3 = 0.075
 tribal_economic_tax_mult_tier_4 = 0.1
 tribal_economic_tax_mult_tier_5 = 0.125
-tribal_economic_direct_tax_tier_1 = 0.035
-tribal_economic_direct_tax_tier_2 = 0.075
-tribal_economic_direct_tax_tier_3 = 0.11
-tribal_economic_direct_tax_tier_4 = 0.15
+tribal_economic_direct_tax_tier_1 = 0.055
+tribal_economic_direct_tax_tier_2 = 0.11
+tribal_economic_direct_tax_tier_3 = 0.165
+tribal_economic_direct_tax_tier_4 = 0.22
 tribal_economic_direct_tax_tier_5 = 0.275
 tribal_economic_prestige_tier_1 = 0.1
 tribal_economic_prestige_tier_2 = 0.1

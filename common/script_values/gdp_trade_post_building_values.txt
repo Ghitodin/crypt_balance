@@ -46,11 +46,11 @@ trade_post_prosperity_growth_value_tier_3 = 0.03
 trade_post_prosperity_growth_value_tier_4 = 0.04
 trade_post_prosperity_growth_value_tier_5 = 0.05
 
-trade_post_tax_income_value_tier_1 = 0.065
-trade_post_tax_income_value_tier_2 = 0.125
-trade_post_tax_income_value_tier_3 = 0.2
-trade_post_tax_income_value_tier_4 = 0.25
-trade_post_tax_income_value_tier_5 = 0.325
+trade_post_tax_income_value_tier_1 = 0.1
+trade_post_tax_income_value_tier_2 = 0.2
+trade_post_tax_income_value_tier_3 = 0.3
+trade_post_tax_income_value_tier_4 = 0.4
+trade_post_tax_income_value_tier_5 = 0.5
 
 trade_post_tax_income_mult_value_tier_1 = 0.02
 trade_post_tax_income_mult_value_tier_2 = 0.04

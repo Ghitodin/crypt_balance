@@ -1,0 +1,281 @@
+﻿# CK3 1.21.2: use tribal rule at Mongol formation if the steppe decision was taken.
+form_the_mongol_empire_effect = {
+	save_scope_as = mongol_founder
+
+	if = {
+		limit = {
+			is_tributary = yes
+		}
+		end_tributary = yes
+	}
+	if = {
+		limit = {
+			is_confederation_member = yes
+		}
+		scope:mongol_founder.confederation = {
+			remove_confederation_member = scope:mongol_founder
+		}
+		if = {
+			limit = {
+				government_has_flag = government_is_nomadic
+			}
+			show_as_tooltip = {
+				remove_character_modifier = mpo_confederation_member_modifier
+			}
+		}
+	}
+
+	#Create the title
+	create_title_and_vassal_change = {
+		type = created
+		save_scope_as = title_change
+		add_claim_on_loss = no
+	}
+	title:e_mongol_empire = {
+		change_title_holder = {
+			holder = scope:mongol_founder
+			change = scope:title_change
+		}
+	}
+	resolve_title_and_vassal_change = scope:title_change
+
+
+	if = {
+		limit = {
+			is_independent_ruler = no
+		}
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = indpendence_change
+			add_claim_on_loss = no
+		}
+		becomes_independent = {
+			change = scope:indpendence_change
+		}
+		resolve_title_and_vassal_change = scope:indpendence_change
+	}
+
+	if = {
+		limit = { has_global_variable = crypt_balance_steppe_settled }
+		every_held_title = {
+			limit = {
+				tier = tier_county
+				is_landless_type_title = no
+				is_nomad_title = no
+				title_province ?= {
+					OR = {
+						has_holding_type = nomad_holding
+						has_holding_type = herder_holding
+					}
+				}
+			}
+			title_province = { set_holding_type = tribal_holding }
+		}
+	}
+	else_if = {
+		limit = {
+			capital_county = {
+				title_province = {
+					has_holding_type = herder_holding
+				}
+			}
+		}
+		capital_county = {
+			title_province = {
+				set_holding_type = nomad_holding
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_mpo_dlc_trigger = yes
+			NOT = { has_global_variable = crypt_balance_steppe_settled }
+			NOT = {
+				government_has_flag = government_is_nomadic
+			}
+		}
+		change_government = nomad_government
+		add_trait_force_tooltip = nomadic_philosophy
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_mpo_dlc_trigger = no
+				has_global_variable = crypt_balance_steppe_settled
+			}
+			NOT = {
+				government_has_flag = government_is_tribal
+			}
+		}
+		change_government = tribal_government
+	}
+	if = {
+		limit = {
+			government_has_flag = government_is_tribal
+		}
+		if = {
+			limit = { has_realm_law = tribal_authority_0 }
+			remove_realm_law = tribal_authority_0
+		}
+		if = {
+			limit = { has_realm_law = tribal_authority_1 }
+			remove_realm_law = tribal_authority_1
+		}
+		if = {
+			limit = { has_realm_law = tribal_authority_3 }
+			remove_realm_law = tribal_authority_3
+		}
+		add_realm_law_skip_effects = tribal_authority_2
+	
+		add_realm_law_skip_effects = high_partition_succession_law
+	}
+	if = {
+		limit = {
+			government_has_flag = government_is_nomadic
+		}
+		if = {
+			limit = { has_realm_law = nomadic_authority_1 }
+			remove_realm_law = nomadic_authority_1
+		}
+		if = {
+			limit = { has_realm_law = nomadic_authority_2 }
+			remove_realm_law = nomadic_authority_2
+		}
+		if = {
+			limit = { has_realm_law = nomadic_authority_3 }
+			remove_realm_law = nomadic_authority_3
+		}
+		if = {
+			limit = { has_realm_law = nomadic_authority_4 }
+			remove_realm_law = nomadic_authority_4
+		}
+		add_realm_law_skip_effects = nomadic_authority_5
+		domicile ?= {
+			switch = {
+				trigger = has_domicile_building
+				yurt_main_01 = {
+					add_domicile_building = yurt_main_02
+					add_domicile_building = yurt_main_03
+					add_domicile_building = yurt_main_04
+					add_domicile_building = yurt_main_05
+				}
+				yurt_main_02 = {
+					add_domicile_building = yurt_main_03
+					add_domicile_building = yurt_main_04
+					add_domicile_building = yurt_main_05
+				}
+				yurt_main_03 = {
+					add_domicile_building = yurt_main_04
+					add_domicile_building = yurt_main_05
+				}
+				yurt_main_04 = {
+					add_domicile_building = yurt_main_05
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = domicile
+				domicile = {
+					free_external_domicile_building_slots >= 1
+					NOT = {
+						has_domicile_building_or_higher = mass_warfare_yurt_01
+					}
+				}
+			}
+			domicile = {
+				add_domicile_building = mass_warfare_yurt_01
+				add_domicile_building = mass_warfare_yurt_02
+				add_domicile_building = mass_warfare_yurt_03
+				add_domicile_building = mass_warfare_yurt_04
+			}
+		}
+		if = {
+			limit = {
+				exists = domicile
+				domicile = {
+					free_external_domicile_building_slots >= 1
+					NOT = {
+						has_domicile_building_or_higher = character_warfare_yurt_03
+					}
+				}
+			}
+			domicile = {
+				add_domicile_building = character_warfare_yurt_01
+				add_domicile_building = character_warfare_yurt_02
+				add_domicile_building = character_warfare_yurt_03
+				add_domicile_building = character_warfare_yurt_04
+			}
+		}
+		domicile = {
+			change_herd = {
+				add = nomadic_authority_level_5_requirement
+			}
+		}
+	}
+
+	assert_if = {
+		limit = { NOT = { exists = title:e_mongol_empire } }
+		text = "Mongol Empire title was not created!"
+	}
+
+	hidden_effect = { set_primary_title_to = title:e_mongol_empire }
+
+	every_held_title = {
+		title_tier = empire
+		limit = {
+			NOT = { this = title:e_mongol_empire }
+		}
+		scope:mongol_founder = {
+			destroy_title = prev
+		}
+	}
+
+	spawn_mongol_troops_effect = yes
+
+	set_global_variable = {
+		name = mongol_empire_has_spawned
+		value = yes
+	}
+
+	#Make sure that Genghis is crowned
+	#Anointed if he must be anointed
+	if = {
+		limit = {
+			OR = {
+				has_realm_law = uncrowned
+				has_realm_law = crowned_king
+			}
+			rite = { rite_has_doctrine = doctrine_imperial_anointment }
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_game_rule = coronation_laws_off
+				}
+			}
+			add_realm_law = crowned_emperor
+		}
+		set_variable = crowned_emperor_var
+		if = {
+			limit = {
+				has_variable = crowned_king_var
+			}
+			remove_variable = crowned_king_var
+		}
+	}
+	else_if = {
+		limit = {
+			has_realm_law = uncrowned
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_game_rule = coronation_laws_off
+				}
+			}
+			add_realm_law = crowned_king
+		}
+		set_variable = crowned_king_var
+	}
+}

@@ -1,0 +1,55 @@
+﻿crypt_balance_marka_franconian = {
+	template = "ethnicity_template"
+	visible = no
+
+	skin_color = {
+		20 = { 0.22 0.40 0.60 0.51 }
+		60 = { 0.25 0.51 0.64 0.64 }
+		20 = { 0.30 0.64 0.68 0.70 }
+	}
+	eye_color = {
+		80 = { 0.05 0.70 0.35 1.00 }
+		15 = { 0.05 0.50 0.33 0.80 }
+		5 = { 0.33 0.50 0.67 0.80 }
+	}
+	hair_color = {
+		80 = { 0.01 0.90 0.50 0.99 }
+		20 = { 0.50 0.80 0.75 0.98 }
+	}
+	gene_hair_type = {
+		5 = { name = hair_straight range = { 0.35 0.75 } }
+		25 = { name = hair_wavy range = { 0.35 0.75 } }
+		45 = { name = hair_curly range = { 0.35 0.75 } }
+		25 = { name = hair_afro range = { 0.35 0.75 } }
+	}
+	gene_mouth_upper_lip_size = {
+		10 = { name = mouth_upper_lip_size_neg range = { 0.42 0.50 } }
+		45 = { name = mouth_upper_lip_size_pos range = { 0.50 0.60 } }
+		35 = { name = mouth_upper_lip_size_pos range = { 0.60 0.72 } }
+		10 = { name = mouth_upper_lip_size_pos range = { 0.72 0.80 } }
+		0 = { name = mouth_upper_lip_size_pos range = { 0.42 0.65 } traits = { beauty_1 } }
+		0 = { name = mouth_upper_lip_size_pos range = { 0.48 0.62 } traits = { beauty_2 } }
+		0 = { name = mouth_upper_lip_size_pos range = { 0.50 0.60 } traits = { beauty_3 } }
+	}
+	gene_mouth_lower_lip_size = {
+		15 = { name = mouth_lower_lip_size_neg range = { 0.40 0.50 } }
+		45 = { name = mouth_lower_lip_size_pos range = { 0.50 0.61 } }
+		32 = { name = mouth_lower_lip_size_pos range = { 0.61 0.72 } }
+		8 = { name = mouth_lower_lip_size_pos range = { 0.72 0.80 } }
+		0 = { name = mouth_lower_lip_size_pos range = { 0.42 0.65 } traits = { beauty_1 } }
+		0 = { name = mouth_lower_lip_size_pos range = { 0.48 0.62 } traits = { beauty_2 } }
+		0 = { name = mouth_lower_lip_size_pos range = { 0.50 0.60 } traits = { beauty_3 } }
+	}
+	gene_bs_nose_length = {
+		15 = { name = nose_length_neg range = { 0.30 0.52 } }
+		50 = { name = nose_length_neg range = { 0.00 0.30 } }
+		30 = { name = nose_length_pos range = { 0.00 0.23 } }
+		5 = { name = nose_length_pos range = { 0.23 0.40 } }
+	}
+	gene_bs_nose_nostril_width = {
+		15 = { name = nose_nostril_width_neg range = { 0.18 0.38 } }
+		25 = { name = nose_nostril_width_neg range = { 0.00 0.18 } }
+		45 = { name = nose_nostril_width_pos range = { 0.00 0.25 } }
+		15 = { name = nose_nostril_width_pos range = { 0.25 0.45 } }
+	}
+}

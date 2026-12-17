@@ -1,0 +1,6 @@
+﻿l_english:
+ crypt_balance_settle_steppe_decision: "Adopt Tribal Rule Across the Steppe"
+ crypt_balance_settle_steppe_decision_desc: "Landed Nomadic and Herder rulers will adopt tribal rule. Their Nomadic and Herder holdings will become tribal holdings, and their counties will stay with their current rulers."
+ crypt_balance_settle_steppe_decision_tooltip: "Convert landed Nomadic and Herder rulers to Tribal government once"
+ crypt_balance_settle_steppe_decision_confirm: "Adopt tribal rule across the steppe"
+ crypt_balance_settle_steppe_decision_effect_tt: "Landed Nomadic and Herder rulers adopt Tribal government and laws while keeping their lands."

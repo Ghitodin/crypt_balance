@@ -1,0 +1,25 @@
+﻿crypt_balance_apply_marka_franconian_appearance_effect = {
+	save_temporary_scope_as = crypt_balance_mixed_appearance_recipient
+
+	# Setting the ethnicity can leave existing human DNA intact. Generate DNA
+	# from the mixed profile using a donor of the same sex and a base culture.
+	create_character = {
+		name = ""
+		age = 18
+		gender = scope:crypt_balance_mixed_appearance_recipient
+		dynasty = none
+		culture = culture:marka
+		faith = scope:crypt_balance_mixed_appearance_recipient.faith
+		location = title:c_roma.title_province
+		ethnicity = crypt_balance_marka_franconian
+		random_traits = no
+		save_temporary_scope_as = crypt_balance_mixed_appearance_donor
+	}
+	scope:crypt_balance_mixed_appearance_donor ?= {
+		scope:crypt_balance_mixed_appearance_recipient = {
+			set_ethnicity = crypt_balance_marka_franconian
+			copy_inheritable_appearance_from = scope:crypt_balance_mixed_appearance_donor
+		}
+		death = { death_reason = death_vanished }
+	}
+}

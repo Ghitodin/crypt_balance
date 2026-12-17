@@ -1,0 +1,21 @@
+﻿on_character_created = {
+	on_actions = { crypt_balance_marka_franconian_appearance }
+}
+
+crypt_balance_marka_franconian_appearance = {
+	trigger = {
+		culture ?= {
+			is_hybrid_culture = yes
+			any_parent_culture = { this = culture:marka }
+			any_parent_culture = { this = culture:franconian }
+		}
+		NOT = { scope:creation_reason ?= flag:ruler_designer }
+		NOT = { exists = mother }
+		NOT = { exists = father }
+		NOT = { exists = real_father }
+		NOT = { has_ethnicity = crypt_balance_marka_franconian }
+	}
+	effect = {
+		crypt_balance_apply_marka_franconian_appearance_effect = yes
+	}
+}

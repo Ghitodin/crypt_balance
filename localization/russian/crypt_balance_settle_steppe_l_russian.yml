@@ -1,0 +1,6 @@
+﻿l_russian:
+ crypt_balance_settle_steppe_decision: "Перевести степь на племенной уклад"
+ crypt_balance_settle_steppe_decision_desc: "Перевести всех оседлых пастухов и кочевых землевладельцев на племенной уклад. Их кочевые и пастушеские владения станут племенными. Графства останутся у своих владельцев."
+ crypt_balance_settle_steppe_decision_tooltip: "Разовый переход пастухов и кочевых землевладельцев к племенному правлению"
+ crypt_balance_settle_steppe_decision_confirm: "Перевести степь на племенной уклад"
+ crypt_balance_settle_steppe_decision_effect_tt: "Кочевые и пастушеские правители с землёй примут племенное правление и племенные законы. Их земельные владения сохранятся."

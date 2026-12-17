@@ -1,0 +1,16 @@
+﻿crypt_balance_settle_steppe_decision = {
+	picture = { reference = "gfx/interface/illustrations/event_story/mpo_steppe_region.dds" }
+	ai_check_interval = 0
+
+	is_shown = {
+		is_ai = no
+		NOT = { has_global_variable = crypt_balance_steppe_settled }
+	}
+
+	effect = {
+		custom_tooltip = crypt_balance_settle_steppe_decision_effect_tt
+		hidden_effect = { crypt_balance_settle_steppe_effect = yes }
+	}
+
+	ai_will_do = { base = 0 }
+}

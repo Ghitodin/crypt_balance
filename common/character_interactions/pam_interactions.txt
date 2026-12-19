@@ -8563,19 +8563,28 @@ ecclesiastic_grant_claim_interaction = {
 	}
 
 	can_be_picked_title = {
-		scope:target = {
-			tier >= tier_county
-			tier <= tier_duchy
-			is_landless_type_title = no
-		}
-		NOT = {
-			scope:puppet_or_actor = { has_claim_on = scope:target }
-		}
+		scope:target = { crypt_balance_can_beseech_title_trigger = yes }
 	}
 	is_valid_showing_failures_only = {
 		trigger_if = {
 			limit = { exists = scope:target }
 			scope:target = { tier <= tier_duchy }
+		}
+		trigger_if = {
+			limit = { scope:target ?= { tier = tier_duchy } }
+			custom_tooltip = {
+				text = crypt_balance_beseech_duchy_basis_tt
+				scope:target = { crypt_balance_beseech_duchy_basis_trigger = yes }
+			}
+		}
+		trigger_if = {
+			limit = { NOT = { exists = scope:target } }
+			custom_tooltip = {
+				text = crypt_balance_beseech_no_eligible_title_tt
+				scope:recipient = {
+					any_held_title = { crypt_balance_can_beseech_title_trigger = yes }
+				}
+			}
 		}
 		scope:puppet_or_actor = {
 			clergy_interaction_generic_piety_level_or_puppet_req_trigger = yes
@@ -8800,6 +8809,12 @@ ecclesiastic_grant_claim_interaction = {
 
 	ai_accept = {
 		base = 0
+
+		modifier = {
+			scope:target ?= { tier = tier_county }
+			add = -30
+			desc = crypt_balance_beseech_county_reluctance
+		}
 
 		modifier = { # By God Alone - Secular Faith: the petitioner holds the ear of the clergy
 			add = 25

@@ -128,3 +128,6 @@
  nemesis_crypt_balance_crown_taken_in_war: "Персонаж [TARGET_CHARACTER.GetShortUIName] отнял корону у персонажа [CHARACTER.GetShortUIName]."
  nemesis_crypt_balance_crown_taken_in_war_corresponding: "Персонаж [CHARACTER.GetShortUIName] отнял корону у персонажа [TARGET_CHARACTER.GetShortUIName]."
  house_relation_reason_feud_crypt_balance_crown_taken_in_war: "Захват короны положил начало вражде между домами."
+ crypt_balance_beseech_duchy_basis_tt: "Вы владеете де-юре графством этого герцогства, вы или ваш близкий родственник владели герцогством, его нынешний владелец — ваш близкий родственник или отлучён от церкви"
+ crypt_balance_beseech_county_reluctance: "Неохотное одобрение претензии на графство"
+ crypt_balance_beseech_no_eligible_title_tt: "У этого правителя нет графств или герцогств, на которые вы можете просить претензию"

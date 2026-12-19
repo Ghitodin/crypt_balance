@@ -128,3 +128,6 @@
  nemesis_crypt_balance_crown_taken_in_war: "[TARGET_CHARACTER.GetShortUIName|U] seized the crown of [CHARACTER.GetShortUIName]."
  nemesis_crypt_balance_crown_taken_in_war_corresponding: "[CHARACTER.GetShortUIName|U] seized the crown of [TARGET_CHARACTER.GetShortUIName]."
  house_relation_reason_feud_crypt_balance_crown_taken_in_war: "The seizure of a crown started a feud between the two houses."
+ crypt_balance_beseech_duchy_basis_tt: "You hold a De Jure County in the Duchy, you or a Close Family member previously held the Duchy, or its current holder is your Close Family member or is Excommunicated"
+ crypt_balance_beseech_county_reluctance: "Reluctance to endorse a County claim"
+ crypt_balance_beseech_no_eligible_title_tt: "This ruler has no County or Duchy you can request a claim on"

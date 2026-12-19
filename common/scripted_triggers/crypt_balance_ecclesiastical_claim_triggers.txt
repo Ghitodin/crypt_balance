@@ -1,0 +1,38 @@
+﻿# This is a title held by the recipient.
+crypt_balance_can_beseech_title_trigger = {
+	tier >= tier_county
+	tier <= tier_duchy
+	is_landless_type_title = no
+	is_head_of_faith = no
+	is_noble_family_title = no
+	NOT = { has_variable = adventurer_creation_reason }
+	scope:puppet_or_actor = {
+		NOT = { has_claim_on = prev }
+	}
+	trigger_if = {
+		limit = { tier = tier_duchy }
+		crypt_balance_beseech_duchy_basis_trigger = yes
+	}
+}
+
+# This is the duchy. The petitioner is scope:puppet_or_actor.
+crypt_balance_beseech_duchy_basis_trigger = {
+	OR = {
+		any_direct_de_jure_vassal_title = {
+			tier = tier_county
+			holder ?= scope:puppet_or_actor
+		}
+		holder ?= {
+			OR = {
+				is_close_family_of = scope:puppet_or_actor
+				has_trait = excommunicated
+			}
+		}
+		any_past_holder = {
+			OR = {
+				this = scope:puppet_or_actor
+				is_close_family_of = scope:puppet_or_actor
+			}
+		}
+	}
+}

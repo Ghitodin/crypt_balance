@@ -1811,6 +1811,10 @@ send_gift_opinion = {
 		}
 		multiply = 1.25
 	}
+	if = {
+		limit = { scope:actor = { is_ai = no } }
+		multiply = 0.5
+	}
 }
 
 gift_artifact_opinion = {
@@ -1925,6 +1929,10 @@ gift_artifact_opinion = {
 		else = { min = 5 }
 	}
 	max = 150
+	if = {
+		limit = { scope:actor = { is_ai = no } }
+		multiply = 0.5
+	}
 }
 
 

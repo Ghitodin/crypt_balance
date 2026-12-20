@@ -1,0 +1,18 @@
+﻿# Test each actual spouse, not the rulers negotiating the marriage.
+crypt_balance_direct_female_heir = {
+	is_female = yes
+	any_heir_title = {
+		place_in_line_of_succession = {
+			target = prev
+			value = 1
+		}
+	}
+}
+
+crypt_balance_matrilineal_allowed = {
+	OR = {
+		scope:actor = { is_ai = yes }
+		scope:secondary_actor ?= { crypt_balance_direct_female_heir = yes }
+		scope:secondary_recipient ?= { crypt_balance_direct_female_heir = yes }
+	}
+}

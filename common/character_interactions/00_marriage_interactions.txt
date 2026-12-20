@@ -573,6 +573,18 @@ arrange_marriage_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		# Revalidate the selected pair if the player changes candidates.
+		trigger_if = {
+			limit = {
+				scope:matrilineal = yes
+				exists = scope:secondary_actor
+				exists = scope:secondary_recipient
+			}
+			custom_tooltip = {
+				text = crypt_balance_matrilineal_heir_tt
+				crypt_balance_matrilineal_allowed = yes
+			}
+		}
 		pam_ai_marriage_respects_clerical_restraint_trigger = yes
 		#If we're opening this interaction through the interaction menu (i.e. not all scopes exist yet)
 		#This was giving double-warnings about a marry-able character existing so it's commented out for now
@@ -1139,7 +1151,14 @@ arrange_marriage_interaction = {
 				scope:secondary_recipient ?= { is_female = yes }
 			}
 		}
+		is_valid = {
+			custom_tooltip = {
+				text = crypt_balance_matrilineal_heir_tt
+				crypt_balance_matrilineal_allowed = yes
+			}
+		}
 		starts_enabled = {
+			crypt_balance_matrilineal_allowed = yes
 			trigger_if = {
 				limit = {
 					scope:secondary_actor ?= {
@@ -1704,6 +1723,18 @@ marry_off_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		# Revalidate the selected pair if the player changes candidates.
+		trigger_if = {
+			limit = {
+				scope:matrilineal = yes
+				exists = scope:secondary_actor
+				exists = scope:secondary_recipient
+			}
+			custom_tooltip = {
+				text = crypt_balance_matrilineal_heir_tt
+				crypt_balance_matrilineal_allowed = yes
+			}
+		}
 		#Diplomatic availability & prison
 		scope:secondary_actor = {
 			is_imprisoned = no
@@ -2040,7 +2071,14 @@ marry_off_interaction = {
 				scope:secondary_recipient ?= { is_male = yes }
 			}
 		}
+		is_valid = {
+			custom_tooltip = {
+				text = crypt_balance_matrilineal_heir_tt
+				crypt_balance_matrilineal_allowed = yes
+			}
+		}
 		starts_enabled = {
+			crypt_balance_matrilineal_allowed = yes
 			scope:puppet_or_actor = {
 				OR = {
 					rite = {

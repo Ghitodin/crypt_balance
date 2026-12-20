@@ -1,0 +1,35 @@
+﻿on_war_started = {
+	on_actions = { crypt_balance_war_against_faith }
+}
+
+crypt_balance_war_against_faith = {
+	trigger = {
+		exists = scope:attacker.faith
+		exists = scope:defender.faith
+		scope:attacker.faith = scope:defender.faith
+	}
+	effect = {
+		scope:attacker = {
+			every_vassal = {
+				limit = { has_vassal_stance = zealot }
+				# Reapply for a fresh ten years, without accumulating penalties.
+				if = {
+					limit = {
+						has_opinion_modifier = {
+							target = scope:attacker
+							modifier = crypt_balance_attacked_fellow_believers
+						}
+					}
+					remove_opinion = {
+						target = scope:attacker
+						modifier = crypt_balance_attacked_fellow_believers
+					}
+				}
+				add_opinion = {
+					target = scope:attacker
+					modifier = crypt_balance_attacked_fellow_believers
+				}
+			}
+		}
+	}
+}

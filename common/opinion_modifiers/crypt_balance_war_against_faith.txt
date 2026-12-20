@@ -1,0 +1,6 @@
+﻿crypt_balance_attacked_fellow_believers = {
+	opinion = -15
+	years = 10
+	decaying = no
+	stacking = no
+}

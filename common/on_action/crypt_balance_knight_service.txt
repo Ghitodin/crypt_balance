@@ -4,6 +4,7 @@ crypt_balance_initial_knights = {
 	effect = {
 		every_ruler = {
 			limit = { crypt_balance_uses_knight_service = yes }
+			add_character_flag = crypt_balance_player_knight_court
 			every_knight = {
 				limit = { is_landed = no }
 				crypt_balance_retain_knight = yes
@@ -45,6 +46,7 @@ crypt_balance_knight_government = {
 	effect = {
 		if = {
 			limit = { crypt_balance_uses_knight_service = yes }
+			add_character_flag = crypt_balance_player_knight_court
 			every_knight = {
 				limit = { is_landed = no }
 				crypt_balance_retain_knight = yes
@@ -56,5 +58,42 @@ crypt_balance_knight_government = {
 				crypt_balance_release_knight = yes
 			}
 		}
+	}
+}
+
+# Old saves may have retained knights at AI courts. Sweep just once, then
+# revisit only courts that were previously controlled by a player.
+quarterly_playable_pulse = {
+	on_actions = {
+		crypt_balance_migrate_knight_courts
+		crypt_balance_release_former_player_knights
+	}
+}
+
+crypt_balance_migrate_knight_courts = {
+	trigger = { NOT = { has_global_variable = crypt_balance_player_knights_migrated } }
+	effect = {
+		set_global_variable = { name = crypt_balance_player_knights_migrated value = yes }
+		every_ruler = {
+			limit = { is_ai = yes }
+			every_courtier = {
+				limit = { has_character_flag = crypt_balance_retained_knight }
+				crypt_balance_release_knight = yes
+			}
+		}
+	}
+}
+
+crypt_balance_release_former_player_knights = {
+	trigger = {
+		is_ai = yes
+		has_character_flag = crypt_balance_player_knight_court
+	}
+	effect = {
+		every_courtier = {
+			limit = { has_character_flag = crypt_balance_retained_knight }
+			crypt_balance_release_knight = yes
+		}
+		remove_character_flag = crypt_balance_player_knight_court
 	}
 }

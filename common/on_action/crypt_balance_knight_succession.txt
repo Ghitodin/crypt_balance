@@ -2,6 +2,7 @@
 on_death = { on_actions = { crypt_balance_snapshot_knights } }
 crypt_balance_snapshot_knights = {
 	trigger = {
+		is_ai = no
 		exists = primary_title
 		OR = {
 			is_landed = yes
@@ -12,7 +13,7 @@ crypt_balance_snapshot_knights = {
 	effect = {
 		primary_title = {
 			save_scope_as = crypt_balance_succession_title
-			set_variable = { name = crypt_balance_outgoing_ruler value = root days = 2 }
+			set_variable = { name = crypt_balance_outgoing_ruler value = root days = 4 }
 			if = {
 				limit = { has_variable_list = crypt_balance_outgoing_knights }
 				clear_variable_list = crypt_balance_outgoing_knights
@@ -23,7 +24,7 @@ crypt_balance_snapshot_knights = {
 				add_to_variable_list = {
 					name = crypt_balance_outgoing_knights
 					target = prev
-					days = 2
+					days = 4
 				}
 			}
 		}
@@ -36,6 +37,22 @@ crypt_balance_knight_succession = {
 	trigger = {
 		exists = scope:previous_holder
 		scope:title = {
+			var:crypt_balance_outgoing_ruler ?= scope:previous_holder
+			has_variable_list = crypt_balance_outgoing_knights
+		}
+	}
+	effect = {
+		# Controller changes can finish after the title transfer.
+		trigger_event = { on_action = crypt_balance_check_player_successor days = 1 }
+	}
+}
+
+crypt_balance_check_player_successor = {
+	trigger = {
+		is_ai = no
+		is_alive = yes
+		scope:title = {
+			holder ?= root
 			var:crypt_balance_outgoing_ruler ?= scope:previous_holder
 			has_variable_list = crypt_balance_outgoing_knights
 		}

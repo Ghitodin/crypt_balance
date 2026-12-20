@@ -19,6 +19,10 @@ crypt_balance_pay_knights = {
 	# Recheck status and use the current roster at each payday.
 	trigger = { crypt_balance_uses_knight_service = yes }
 	effect = {
+		if = {
+			limit = { NOT = { has_character_flag = crypt_balance_player_knight_court } }
+			add_character_flag = crypt_balance_player_knight_court
+		}
 		every_knight = {
 			limit = { is_landed = no }
 			crypt_balance_retain_knight = yes

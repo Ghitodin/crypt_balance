@@ -3,7 +3,6 @@
 		crypt_balance_knight_title_grant
 		crypt_balance_knight_conquest
 		crypt_balance_knight_war_target
-		crypt_balance_ai_land_priority
 	}
 }
 
@@ -106,20 +105,6 @@ crypt_balance_knight_title_grant = {
 		}
 		# Owning a title extinguishes the claim even on silent transfers.
 		crypt_balance_forget_grant_claim = yes
-	}
-}
-
-# Give the AI a first pass after acquiring land. The window exceeds
-# the 90-day vanilla duke/king grant tick and never blocks fallback forever.
-crypt_balance_ai_land_priority = {
-	trigger = {
-		is_ai = yes
-		scope:title = { OR = { tier = tier_county tier = tier_duchy } }
-		crypt_balance_uses_knight_service = yes
-		NOT = { has_character_flag = crypt_balance_priority_grants }
-	}
-	effect = {
-		add_character_flag = { flag = crypt_balance_priority_grants days = 120 }
 	}
 }
 

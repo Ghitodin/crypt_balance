@@ -6,7 +6,7 @@ yearly_playable_pulse = {
 crypt_balance_update_brothers_in_arms = {
 	trigger = {
 		OR = {
-			crypt_balance_uses_knight_service = yes
+			crypt_balance_has_knight_court = yes
 			is_landless_adventurer = yes
 		}
 		any_knight = { count >= 2 }

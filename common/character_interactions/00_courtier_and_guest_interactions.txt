@@ -394,10 +394,6 @@ kick_from_court_interaction = {
 	}
 
 	is_shown = {
-		OR = {
-			scope:actor = { is_ai = no }
-			crypt_balance_is_knight_dismissal = no
-		}
 		scope:actor != scope:recipient
 		scope:recipient = {
 			OR = {

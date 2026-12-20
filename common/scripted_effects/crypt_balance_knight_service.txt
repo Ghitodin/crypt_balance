@@ -1,0 +1,19 @@
+﻿# Character scope. Track appointments made by this mod separately from vanilla force.
+crypt_balance_retain_knight = {
+	if = {
+		limit = { is_landed = no }
+		set_knight_status = force
+		if = {
+			limit = { NOT = { has_character_flag = crypt_balance_retained_knight } }
+			add_character_flag = crypt_balance_retained_knight
+		}
+	}
+}
+
+crypt_balance_release_knight = {
+	if = {
+		limit = { has_character_flag = crypt_balance_retained_knight }
+		remove_character_flag = crypt_balance_retained_knight
+		set_knight_status = allow
+	}
+}

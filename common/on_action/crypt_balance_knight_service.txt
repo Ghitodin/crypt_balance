@@ -1,0 +1,49 @@
+﻿# Lock the current roster before the first payroll. No payment here.
+on_game_start_after_lobby = { on_actions = { crypt_balance_initial_knights } }
+crypt_balance_initial_knights = {
+	effect = {
+		every_ruler = {
+			limit = { crypt_balance_pays_knights = yes }
+			every_knight = {
+				limit = { is_landed = no }
+				crypt_balance_retain_knight = yes
+			}
+		}
+	}
+}
+
+on_title_gain = { on_actions = { crypt_balance_landed_knight } }
+crypt_balance_landed_knight = {
+	trigger = { has_character_flag = crypt_balance_retained_knight }
+	effect = {
+		if = {
+			limit = { is_landed = yes }
+			crypt_balance_release_knight = yes
+		}
+	}
+}
+
+on_leave_court = { on_actions = { crypt_balance_departing_knight } }
+crypt_balance_departing_knight = {
+	trigger = { has_character_flag = crypt_balance_retained_knight }
+	effect = { crypt_balance_release_knight = yes }
+}
+
+on_government_change = { on_actions = { crypt_balance_knight_government } }
+crypt_balance_knight_government = {
+	effect = {
+		if = {
+			limit = { crypt_balance_pays_knights = yes }
+			every_knight = {
+				limit = { is_landed = no }
+				crypt_balance_retain_knight = yes
+			}
+		}
+		else = {
+			every_courtier = {
+				limit = { has_character_flag = crypt_balance_retained_knight }
+				crypt_balance_release_knight = yes
+			}
+		}
+	}
+}

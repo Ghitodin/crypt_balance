@@ -1,0 +1,13 @@
+﻿l_russian:
+ crypt_balance_service_dismiss_button:0 "Уволить"
+ crypt_balance_dismissed_knight_opinion:0 "Увольнение с рыцарской службы"
+ crypt_balance_service_reset:0 "Сбросить отбор"
+ crypt_balance_service_reset_tt:0 "Снять прежние ограничения на подбор рыцарей. Индивидуальные назначения сохранятся."
+ crypt_balance_service_forced_tt:0 "Безземельные рыцари закрепляются на службе автоматически. Вассалы служат по общим правилам."
+ crypt_balance_service_default_tt:0 "Вручную разрешить службу можно после запрета или для снятия прежнего принудительного назначения вассала."
+ crypt_balance_service_forbid_tt:0 "Запрещать службу можно только наследникам без акколады."
+ crypt_balance_service_rules_tt:0 "Общий отбор отключён. Безземельные рыцари закрепляются на службе, а вассалов игра подбирает автоматически."
+ crypt_balance_fellow_knight_dismissed_opinion:0 "Увольнение товарища по оружию"
+ crypt_balance_knight_dismissed_reason:0 "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsFemale, 'уволила', 'уволил')] персонажа [CHARACTER.GetShortUIName] с рыцарской службы."
+ crypt_balance_knight_dismissed_reason_corresponding:0 "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsFemale, 'уволила', 'уволил')] персонажа [TARGET_CHARACTER.GetShortUIName] с рыцарской службы."
+ crypt_balance_dismissed_adventurer_tt:0 "После увольнения [recipient.GetShortUIName] с вероятностью #V 25%#! станет авантюристом."

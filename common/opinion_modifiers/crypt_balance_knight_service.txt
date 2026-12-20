@@ -1,0 +1,9 @@
+﻿crypt_balance_dismissed_knight_opinion = {
+	opinion = -40
+	years = 5
+}
+
+crypt_balance_fellow_knight_dismissed_opinion = {
+	opinion = -20
+	years = 5
+}

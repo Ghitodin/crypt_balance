@@ -394,6 +394,10 @@ kick_from_court_interaction = {
 	}
 
 	is_shown = {
+		OR = {
+			scope:actor = { is_ai = no }
+			crypt_balance_is_knight_dismissal = no
+		}
 		scope:actor != scope:recipient
 		scope:recipient = {
 			OR = {
@@ -448,6 +452,46 @@ kick_from_court_interaction = {
 	}
 
 	on_accept = {
+		# Take the roster and check eligibility before removing anyone from court.
+		if = {
+			limit = { crypt_balance_is_knight_dismissal = yes }
+			scope:actor = {
+				every_knight = {
+					limit = { this != scope:recipient }
+					add_opinion = {
+						target = scope:actor
+						modifier = crypt_balance_fellow_knight_dismissed_opinion
+					}
+				}
+			}
+			scope:recipient = {
+				add_opinion = {
+					target = scope:actor
+					modifier = crypt_balance_dismissed_knight_opinion
+				}
+				if = {
+					limit = {
+						NOR = {
+							has_relation_rival = scope:actor
+							has_relation_nemesis = scope:actor
+						}
+					}
+					set_relation_rival = {
+						target = scope:actor
+						reason = crypt_balance_knight_dismissed_reason
+					}
+				}
+				if = {
+					limit = {
+						has_playable_adventurer_dlc_trigger = yes
+						prowess >= 15
+						age < 50
+					}
+					custom_tooltip = crypt_balance_dismissed_adventurer_tt
+					save_scope_as = crypt_balance_dismissed_candidate
+				}
+			}
+		}
 		scope:actor = {
 			stress_and_fulfillment_impact = {
 				gregarious = minor_stress_impact_gain
@@ -592,6 +636,26 @@ kick_from_court_interaction = {
 		}
 
 		employed_booner_invalidation_effect = { EMPLOYEE = scope:recipient LIEGE = scope:actor }
+
+		hidden_effect = {
+			scope:crypt_balance_dismissed_candidate ?= {
+				if = {
+					limit = {
+						is_alive = yes
+						is_landed = no
+						is_landless_adventurer = no
+						exists = location.county
+					}
+					random = {
+						chance = 25
+						create_landless_adventurer_title_effect = {
+							REASON = flag:voluntary
+							FLAVOR_CHAR = scope:actor
+						}
+					}
+				}
+			}
+		}
 	}
 
 	auto_accept = yes

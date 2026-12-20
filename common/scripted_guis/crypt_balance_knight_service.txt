@@ -1,0 +1,37 @@
+﻿crypt_balance_service_rules = {
+	scope = character
+	is_shown = { crypt_balance_pays_knights = yes }
+}
+
+crypt_balance_service_heir = {
+	scope = character
+	saved_scopes = { candidate }
+	is_shown = {
+		scope:candidate = {
+			OR = {
+				is_player_heir_of = root
+				is_heir_of = root
+			}
+		}
+	}
+}
+
+crypt_balance_service_dismiss = {
+	scope = character
+	saved_scopes = { candidate }
+	is_shown = {
+		crypt_balance_pays_knights = yes
+		scope:candidate = {
+			is_landed = no
+			is_courtier_of = root
+			is_knight_of = root
+			is_acclaimed = no
+		}
+	}
+}
+
+# A landed knight forced in an old save may return to automatic selection.
+crypt_balance_service_landed = {
+	scope = character
+	is_shown = { is_landed = yes }
+}

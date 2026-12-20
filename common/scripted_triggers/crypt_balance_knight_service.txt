@@ -1,0 +1,11 @@
+﻿crypt_balance_is_knight_dismissal = {
+	scope:actor = { crypt_balance_pays_knights = yes }
+	scope:recipient = {
+		is_landed = no
+		is_courtier_of = scope:actor
+		OR = {
+			is_knight_of = scope:actor
+			has_character_flag = crypt_balance_retained_knight
+		}
+	}
+}

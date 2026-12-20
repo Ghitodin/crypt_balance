@@ -1,0 +1,38 @@
+﻿# Each playable ruler has a staggered quarterly pulse. Keep delays local
+# so they never apply to other mods' quarterly actions.
+quarterly_playable_pulse = {
+	on_actions = { crypt_balance_knight_pay_schedule }
+}
+
+crypt_balance_knight_pay_schedule = {
+	trigger = { crypt_balance_pays_knights = yes }
+	on_actions = {
+		crypt_balance_pay_knights
+		delay = { months = 1 }
+		crypt_balance_pay_knights
+		delay = { months = 2 }
+		crypt_balance_pay_knights
+	}
+}
+
+crypt_balance_pay_knights = {
+	# Recheck status and use the current roster at each payday.
+	trigger = { crypt_balance_pays_knights = yes }
+	effect = {
+		every_knight = {
+			limit = { is_landed = no }
+			crypt_balance_retain_knight = yes
+			save_scope_as = crypt_balance_paid_knight
+			save_scope_value_as = {
+				name = crypt_balance_current_knight_wage
+				value = crypt_balance_monthly_knight_wage
+			}
+			root = {
+				pay_short_term_gold = {
+					target = scope:crypt_balance_paid_knight
+					gold = scope:crypt_balance_current_knight_wage
+				}
+			}
+		}
+	}
+}

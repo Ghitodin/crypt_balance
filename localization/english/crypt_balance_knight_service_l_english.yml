@@ -1,0 +1,13 @@
+﻿l_english:
+ crypt_balance_service_dismiss_button:0 "Dismiss"
+ crypt_balance_dismissed_knight_opinion:0 "Dismissed from knightly service"
+ crypt_balance_service_reset:0 "Reset filters"
+ crypt_balance_service_reset_tt:0 "Clear previous knight eligibility filters. Individual appointments are preserved."
+ crypt_balance_service_forced_tt:0 "Unlanded knights are retained automatically. Landed vassals compete for open positions."
+ crypt_balance_service_default_tt:0 "Allow service after a ban or clear a previous forced appointment for a landed vassal."
+ crypt_balance_service_forbid_tt:0 "Only heirs without an accolade can be forbidden to serve."
+ crypt_balance_service_rules_tt:0 "Group filters are disabled. Unlanded knights are retained and vassals are selected automatically."
+ crypt_balance_fellow_knight_dismissed_opinion:0 "Dismissed a fellow knight"
+ crypt_balance_knight_dismissed_reason:0 "[TARGET_CHARACTER.GetShortUIName|U] dismissed [CHARACTER.GetShortUIName] from knightly service."
+ crypt_balance_knight_dismissed_reason_corresponding:0 "[CHARACTER.GetShortUIName|U] dismissed [TARGET_CHARACTER.GetShortUIName] from knightly service."
+ crypt_balance_dismissed_adventurer_tt:0 "[recipient.GetShortUIName|U] has a #V 25%#! chance to become an adventurer after dismissal."

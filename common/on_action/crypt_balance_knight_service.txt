@@ -1,4 +1,4 @@
-﻿# Lock the current roster before the first payroll. No payment here.
+﻿# Lock the current roster before the first monthly check.
 on_game_start_after_lobby = { on_actions = { crypt_balance_initial_knights } }
 crypt_balance_initial_knights = {
 	effect = {
@@ -65,6 +65,7 @@ crypt_balance_knight_government = {
 # revisit only courts that were previously controlled by a player.
 quarterly_playable_pulse = {
 	on_actions = {
+		crypt_balance_knight_roster_schedule
 		crypt_balance_migrate_knight_courts
 		crypt_balance_release_former_player_knights
 	}
@@ -95,5 +96,31 @@ crypt_balance_release_former_player_knights = {
 			crypt_balance_release_knight = yes
 		}
 		remove_character_flag = crypt_balance_player_knight_court
+	}
+}
+
+crypt_balance_knight_roster_schedule = {
+	trigger = { crypt_balance_uses_knight_service = yes }
+	on_actions = {
+		crypt_balance_pay_knights
+		delay = { months = 1 }
+		crypt_balance_pay_knights
+		delay = { months = 2 }
+		crypt_balance_pay_knights
+	}
+}
+
+crypt_balance_pay_knights = {
+	# Keep the old callback ID for monthly checks queued in existing saves.
+	trigger = { crypt_balance_uses_knight_service = yes }
+	effect = {
+		if = {
+			limit = { NOT = { has_character_flag = crypt_balance_player_knight_court } }
+			add_character_flag = crypt_balance_player_knight_court
+		}
+		every_knight = {
+			limit = { is_landed = no }
+			crypt_balance_retain_knight = yes
+		}
 	}
 }

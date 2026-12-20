@@ -1,9 +1,0 @@
-﻿# Evaluated in the serving knight's scope.
-crypt_balance_monthly_knight_wage = {
-	value = 0.05
-	if = { limit = { prowess >= 10 } add = 0.05 }
-	if = { limit = { prowess >= 15 } add = 0.05 }
-	if = { limit = { prowess >= 20 } add = 0.05 }
-	if = { limit = { prowess >= 25 } add = 0.05 }
-	if = { limit = { prowess >= 30 } add = 0.05 }
-}

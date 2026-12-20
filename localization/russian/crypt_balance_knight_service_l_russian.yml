@@ -11,3 +11,7 @@
  crypt_balance_knight_dismissed_reason:0 "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsFemale, 'уволила', 'уволил')] персонажа [CHARACTER.GetShortUIName] с рыцарской службы."
  crypt_balance_knight_dismissed_reason_corresponding:0 "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsFemale, 'уволила', 'уволил')] персонажа [TARGET_CHARACTER.GetShortUIName] с рыцарской службы."
  crypt_balance_dismissed_adventurer_tt:0 "После увольнения [recipient.GetShortUIName] с вероятностью #V 25%#! станет авантюристом."
+ crypt_balance_knight_passed_over:0 "Графство пожаловано в обход рыцарей"
+ crypt_balance_knight_claim_denied:0 "Моё графство пожаловано другому"
+ crypt_balance_knight_grant_grievance:0 "Недовольство раздачей земель"
+ crypt_balance_brothers_in_arms:0 "Боевое братство"

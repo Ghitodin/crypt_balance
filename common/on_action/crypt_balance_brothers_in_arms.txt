@@ -1,0 +1,56 @@
+﻿# The yearly pulse is staggered by ruler. Tribal and adventurer rosters count too.
+yearly_playable_pulse = {
+	on_actions = { crypt_balance_update_brothers_in_arms }
+}
+
+crypt_balance_update_brothers_in_arms = {
+	trigger = {
+		OR = {
+			crypt_balance_uses_knight_service = yes
+			is_landless_adventurer = yes
+		}
+		any_knight = { count >= 2 }
+	}
+	effect = {
+		# Build one snapshot. Never include the same knight as both endpoints.
+		every_knight = {
+			add_to_list = crypt_balance_knight_roster
+		}
+		every_in_list = {
+			list = crypt_balance_knight_roster
+			save_scope_as = crypt_balance_comrade
+			every_in_list = {
+				list = crypt_balance_knight_roster
+				limit = { this != scope:crypt_balance_comrade }
+				if = {
+					limit = {
+						var:crypt_balance_previous_knight_lord ?= root
+						scope:crypt_balance_comrade = { var:crypt_balance_previous_knight_lord ?= root }
+					}
+					# Compensate for 12 months of decay and add three more points.
+					add_opinion = {
+						target = scope:crypt_balance_comrade
+						modifier = crypt_balance_brothers_in_arms
+						opinion = 6
+					}
+				}
+				else = {
+					add_opinion = {
+						target = scope:crypt_balance_comrade
+						modifier = crypt_balance_brothers_in_arms
+						opinion = 3
+					}
+				}
+			}
+		}
+		# Update only after both directions of each pair have been evaluated.
+		every_in_list = {
+			list = crypt_balance_knight_roster
+			set_variable = {
+				name = crypt_balance_previous_knight_lord
+				value = root
+				days = 400
+			}
+		}
+	}
+}

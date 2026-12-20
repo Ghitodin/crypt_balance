@@ -1,0 +1,207 @@
+﻿on_title_gain = {
+	on_actions = {
+		crypt_balance_knight_title_grant
+		crypt_balance_knight_conquest
+		crypt_balance_knight_war_target
+		crypt_balance_ai_land_priority
+	}
+}
+
+# Bootstrap existing games once, even when the lobby hook does not run on load.
+on_game_start_after_lobby = { on_actions = { crypt_balance_seed_grant_claims } }
+quarterly_playable_pulse = { on_actions = { crypt_balance_seed_grant_claims } }
+crypt_balance_seed_grant_claims = {
+	trigger = { NOT = { has_global_variable = crypt_balance_claims_seeded } }
+	effect = {
+		set_global_variable = { name = crypt_balance_claims_seeded value = yes }
+		every_living_character = {
+			every_claim = {
+				explicit = yes
+				limit = { OR = { tier = tier_county tier = tier_duchy } }
+				save_scope_as = crypt_balance_seed_title
+				prev = { crypt_balance_track_grant_claim = { TITLE = scope:crypt_balance_seed_title } }
+			}
+		}
+	}
+}
+
+on_explicit_claim_gain = { on_actions = { crypt_balance_record_grant_claim } }
+crypt_balance_record_grant_claim = {
+	trigger = { scope:title = { OR = { tier = tier_county tier = tier_duchy } } }
+	effect = { crypt_balance_track_grant_claim = { TITLE = scope:title } }
+}
+
+# If loss fires before transfer, retain the exact title for the rest of the day.
+on_explicit_claim_lost = { on_actions = { crypt_balance_remember_claim } }
+crypt_balance_remember_claim = {
+	trigger = {
+		is_alive = yes
+		scope:title = { OR = { tier = tier_county tier = tier_duchy } }
+	}
+	effect = {
+		crypt_balance_forget_grant_claim = yes
+		add_to_variable_list = {
+			name = crypt_balance_recent_claims
+			target = scope:title
+			days = 1
+		}
+	}
+}
+
+crypt_balance_knight_title_grant = {
+	trigger = {
+		scope:title = { OR = { tier = tier_county tier = tier_duchy } }
+	}
+	effect = {
+		if = {
+			limit = {
+				scope:transfer_type = flag:granted
+				exists = scope:previous_holder
+				scope:previous_holder = { crypt_balance_uses_knight_service = yes }
+				this != scope:previous_holder
+			}
+			if = {
+				limit = {
+					OR = {
+						has_claim_on = scope:title
+						is_target_in_variable_list = {
+							name = crypt_balance_grant_claims
+							target = scope:title
+						}
+						is_target_in_variable_list = {
+							name = crypt_balance_recent_claims
+							target = scope:title
+						}
+					}
+				}
+				save_scope_as = crypt_balance_claimant_grantee
+			}
+			if = {
+				limit = {
+					scope:title = { tier = tier_county }
+					NOR = {
+						is_knight_of = scope:previous_holder
+						has_character_flag = crypt_balance_retained_knight
+						var:crypt_balance_recent_knight_lord ?= scope:previous_holder
+					}
+				}
+				save_scope_as = crypt_balance_outside_grantee
+			}
+			scope:previous_holder = {
+				every_knight = {
+					limit = { this != root }
+					if = {
+						limit = { has_claim_on = scope:title }
+						crypt_balance_knight_grant_opinion = { FULL = -15 REDUCED = -3 }
+					}
+					else_if = {
+						limit = {
+							is_landed = no
+							exists = scope:crypt_balance_outside_grantee
+						}
+						crypt_balance_knight_grant_opinion = { FULL = -5 REDUCED = -1 }
+					}
+				}
+			}
+		}
+		# Owning a title extinguishes the claim even on silent transfers.
+		crypt_balance_forget_grant_claim = yes
+	}
+}
+
+# Give the AI a first pass after acquiring land. The window exceeds
+# the 90-day vanilla duke/king grant tick and never blocks fallback forever.
+crypt_balance_ai_land_priority = {
+	trigger = {
+		is_ai = yes
+		scope:title = { OR = { tier = tier_county tier = tier_duchy } }
+		crypt_balance_uses_knight_service = yes
+		NOT = { has_character_flag = crypt_balance_priority_grants }
+	}
+	effect = {
+		add_character_flag = { flag = crypt_balance_priority_grants days = 120 }
+	}
+}
+
+# Pair the title and victory callbacks in either order on the day of peace.
+# Targets alone are insufficient: the claimant or another beneficiary may get them.
+on_war_won_attacker = { on_actions = { crypt_balance_knight_attack_won } }
+crypt_balance_knight_attack_won = {
+	trigger = { scope:attacker = { crypt_balance_uses_knight_service = yes } }
+	effect = {
+		# Created or usurped titles must also be actual war targets.
+		every_in_list = {
+			list = target_titles
+			limit = { tier >= tier_county is_landless_type_title = no }
+			if = {
+				limit = {
+					holder ?= scope:attacker
+					var:crypt_balance_new_title_holder ?= scope:attacker
+				}
+				crypt_balance_grant_knight_claims = yes
+			}
+			else = {
+				set_variable = { name = crypt_balance_victorious_claimant value = scope:attacker days = 1 }
+			}
+		}
+		scope:attacker = {
+			add_character_flag = { flag = crypt_balance_knight_attack_won_today days = 1 }
+			every_held_title = {
+				limit = { var:crypt_balance_conquered_by ?= scope:attacker }
+				crypt_balance_grant_knight_claims = yes
+			}
+		}
+	}
+}
+
+crypt_balance_knight_conquest = {
+	trigger = {
+		OR = {
+			scope:transfer_type = flag:conquest
+			scope:transfer_type = flag:conquest_claim
+			scope:transfer_type = flag:conquest_holy_war
+		}
+		scope:title = {
+			tier >= tier_county
+			is_landless_type_title = no
+		}
+		crypt_balance_uses_knight_service = yes
+	}
+	effect = {
+		if = {
+			limit = { has_character_flag = crypt_balance_knight_attack_won_today }
+			scope:title = { crypt_balance_grant_knight_claims = yes }
+		}
+		else = {
+			scope:title = {
+				set_variable = {
+					name = crypt_balance_conquered_by
+					value = root
+					days = 1
+				}
+			}
+		}
+	}
+}
+
+crypt_balance_knight_war_target = {
+	trigger = {
+		OR = {
+			scope:transfer_type = flag:created
+			scope:transfer_type = flag:usurped
+		}
+		scope:title = { tier >= tier_county is_landless_type_title = no }
+		crypt_balance_uses_knight_service = yes
+	}
+	effect = {
+		scope:title = {
+			if = {
+				limit = { var:crypt_balance_victorious_claimant ?= root }
+				crypt_balance_grant_knight_claims = yes
+			}
+			else = {
+				set_variable = { name = crypt_balance_new_title_holder value = root days = 1 }
+			}
+		}
+	}
+}

@@ -1,0 +1,6 @@
+﻿crypt_balance_brothers_in_arms = {
+	monthly_change = 0.25
+	decaying = yes
+	stacking = yes
+	max = 35
+}

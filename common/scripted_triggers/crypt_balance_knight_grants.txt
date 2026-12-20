@@ -1,0 +1,16 @@
+﻿# Candidate scope. The primary heir is not a junior child.
+crypt_balance_priority_grantee = {
+	is_alive = yes
+	is_imprisoned = no
+	is_landed = no
+	is_courtier_of = scope:liege
+	is_theocratic_lessee = no
+	OR = {
+		is_knight_of = scope:liege
+		AND = {
+			is_child_of = scope:liege
+			NOT = { is_primary_heir_of = scope:liege }
+		}
+	}
+	can_be_granted_titles_by = { RULER = scope:liege }
+}

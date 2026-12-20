@@ -1,7 +1,11 @@
-﻿crypt_balance_pays_knights = {
+﻿crypt_balance_uses_knight_service = {
 	is_alive = yes
 	is_playable_character = yes
 	is_landed = yes
 	is_landless_adventurer = no
+}
+
+crypt_balance_pays_knights = {
+	crypt_balance_uses_knight_service = yes
 	NOT = { government_has_flag = government_is_tribal }
 }

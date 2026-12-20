@@ -1,0 +1,63 @@
+﻿# Title scope. Existing claims (including pressed claims) are left intact.
+crypt_balance_grant_knight_claims = {
+	save_scope_as = crypt_balance_won_title
+	if = {
+		limit = { has_variable = crypt_balance_conquered_by }
+		remove_variable = crypt_balance_conquered_by
+	}
+	holder = {
+		every_knight = {
+			if = {
+				limit = { NOT = { has_claim_on = scope:crypt_balance_won_title } }
+				add_unpressed_claim = scope:crypt_balance_won_title
+			}
+			if = {
+				limit = {
+					scope:crypt_balance_won_title = { OR = { tier = tier_county tier = tier_duchy } }
+					has_claim_on = scope:crypt_balance_won_title
+				}
+				crypt_balance_track_grant_claim = { TITLE = scope:crypt_balance_won_title }
+			}
+		}
+	}
+}
+
+
+crypt_balance_track_grant_claim = {
+	if = {
+		limit = {
+			NOT = { is_target_in_variable_list = { name = crypt_balance_grant_claims target = $TITLE$ } }
+		}
+		add_to_variable_list = { name = crypt_balance_grant_claims target = $TITLE$ }
+	}
+}
+
+crypt_balance_forget_grant_claim = {
+	if = {
+		limit = { is_target_in_variable_list = { name = crypt_balance_grant_claims target = scope:title } }
+		remove_list_variable = { name = crypt_balance_grant_claims target = scope:title }
+	}
+}
+
+crypt_balance_knight_grant_opinion = {
+	if = {
+		limit = { exists = scope:crypt_balance_claimant_grantee }
+		crypt_balance_apply_grant_opinion = { AMOUNT = $REDUCED$ }
+	}
+	else = {
+		crypt_balance_apply_grant_opinion = { AMOUNT = $FULL$ }
+	}
+}
+
+crypt_balance_apply_grant_opinion = {
+	add_opinion = {
+		target = scope:previous_holder
+		modifier = crypt_balance_knight_grant_grievance
+		opinion = $AMOUNT$
+	}
+	add_opinion = {
+		target = root
+		modifier = crypt_balance_knight_grant_grievance
+		opinion = $AMOUNT$
+	}
+}

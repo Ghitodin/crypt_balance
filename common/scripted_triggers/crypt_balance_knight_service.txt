@@ -1,5 +1,5 @@
 ﻿crypt_balance_is_knight_dismissal = {
-	scope:actor = { crypt_balance_pays_knights = yes }
+	scope:actor = { crypt_balance_uses_knight_service = yes }
 	scope:recipient = {
 		is_landed = no
 		is_courtier_of = scope:actor

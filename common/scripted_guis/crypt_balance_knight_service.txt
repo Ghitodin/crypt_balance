@@ -1,6 +1,6 @@
 ﻿crypt_balance_service_rules = {
 	scope = character
-	is_shown = { crypt_balance_pays_knights = yes }
+	is_shown = { crypt_balance_uses_knight_service = yes }
 }
 
 crypt_balance_service_heir = {
@@ -20,7 +20,7 @@ crypt_balance_service_dismiss = {
 	scope = character
 	saved_scopes = { candidate }
 	is_shown = {
-		crypt_balance_pays_knights = yes
+		crypt_balance_uses_knight_service = yes
 		scope:candidate = {
 			is_landed = no
 			is_courtier_of = root

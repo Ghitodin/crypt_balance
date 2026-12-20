@@ -1,0 +1,20 @@
+﻿# As in offender_trade_league_opinion, the accumulated total decays monthly.
+crypt_balance_knight_passed_over = {
+	monthly_change = 0.084
+	decaying = yes
+	stacking = yes
+}
+
+crypt_balance_knight_claim_denied = {
+	opinion = -20
+	years = 20
+	decaying = yes
+}
+
+# Negative stacking modifiers use max for the most negative allowed value.
+crypt_balance_knight_grant_grievance = {
+	monthly_change = 0.084
+	decaying = yes
+	stacking = yes
+	max = -70
+}

@@ -11,3 +11,7 @@
  crypt_balance_knight_dismissed_reason:0 "[TARGET_CHARACTER.GetShortUIName|U] dismissed [CHARACTER.GetShortUIName] from knightly service."
  crypt_balance_knight_dismissed_reason_corresponding:0 "[CHARACTER.GetShortUIName|U] dismissed [TARGET_CHARACTER.GetShortUIName] from knightly service."
  crypt_balance_dismissed_adventurer_tt:0 "[recipient.GetShortUIName|U] has a #V 25%#! chance to become an adventurer after dismissal."
+ crypt_balance_knight_passed_over:0 "Knights passed over for a county"
+ crypt_balance_knight_claim_denied:0 "Granted my claimed county to someone else"
+ crypt_balance_knight_grant_grievance:0 "Resentment over land grants"
+ crypt_balance_brothers_in_arms:0 "Brothers in Arms"

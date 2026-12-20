@@ -1,0 +1,66 @@
+﻿# Capture the outgoing roster before the court and the titles change hands.
+on_death = { on_actions = { crypt_balance_snapshot_knights } }
+crypt_balance_snapshot_knights = {
+	trigger = {
+		exists = primary_title
+		OR = {
+			is_landed = yes
+			is_landless_adventurer = yes
+		}
+		any_knight = { always = yes }
+	}
+	effect = {
+		primary_title = {
+			save_scope_as = crypt_balance_succession_title
+			set_variable = { name = crypt_balance_outgoing_ruler value = root days = 2 }
+			if = {
+				limit = { has_variable_list = crypt_balance_outgoing_knights }
+				clear_variable_list = crypt_balance_outgoing_knights
+			}
+		}
+		every_knight = {
+			scope:crypt_balance_succession_title = {
+				add_to_variable_list = {
+					name = crypt_balance_outgoing_knights
+					target = prev
+					days = 2
+				}
+			}
+		}
+	}
+}
+
+# Only the actual successor to the primary title, including an elected heir.
+on_title_gain_inheritance = { on_actions = { crypt_balance_knight_succession } }
+crypt_balance_knight_succession = {
+	trigger = {
+		exists = scope:previous_holder
+		scope:title = {
+			var:crypt_balance_outgoing_ruler ?= scope:previous_holder
+			has_variable_list = crypt_balance_outgoing_knights
+		}
+	}
+	effect = {
+		scope:title = {
+			every_in_list = {
+				variable = crypt_balance_outgoing_knights
+				limit = {
+					is_alive = yes
+					this != root
+					NOT = {
+						has_opinion_modifier = {
+							target = root
+							modifier = crypt_balance_brothers_in_arms
+						}
+					}
+				}
+				add_opinion = {
+					target = root
+					modifier = crypt_balance_knight_distrust
+				}
+			}
+			clear_variable_list = crypt_balance_outgoing_knights
+			remove_variable = crypt_balance_outgoing_ruler
+		}
+	}
+}

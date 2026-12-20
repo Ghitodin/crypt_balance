@@ -15,3 +15,4 @@
  crypt_balance_knight_claim_denied:0 "Моё графство пожаловано другому"
  crypt_balance_knight_grant_grievance:0 "Недовольство раздачей земель"
  crypt_balance_brothers_in_arms:0 "Боевое братство"
+ crypt_balance_knight_distrust:0 "Недоверие к наследнику без совместной службы"

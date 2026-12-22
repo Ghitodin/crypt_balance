@@ -4,3 +4,10 @@ crypt_balance_duchy_opinion = {
 	stacking = no
 	years = 1
 }
+
+# Annual fallback for the count penalty, independent of the global define.
+crypt_balance_count_duchy_opinion = {
+	opinion = -25
+	stacking = no
+	years = 1
+}

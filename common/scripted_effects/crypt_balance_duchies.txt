@@ -4,6 +4,41 @@ crypt_balance_remove_duchy_opinion = {
 		limit = { has_opinion_modifier = { target = $LORD$ modifier = crypt_balance_duchy_opinion } }
 		remove_opinion = { target = $LORD$ modifier = crypt_balance_duchy_opinion }
 	}
+	if = {
+		limit = { has_opinion_modifier = { target = $LORD$ modifier = crypt_balance_count_duchy_opinion } }
+		remove_opinion = { target = $LORD$ modifier = crypt_balance_count_duchy_opinion }
+	}
+}
+
+# Direct vassal scope. Only the primary county matters, once per count.
+crypt_balance_check_count_duchy = {
+	if = {
+		limit = {
+			primary_title.tier ?= tier_county
+			is_landed = yes
+			liege ?= {
+				is_ai = no
+				highest_held_title_tier >= tier_duchy
+				exists = capital_county.duchy
+			}
+			primary_title.duchy.holder ?= liege
+			NOT = { primary_title.duchy = liege.capital_county.duchy }
+		}
+		liege = {
+			if = {
+				limit = { NOT = { has_character_flag = crypt_balance_duchies_active } }
+				add_character_flag = crypt_balance_duchies_active
+			}
+		}
+		add_opinion = { target = liege modifier = crypt_balance_count_duchy_opinion }
+	}
+	else_if = {
+		limit = {
+			exists = liege
+			has_opinion_modifier = { target = liege modifier = crypt_balance_count_duchy_opinion }
+		}
+		remove_opinion = { target = liege modifier = crypt_balance_count_duchy_opinion }
+	}
 }
 
 crypt_balance_clear_duchies_effect = {
@@ -26,7 +61,16 @@ crypt_balance_clear_duchies_effect = {
 crypt_balance_apply_duchies_effect = {
 	crypt_balance_clear_duchies_effect = yes
 	if = {
+		limit = { is_ai = no highest_held_title_tier >= tier_duchy }
+		every_vassal = {
+			limit = { primary_title.tier ?= tier_county }
+			crypt_balance_check_count_duchy = yes
+		}
+	}
+	# Excess duchies and holding a count's de jure duchy are independent.
+	if = {
 		limit = {
+			is_ai = no
 			primary_title.tier ?= tier_duchy
 			any_held_title = {
 				title_tier = duchy
@@ -35,7 +79,10 @@ crypt_balance_apply_duchies_effect = {
 			}
 		}
 		save_scope_as = crypt_balance_duke
-		add_character_flag = crypt_balance_duchies_active
+		if = {
+			limit = { NOT = { has_character_flag = crypt_balance_duchies_active } }
+			add_character_flag = crypt_balance_duchies_active
+		}
 		save_scope_value_as = {
 			name = crypt_balance_duchy_amount
 			value = {

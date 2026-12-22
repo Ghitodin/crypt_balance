@@ -3,6 +3,8 @@ on_player_character_change = { on_actions = { crypt_balance_duchies_switch } }
 on_title_gain = { on_actions = { crypt_balance_duchies_title } }
 on_title_lost = { on_actions = { crypt_balance_duchies_title } }
 
+on_realm_capital_change = { on_actions = { crypt_balance_duchies_capital } }
+on_primary_title_change = { on_actions = { crypt_balance_count_primary_change } }
 on_vassal_change = { on_actions = { crypt_balance_duchies_transfer } }
 yearly_global_pulse = { on_actions = { crypt_balance_duchies_yearly } }
 
@@ -83,7 +85,25 @@ crypt_balance_duchies_transfer = {
 		}
 		if = {
 			limit = { liege ?= { is_ai = no } }
-			liege = { crypt_balance_apply_duchies_effect = yes }
+			if = {
+				limit = { liege.highest_held_title_tier > tier_duchy }
+				crypt_balance_check_count_duchy = yes
+			}
+			else = { liege = { crypt_balance_apply_duchies_effect = yes } }
 		}
 	}
+}
+
+# Moving the realm capital changes the exempt duchy.
+crypt_balance_duchies_capital = {
+	trigger = { scope:holder ?= { is_ai = no highest_held_title_tier >= tier_duchy } }
+	effect = {
+		scope:holder = { trigger_event = { on_action = crypt_balance_refresh_duchies days = 1 } }
+	}
+}
+
+# Includes promotion from count to duke and a change of primary county.
+crypt_balance_count_primary_change = {
+	trigger = { liege ?= { is_ai = no highest_held_title_tier >= tier_duchy } }
+	effect = { crypt_balance_check_count_duchy = yes }
 }

@@ -1,0 +1,5 @@
+﻿crypt_balance_excess_duchies = {
+	icon = diplomacy_negative
+	stacking = yes
+	vassal_opinion = -25
+}

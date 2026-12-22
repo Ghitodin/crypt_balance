@@ -1,0 +1,4 @@
+﻿l_russian:
+ crypt_balance_excess_duchies:0 "Слишком много герцогств"
+ crypt_balance_excess_duchies_desc:0 "За каждое нетитулярное герцогство сверх двух мнение вассалов снижается на 25."
+ crypt_balance_duchy_opinion:0 "Слишком много герцогств"

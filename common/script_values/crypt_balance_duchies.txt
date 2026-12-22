@@ -1,0 +1,10 @@
+﻿crypt_balance_extra_duchy_count = {
+	value = 0
+	every_held_title = {
+		title_tier = duchy
+		limit = { title_counts_towards_too_many_duchies_trigger = yes }
+		add = 1
+	}
+	subtract = 2
+	min = 0
+}

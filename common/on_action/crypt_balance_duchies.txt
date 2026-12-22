@@ -1,0 +1,89 @@
+﻿on_game_start_after_lobby = { on_actions = { crypt_balance_duchies_start } }
+on_player_character_change = { on_actions = { crypt_balance_duchies_switch } }
+on_title_gain = { on_actions = { crypt_balance_duchies_title } }
+on_title_lost = { on_actions = { crypt_balance_duchies_title } }
+
+on_vassal_change = { on_actions = { crypt_balance_duchies_transfer } }
+yearly_global_pulse = { on_actions = { crypt_balance_duchies_yearly } }
+
+crypt_balance_duchies_yearly = {
+	effect = {
+		every_player = {
+			limit = { exists = this }
+			crypt_balance_apply_duchies_effect = yes
+		}
+	}
+}
+
+crypt_balance_duchies_start = {
+	effect = {
+		every_ruler = {
+			limit = {
+				is_ai = yes
+				OR = {
+					has_character_modifier = crypt_balance_excess_duchies
+					has_character_flag = crypt_balance_duchies_active
+				}
+			}
+			crypt_balance_clear_duchies_effect = yes
+		}
+		every_player = {
+			limit = { exists = this }
+			crypt_balance_apply_duchies_effect = yes
+			trigger_event = { on_action = crypt_balance_refresh_duchies days = 1 }
+		}
+	}
+}
+
+crypt_balance_duchies_switch = {
+	effect = {
+		scope:previous_player_character ?= {
+			crypt_balance_clear_duchies_effect = yes
+		}
+		# Root is the new player character. Recheck control after the handover.
+		crypt_balance_apply_duchies_effect = yes
+		trigger_event = { on_action = crypt_balance_refresh_duchies days = 1 }
+	}
+}
+
+crypt_balance_duchies_title = {
+	trigger = {
+		is_alive = yes
+		OR = { is_ai = no has_character_modifier = crypt_balance_excess_duchies has_character_flag = crypt_balance_duchies_active }
+		exists = scope:title
+		scope:title = { tier >= tier_duchy }
+	}
+	effect = {
+		# Let transfers and succession finish before reading the new holder's rank.
+		trigger_event = { on_action = crypt_balance_refresh_duchies days = 1 }
+	}
+}
+
+crypt_balance_refresh_duchies = {
+	effect = {
+		if = {
+			limit = { is_ai = no }
+			crypt_balance_apply_duchies_effect = yes
+		}
+		else = { crypt_balance_clear_duchies_effect = yes }
+	}
+}
+
+crypt_balance_duchies_transfer = {
+	trigger = {
+		OR = {
+			scope:old_liege ?= { has_character_flag = crypt_balance_duchies_active }
+			liege ?= { is_ai = no }
+		}
+	}
+	effect = {
+		if = {
+			limit = { exists = scope:old_liege }
+			crypt_balance_remove_duchy_opinion = { LORD = scope:old_liege }
+		}
+		if = {
+			limit = { liege ?= { is_ai = no } }
+			liege = { crypt_balance_apply_duchies_effect = yes }
+		}
+	}
+}

@@ -1,0 +1,55 @@
+﻿# Vassal scope. Also used on independence and transfers.
+crypt_balance_remove_duchy_opinion = {
+	if = {
+		limit = { has_opinion_modifier = { target = $LORD$ modifier = crypt_balance_duchy_opinion } }
+		remove_opinion = { target = $LORD$ modifier = crypt_balance_duchy_opinion }
+	}
+}
+
+crypt_balance_clear_duchies_effect = {
+	# Remove the old character modifier from saves made during testing.
+	while = {
+		limit = { has_character_modifier = crypt_balance_excess_duchies }
+		remove_character_modifier = crypt_balance_excess_duchies
+	}
+	if = {
+		limit = { has_character_flag = crypt_balance_duchies_active }
+		remove_character_flag = crypt_balance_duchies_active
+		save_scope_as = crypt_balance_duke
+		every_vassal = {
+			crypt_balance_remove_duchy_opinion = { LORD = scope:crypt_balance_duke }
+		}
+	}
+}
+
+# Scope is the player ruler. Compute the amount once before iterating vassals.
+crypt_balance_apply_duchies_effect = {
+	crypt_balance_clear_duchies_effect = yes
+	if = {
+		limit = {
+			primary_title.tier ?= tier_duchy
+			any_held_title = {
+				title_tier = duchy
+				count >= 3
+				is_titular = no
+			}
+		}
+		save_scope_as = crypt_balance_duke
+		add_character_flag = crypt_balance_duchies_active
+		save_scope_value_as = {
+			name = crypt_balance_duchy_amount
+			value = {
+				value = crypt_balance_extra_duchy_count
+				min = 1
+				multiply = -25
+			}
+		}
+		every_vassal = {
+			add_opinion = {
+				target = scope:crypt_balance_duke
+				modifier = crypt_balance_duchy_opinion
+				opinion = scope:crypt_balance_duchy_amount
+			}
+		}
+	}
+}

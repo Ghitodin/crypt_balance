@@ -1,0 +1,6 @@
+﻿# Replaced on refresh. Expiry is a fallback for missed changes of liege.
+crypt_balance_duchy_opinion = {
+	opinion = -25
+	stacking = no
+	years = 1
+}

@@ -1,0 +1,4 @@
+﻿l_english:
+ crypt_balance_excess_duchies:0 "Too Many Duchies"
+ crypt_balance_excess_duchies_desc:0 "Each non-titular duchy beyond the second reduces vassal opinion by 25."
+ crypt_balance_duchy_opinion:0 "Too Many Duchies"

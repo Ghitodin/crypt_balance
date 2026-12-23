@@ -3080,7 +3080,6 @@ claim_war_add_favor = {
 			scope:claimant != scope:attacker
 			scope:claimant = {
 				is_landed = yes
-				is_independent_ruler = yes
 			}
 			scope:attacker = {
 				can_add_hook = {

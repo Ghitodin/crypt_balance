@@ -1,0 +1,11 @@
+﻿l_english:
+ crypt_balance_offensive_defeat_opinion:0 "Defeat in an Offensive War"
+ crypt_balance_offensive_defeat_tt:0 "All direct vassals lose #N 20#! opinion of their liege. The penalty fades over #V 10 years#! and stacks with further defeats."
+ crypt_balance_defeat_vulnerability:0 "Vulnerable After Defeat"
+ crypt_balance_defeat_vulnerability_desc:0 "A failed offensive war has emboldened this ruler's enemies."
+ crypt_balance_offensive_white_peace_opinion:0 "White Peace in an Offensive War"
+ crypt_balance_offensive_white_peace_tt:0 "All direct vassals lose #N 10#! opinion of their liege. The penalty fades over #V 10 years#! and stacks with further white peaces."
+ crypt_balance_inconclusive_war_vulnerability:0 "War Without Victory"
+ crypt_balance_inconclusive_war_vulnerability_desc:0 "Enemies take advantage of a failed offensive."
+ crypt_balance_defeat_extra_vulnerability:0 "Aftermath of a Rout"
+ crypt_balance_defeat_extra_vulnerability_desc:0 "Defeat makes this ruler even more vulnerable to hostile schemes."

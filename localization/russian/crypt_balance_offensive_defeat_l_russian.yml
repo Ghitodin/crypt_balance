@@ -1,0 +1,11 @@
+﻿l_russian:
+ crypt_balance_offensive_defeat_opinion:0 "Поражение в наступательной войне"
+ crypt_balance_offensive_defeat_tt:0 "Все прямые вассалы теряют #N 20#! мнения о сюзерене. Штраф постепенно исчезает за #V 10 лет#! и накапливается при новых поражениях."
+ crypt_balance_defeat_vulnerability:0 "Уязвимость после поражения"
+ crypt_balance_defeat_vulnerability_desc:0 "Провал наступательной войны дал врагам правителя повод действовать смелее."
+ crypt_balance_offensive_white_peace_opinion:0 "Белый мир в наступательной войне"
+ crypt_balance_offensive_white_peace_tt:0 "Все прямые вассалы теряют #N 10#! мнения о сюзерене. Штраф постепенно исчезает за #V 10 лет#! и накапливается при новых белых мирах."
+ crypt_balance_inconclusive_war_vulnerability:0 "Война без победы"
+ crypt_balance_inconclusive_war_vulnerability_desc:0 "Враги правителя пользуются тем, что наступление не принесло победы."
+ crypt_balance_defeat_extra_vulnerability:0 "Последствия разгрома"
+ crypt_balance_defeat_extra_vulnerability_desc:0 "Поражение дополнительно повышает уязвимость правителя к проискам."

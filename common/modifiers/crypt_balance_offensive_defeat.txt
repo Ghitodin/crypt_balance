@@ -1,0 +1,18 @@
+﻿crypt_balance_defeat_vulnerability = {
+	icon = intrigue_negative
+	stacking = no
+	enemy_hostile_scheme_success_chance_add = 25
+}
+
+# A defeat renews both components (+10 and +15). A draw renews only the first.
+crypt_balance_inconclusive_war_vulnerability = {
+	icon = intrigue_negative
+	stacking = no
+	enemy_hostile_scheme_success_chance_add = 10
+}
+
+crypt_balance_defeat_extra_vulnerability = {
+	icon = intrigue_negative
+	stacking = no
+	enemy_hostile_scheme_success_chance_add = 15
+}

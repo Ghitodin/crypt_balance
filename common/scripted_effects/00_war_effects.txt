@@ -974,7 +974,11 @@ on_lost_aggression_war_discontent_loss = {
 			limit = {
 				has_targeting_faction = yes
 			}
-			add_targeting_factions_discontent = 25
+			if = {
+				limit = { scope:crypt_balance_defeated_aggressor ?= this }
+				add_targeting_factions_discontent = 30
+			}
+			else = { add_targeting_factions_discontent = 25 }
 		}
 	}
 }
@@ -1847,6 +1851,7 @@ add_truce_white_peace_effect = {
 	scope:attacker = { # Vassal Stance opinion effect
 		if = {
 			limit = {
+				NOT = { exists = scope:crypt_balance_white_peace_aggressor }
 				any_vassal = {
 					vassal_stance = glory_hound
 				}
@@ -2024,6 +2029,7 @@ add_truce_attacker_defeat_effect = {
 	scope:attacker = { # Vassal Stance opinion effect
 		if = {
 			limit = {
+				NOT = { exists = scope:crypt_balance_defeated_aggressor }
 				any_vassal = {
 					vassal_stance = glory_hound
 				}
@@ -2352,7 +2358,10 @@ pay_short_term_gold_reparations_effect = {
 			value = {
 				value = medium_gold_value
 				multiply = $GOLD_VALUE$
-				max = reparations_max_payment_value
+				if = {
+					limit = { is_ai = yes }
+					max = reparations_max_payment_value
+				}
 			}
 		}
 	}
@@ -2362,7 +2371,10 @@ pay_short_term_gold_reparations_effect = {
 			value = {
 				value = $GOLD_VALUE$
 				multiply = yearly_character_income # STANDARD
-				max = reparations_max_payment_value
+				if = {
+					limit = { is_ai = yes }
+					max = reparations_max_payment_value
+				}
 			}
 		}
 	}
@@ -2377,7 +2389,10 @@ pay_short_term_gold_reparations_prefer_greater_income_effect = {
 				multiply = {
 					add = $FACTOR$
 				}
-				max = reparations_max_gold_payment_value
+				if = {
+					limit = { is_ai = yes }
+					max = reparations_max_gold_payment_value
+				}
 			}
 			target = scope:defender
 		}
@@ -2389,7 +2404,10 @@ pay_short_term_gold_reparations_prefer_greater_income_effect = {
 				multiply = {
 					add = $FACTOR$
 				}
-				max = reparations_max_gold_payment_value
+				if = {
+					limit = { is_ai = yes }
+					max = reparations_max_gold_payment_value
+				}
 			}
 			target = scope:defender
 		}
@@ -3172,7 +3190,52 @@ on_victory_aggressive_war_effect = {
 	scope:defender = { ep3_war_loss_adventurer_tt_effect = yes }
 }
 
+# Shared ten-year component. Do not stack with legacy +25 modifiers in old saves.
+crypt_balance_refresh_war_vulnerability = {
+	hidden_effect = {
+		if = {
+			limit = { has_character_modifier = crypt_balance_inconclusive_war_vulnerability }
+			remove_character_modifier = crypt_balance_inconclusive_war_vulnerability
+		}
+	}
+	add_character_modifier = { modifier = crypt_balance_inconclusive_war_vulnerability years = 10 }
+}
+
 on_white_peace_effect = {
+	if = {
+		limit = {
+			scope:attacker = { is_ai = no }
+			NOT = { exists = scope:no_penalty_for_defeat }
+			root.war ?= { crypt_balance_aggressive_white_peace_trigger = yes }
+		}
+		scope:attacker = {
+			save_temporary_scope_as = crypt_balance_white_peace_aggressor
+			if = {
+				limit = { any_vassal = { always = yes } }
+				custom_tooltip = crypt_balance_offensive_white_peace_tt
+				hidden_effect = {
+					every_vassal = {
+						add_opinion = {
+							target = scope:attacker
+							modifier = crypt_balance_offensive_white_peace_opinion
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_targeting_faction = yes }
+				add_targeting_factions_discontent = 15
+			}
+			if = {
+				limit = { is_valid_for_legitimacy_change = yes }
+				add_legitimacy = -100
+			}
+			if = {
+				limit = { NOT = { has_character_modifier = crypt_balance_defeat_vulnerability } }
+				crypt_balance_refresh_war_vulnerability = yes
+			}
+		}
+	}
 	general_on_war_end_effect = yes
 	if = {
 		limit = { NOT = { exists = scope:special_truce } }
@@ -3238,6 +3301,47 @@ on_defeat_effect = {
 	mandala_war_defeat_effects = yes
 }
 on_defeat_aggressive_war_effect = {
+	# Only the primary human aggressor. Preserve wars explicitly exempt from penalties.
+	if = {
+		limit = {
+			NOT = { exists = scope:no_penalty_for_defeat }
+			scope:attacker = { is_ai = no }
+		}
+		scope:attacker = {
+			save_temporary_scope_as = crypt_balance_defeated_aggressor
+			if = {
+				limit = { any_vassal = { always = yes } }
+				custom_tooltip = crypt_balance_offensive_defeat_tt
+				hidden_effect = {
+					every_vassal = {
+						add_opinion = {
+							target = scope:attacker
+							modifier = crypt_balance_offensive_defeat_opinion
+						}
+					}
+				}
+			}
+			if = {
+				limit = { is_valid_for_legitimacy_change = yes }
+				add_legitimacy = -200
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_character_modifier = crypt_balance_defeat_vulnerability }
+					remove_character_modifier = crypt_balance_defeat_vulnerability
+				}
+				if = {
+					limit = { has_character_modifier = crypt_balance_defeat_extra_vulnerability }
+					remove_character_modifier = crypt_balance_defeat_extra_vulnerability
+				}
+			}
+			crypt_balance_refresh_war_vulnerability = yes
+			add_character_modifier = {
+				modifier = crypt_balance_defeat_extra_vulnerability
+				years = 10
+			}
+		}
+	}
 	on_defeat_effect = yes
 }
 # also used for non-faction "revolt", but the script is compatible.

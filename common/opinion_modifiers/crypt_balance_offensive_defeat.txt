@@ -1,0 +1,13 @@
+﻿crypt_balance_offensive_defeat_opinion = {
+	opinion = -20
+	years = 10
+	decaying = yes
+	stacking = yes
+}
+
+crypt_balance_offensive_white_peace_opinion = {
+	opinion = -10
+	years = 10
+	decaying = yes
+	stacking = yes
+}

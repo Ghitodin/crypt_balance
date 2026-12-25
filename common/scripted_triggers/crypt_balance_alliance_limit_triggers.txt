@@ -1,10 +1,20 @@
-﻿# Both rulers must have a free slot for a new negotiated alliance.
-crypt_balance_can_form_alliance_trigger = {
-	$FIRST$ = {
+﻿crypt_balance_has_free_alliance_slot_trigger = {
+	trigger_if = {
+		limit = { is_ai = yes }
+		NOT = { any_ally = { count >= 3 } }
+	}
+	trigger_else = {
 		NOT = { any_ally = { count >= 2 } }
 	}
+}
+
+# Both rulers must have a free slot for a new negotiated alliance.
+crypt_balance_can_form_alliance_trigger = {
+	$FIRST$ = {
+		crypt_balance_has_free_alliance_slot_trigger = yes
+	}
 	$SECOND$ = {
-		NOT = { any_ally = { count >= 2 } }
+		crypt_balance_has_free_alliance_slot_trigger = yes
 	}
 }
 

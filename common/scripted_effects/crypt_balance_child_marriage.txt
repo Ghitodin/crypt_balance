@@ -1,0 +1,61 @@
+﻿# Both marriage interfaces use the same matchmaker and spouse scopes.
+crypt_balance_child_marriage_effect = {
+	scope:puppet_or_actor = {
+		crypt_balance_check_child_marriage = {
+			CHILD = scope:secondary_actor
+			PARTNER = scope:secondary_recipient
+		}
+	}
+	scope:recipient = {
+		crypt_balance_check_child_marriage = {
+			CHILD = scope:secondary_recipient
+			PARTNER = scope:secondary_actor
+		}
+	}
+}
+
+# Parent scope. Use the same rank, eligibility and faith rules as for marrying personally.
+crypt_balance_check_child_marriage = {
+	if = {
+		limit = {
+			is_ai = no
+			is_valid_for_legitimacy_change = yes
+			is_parent_of = $CHILD$
+			this != $PARTNER$
+			$PARTNER$ = { is_lowborn = yes }
+			NOT = { rite = { rite_has_parameter = piety_from_marrying_lowborn_active } }
+			NOT = { $CHILD$.var:crypt_balance_lowborn_betrothed ?= $PARTNER$ }
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = crypt_balance_child_marriage_title
+			left_icon = $CHILD$
+			right_icon = $PARTNER$
+			add_legitimacy = {
+				value = medium_legitimacy_loss
+				multiply = primary_title.tier
+				if = {
+					limit = { NOT = { primary_heir ?= $CHILD$ } }
+					multiply = 0.5
+				}
+			}
+		}
+		# Record a paid engagement on the child, so reversing the proposal
+		# or changing the child's position in succession cannot charge it twice.
+		hidden_effect = {
+			if = {
+				limit = {
+					OR = {
+						$CHILD$ = { is_adult = no }
+						$PARTNER$ = { is_adult = no }
+						scope:grand_wedding_promise ?= yes
+						$CHILD$.betrothed ?= $PARTNER$
+					}
+				}
+				$CHILD$ = {
+					set_variable = { name = crypt_balance_lowborn_betrothed value = $PARTNER$ }
+				}
+			}
+		}
+	}
+}

@@ -877,6 +877,7 @@ arrange_marriage_interaction = {
 	}
 
 	on_accept = {
+		crypt_balance_child_marriage_effect = yes
 		marriage_interaction_on_accept_effect = yes
 		scope:puppet_or_actor = {
 			if = {
@@ -1873,6 +1874,7 @@ marry_off_interaction = {
 	}
 
 	on_accept = {
+		crypt_balance_child_marriage_effect = yes
 		marriage_interaction_on_accept_effect = yes
 
 		# If we're a clan this interaction affects unity

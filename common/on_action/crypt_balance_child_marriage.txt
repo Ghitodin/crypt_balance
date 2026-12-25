@@ -1,0 +1,43 @@
+﻿on_betrothal_broken = { on_actions = { crypt_balance_end_child_betrothal } }
+on_marriage = { on_actions = { crypt_balance_finish_child_betrothal } }
+
+crypt_balance_end_child_betrothal = {
+	trigger = {
+		OR = {
+			var:crypt_balance_lowborn_betrothed ?= scope:second
+			scope:second.var:crypt_balance_lowborn_betrothed ?= root
+		}
+	}
+	effect = {
+		if = {
+			limit = { var:crypt_balance_lowborn_betrothed ?= scope:second }
+			remove_variable = crypt_balance_lowborn_betrothed
+		}
+		if = {
+			limit = { scope:second.var:crypt_balance_lowborn_betrothed ?= root }
+			scope:second = { remove_variable = crypt_balance_lowborn_betrothed }
+		}
+	}
+}
+
+# Keep the marker through the wedding day regardless of interaction callback order.
+crypt_balance_finish_child_betrothal = {
+	trigger = {
+		OR = {
+			var:crypt_balance_lowborn_betrothed ?= scope:spouse
+			scope:spouse.var:crypt_balance_lowborn_betrothed ?= root
+		}
+	}
+	effect = {
+		if = {
+			limit = { var:crypt_balance_lowborn_betrothed ?= scope:spouse }
+			set_variable = { name = crypt_balance_lowborn_betrothed value = scope:spouse days = 1 }
+		}
+		if = {
+			limit = { scope:spouse.var:crypt_balance_lowborn_betrothed ?= root }
+			scope:spouse = {
+				set_variable = { name = crypt_balance_lowborn_betrothed value = root days = 1 }
+			}
+		}
+	}
+}

@@ -41,6 +41,7 @@ crypt_balance_crown_war_low_acceptance_trigger = {
 }
 
 crypt_balance_can_defect_in_crown_war_trigger = {
+	crypt_balance_can_support_ally_trigger = { OTHER = scope:crypt_balance_crown_attacker }
 	trigger_if = {
 		limit = { crypt_balance_crown_war_personal_enemy_trigger = yes }
 		trigger_if = {
@@ -65,6 +66,7 @@ crypt_balance_can_defect_in_crown_war_trigger = {
 }
 
 crypt_balance_can_defend_in_crown_war_trigger = {
+	crypt_balance_can_support_ally_trigger = { OTHER = scope:crypt_balance_crown_defender }
 	trigger_if = {
 		limit = { scope:crypt_balance_crown_defender = { is_ai = yes } }
 		opinion = { target = scope:crypt_balance_crown_defender value >= 65 }

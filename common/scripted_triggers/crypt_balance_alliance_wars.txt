@@ -39,3 +39,21 @@ crypt_balance_has_other_war_call_right_trigger = {
 		}
 	}
 }
+
+# A personal enemy cannot support their ally, regardless of the war side.
+crypt_balance_can_support_ally_trigger = {
+	NAND = {
+		is_allied_to = $OTHER$
+		OR = {
+			has_relation_rival = $OTHER$
+			has_relation_nemesis = $OTHER$
+		}
+	}
+}
+
+crypt_balance_war_support_allowed_trigger = {
+	custom_description = {
+		text = crypt_balance_enemy_ally_war_tt
+		scope:actor = { crypt_balance_can_support_ally_trigger = { OTHER = scope:recipient } }
+	}
+}

@@ -7817,6 +7817,7 @@ gdp_merchant_seize_realm_call_debtor_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		crypt_balance_war_support_allowed_trigger = yes
 		scope:actor = {
 			gdp_merchant_seize_realm_attacker_trigger = yes
 		}

@@ -64,6 +64,7 @@ crypt_balance_vassal_has_territory_at_stake_trigger = {
 
 # Character scope. Also used when a player answers an offer after time has passed.
 crypt_balance_vassal_can_offer_defense_trigger = {
+	crypt_balance_can_support_ally_trigger = { OTHER = $DEFENDER$ }
 	is_alive = yes
 	is_ai = yes
 	is_landed = yes

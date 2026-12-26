@@ -48,6 +48,7 @@ call_house_member_to_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		crypt_balance_war_support_allowed_trigger = yes
 		custom_description = {
 			text = "is_already_in_all_wars"
 			scope:actor = {

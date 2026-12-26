@@ -1350,6 +1350,7 @@ call_dynasty_member_to_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		crypt_balance_war_support_allowed_trigger = yes
 		scope:puppet_or_actor.dynasty = { dynasty_prestige >= medium_dynasty_prestige_value }
 		scope:recipient = {
 			NOT = { government_has_flag = government_is_mercenary }

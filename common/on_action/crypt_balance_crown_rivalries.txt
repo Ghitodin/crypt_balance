@@ -31,7 +31,7 @@ crypt_balance_crown_taken_in_war = {
 			add_to_variable_list = {
 				name = crypt_balance_displaced_crown_dynasties
 				target = scope:previous_holder.dynasty
-				years = 50
+				years = 100
 			}
 		}
 		scope:previous_holder = {

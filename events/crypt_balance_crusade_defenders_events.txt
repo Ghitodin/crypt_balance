@@ -9,6 +9,7 @@ crypt_balance_crusade_defenders.0001 = {
 			exists = casus_belli.primary_defender
 		}
 		is_ai = yes
+		crypt_balance_can_support_ally_trigger = { OTHER = scope:crypt_balance_byzantine_crusade_war.casus_belli.primary_defender }
 		is_landed = yes
 		highest_held_title_tier >= tier_county
 		is_at_war = no

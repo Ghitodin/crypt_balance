@@ -165,6 +165,7 @@
 
 
 	is_valid_showing_failures_only = {
+		crypt_balance_war_support_allowed_trigger = yes
 		scope:recipient = {
 			is_ruler = yes
 			# Only rulers of a high enough rank may call a hegemon into wars
@@ -2457,6 +2458,7 @@ join_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		crypt_balance_war_support_allowed_trigger = yes
 		# recipient is not in (any) war against your liege(s) or suzerain(s)
 		trigger_if = {
 			limit = { exists = scope:actor.liege }
@@ -3127,6 +3129,7 @@ join_vassal_war_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		crypt_balance_war_support_allowed_trigger = yes
 		scope:actor = { is_at_war = no }
 	}
 
@@ -3478,6 +3481,7 @@ religious_head_call_to_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		crypt_balance_war_support_allowed_trigger = yes
 		scope:puppet_or_actor.dynasty = { dynasty_prestige >= medium_dynasty_prestige_value }
 		scope:recipient = {
 			NOT = { government_has_flag = government_is_mercenary }

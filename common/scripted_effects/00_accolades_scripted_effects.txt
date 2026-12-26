@@ -10861,13 +10861,14 @@ accolade_to_mercenary_effect = {
 			modifier = lionized_accolade_mercenary
 		}
 	}
+	# Retire the saved accolade before losing a barony can change its knight.
+	hidden_effect = { scope:accolade = { retire_accolade = yes } }
 	if = {
 		limit = {
 			is_landed = yes
 		}
 		force_step_down_landed_titles = yes
 	}
-	hidden_effect = { scope:acclaimed_knight.accolade = { retire_accolade = yes } }
 	create_landless_adventurer_title_tooltip_effect = yes
 	add_character_modifier = {
 		modifier = ep3_voluntary_laamp_character_modifier

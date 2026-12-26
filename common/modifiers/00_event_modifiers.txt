@@ -251,7 +251,7 @@ focused_modifier = {
 
 generous_ruler = {
 	icon = social_mixed
-	direct_vassal_opinion = 15
+	direct_vassal_opinion = 5
 	vassal_tax_mult = -0.05
 }
 

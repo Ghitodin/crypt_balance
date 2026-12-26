@@ -1,9 +1,8 @@
 ﻿tournament_melee_winner_modifier = {
 	icon = social_positive
-	monthly_martial_lifestyle_xp_gain_mult = 0.1
-	martial = 3
+	monthly_martial_lifestyle_xp_gain_mult = 0.05
+	martial = 1
 	tourney_participant_xp_gain_mult = 0.1
-	belligerent_opinion = 10
 }
 
 tournament_training_decision_modifier = {
@@ -46,10 +45,9 @@ tournament_archery_winner_modifier = {
 
 tournament_recital_winner_modifier = {
 	icon = social_positive
-	diplomacy = 3
+	diplomacy = 1
 	learn_language_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
 	tourney_participant_xp_gain_mult = 0.1
-	belligerent_opinion = 5
 }
 
 tournament_horse_race_winner_modifier = {

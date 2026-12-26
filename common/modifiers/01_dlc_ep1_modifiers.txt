@@ -542,8 +542,8 @@ humble_appearance_modifier = {
 
 ghost_writer_at_court_modifier = {
 	icon = diplomacy_positive
-	diplomacy = 2
-	monthly_diplomacy_lifestyle_xp_gain_mult = 0.2
+	diplomacy = 1
+	monthly_diplomacy_lifestyle_xp_gain_mult = 0.05
 }
 
 poet_for_diplo_schemes_modifier = {

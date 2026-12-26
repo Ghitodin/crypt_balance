@@ -51,15 +51,30 @@ crypt_balance_record_lost_title = {
 
 	effect = {
 		scope:previous_holder.house = {
-			set_variable = {
-				name = crypt_balance_recovery_title
-				value = scope:title
-				years = 50
+			if = {
+				limit = { scope:title = { tier = tier_kingdom } }
+				set_variable = {
+					name = crypt_balance_recovery_title
+					value = scope:title
+					years = 100
+				}
+				set_variable = {
+					name = crypt_balance_recovery_former_holder
+					value = scope:previous_holder
+					years = 100
+				}
 			}
-			set_variable = {
-				name = crypt_balance_recovery_former_holder
-				value = scope:previous_holder
-				years = 50
+			else = {
+				set_variable = {
+					name = crypt_balance_recovery_title
+					value = scope:title
+					years = 50
+				}
+				set_variable = {
+					name = crypt_balance_recovery_former_holder
+					value = scope:previous_holder
+					years = 50
+				}
 			}
 		}
 	}

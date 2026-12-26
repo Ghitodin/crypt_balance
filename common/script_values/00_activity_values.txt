@@ -737,7 +737,7 @@ feast_opinion_max_food_value = {
 			}
 			add = 10
 		}
-		multiply = court_brewmaster_multiplier
+		multiply = { value = court_brewmaster_multiplier subtract = 1 multiply = 0.2 add = 1 }
 	}
 }
 
@@ -762,7 +762,7 @@ feast_opinion_medium_food_value = {
 			}
 			add = 5
 		}
-		multiply = court_brewmaster_multiplier
+		multiply = { value = court_brewmaster_multiplier subtract = 1 multiply = 0.2 add = 1 }
 	}
 }
 
@@ -795,7 +795,7 @@ feast_opinion_mediocre_food_value = {
 			}
 			add = 2
 		}
-		multiply = court_brewmaster_multiplier
+		multiply = { value = court_brewmaster_multiplier subtract = 1 multiply = 0.2 add = 1 }
 	}
 }
 
@@ -3587,78 +3587,6 @@ base_feast_cost_value = {
 			multiply = {
 				value = 0.8
 				desc = journey_communal_modifier
-			}
-		}
-		# Court Position
-		if = {
-			limit = {
-				any_court_position_holder = {
-					type = court_brewmaster_court_position
-					aptitude = {
-						court_position = court_brewmaster_court_position
-						value >= 4
-					}
-				}
-			}
-			multiply = {
-				value = 0.75
-				desc = court_brewmaster_explanation
-			}
-		}
-		else_if = {
-			limit = {
-				any_court_position_holder = {
-					type = court_brewmaster_court_position
-					aptitude = {
-						court_position = court_brewmaster_court_position
-						value >= 3
-					}
-				}
-			}
-			multiply = {
-				value = 0.8
-				desc = court_brewmaster_explanation
-			}
-		}
-		else_if = {
-			limit = {
-				any_court_position_holder = {
-					type = court_brewmaster_court_position
-					aptitude = {
-						court_position = court_brewmaster_court_position
-						value >= 2
-					}
-				}
-			}
-			multiply = {
-				value = 0.85
-				desc = court_brewmaster_explanation
-			}
-		}
-		else_if = {
-			limit = {
-				any_court_position_holder = {
-					type = court_brewmaster_court_position
-					aptitude = {
-						court_position = court_brewmaster_court_position
-						value >= 1
-					}
-				}
-			}
-			multiply = {
-				value = 0.9
-				desc = court_brewmaster_explanation
-			}
-		}
-		else_if = {
-			limit = {
-				any_court_position_holder = {
-					type = court_brewmaster_court_position
-				}
-			}
-			multiply = {
-				value = 0.95
-				desc = court_brewmaster_explanation
 			}
 		}
 		if = {

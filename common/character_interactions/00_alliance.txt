@@ -1981,26 +1981,24 @@ negotiate_alliance_interaction = {
 
 		modifier = {
 			add = 55
-			scope:puppet_or_actor = {
-				crypt_balance_can_pursue_title_recovery_trigger = yes
-				OR = {
-					has_claim_on = house.var:crypt_balance_recovery_title
-					house = {
-						house_head ?= prev
-						any_house_member = {
-							is_alive = yes
-							has_claim_on = scope:puppet_or_actor.house.var:crypt_balance_recovery_title
-						}
-					}
-				}
-			}
+			scope:puppet_or_actor = { crypt_balance_can_pursue_title_recovery_trigger = yes }
 			scope:recipient = {
 				current_military_strength >= scope:puppet_or_actor.fifty_percent_of_current_military_strength
-				NOR = {
-					this = scope:puppet_or_actor.house.var:crypt_balance_recovery_title.holder
-					this = scope:puppet_or_actor.house.var:crypt_balance_recovery_title.holder.top_liege
-					is_allied_to = scope:puppet_or_actor.house.var:crypt_balance_recovery_title.holder
-					is_allied_to = scope:puppet_or_actor.house.var:crypt_balance_recovery_title.holder.top_liege
+			}
+			OR = {
+				AND = {
+					scope:puppet_or_actor = { crypt_balance_house_recovery_actor_trigger = yes }
+					scope:puppet_or_actor.house.var:crypt_balance_recovery_title ?= {
+						crypt_balance_recovery_ally_trigger = yes
+					}
+				}
+				scope:puppet_or_actor.dynasty ?= {
+					has_variable_list = crypt_balance_recovery_crowns
+					any_in_list = {
+						variable = crypt_balance_recovery_crowns
+						crypt_balance_can_recover_crown_trigger = { RULER = scope:puppet_or_actor }
+						crypt_balance_recovery_ally_trigger = yes
+					}
 				}
 			}
 		}

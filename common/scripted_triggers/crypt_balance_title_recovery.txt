@@ -12,6 +12,17 @@ crypt_balance_can_pursue_title_recovery_trigger = {
 	is_landed = yes
 	is_at_war = no
 	is_in_debt = no
+	OR = {
+		crypt_balance_house_recovery_actor_trigger = yes
+		dynasty ?= { has_variable_list = crypt_balance_recovery_crowns }
+	}
+	NOT = {
+		any_targeting_faction = { faction_power >= faction_power_threshold }
+	}
+}
+
+# Character scope. Existing house goals, including legacy saves.
+crypt_balance_house_recovery_actor_trigger = {
 	house ?= {
 		crypt_balance_has_title_to_recover_trigger = yes
 		OR = {
@@ -19,7 +30,51 @@ crypt_balance_can_pursue_title_recovery_trigger = {
 			var:crypt_balance_recovery_former_holder ?= prev
 		}
 	}
-	NOT = {
-		any_targeting_faction = { faction_power >= faction_power_threshold }
+}
+
+# Title scope. The title's timed list is authoritative for both the AI and rivals.
+crypt_balance_can_recover_crown_trigger = {
+	tier = tier_kingdom
+	exists = holder
+	exists = $RULER$.dynasty
+	NOT = { holder.dynasty ?= $RULER$.dynasty }
+	is_target_in_variable_list = {
+		name = crypt_balance_displaced_crown_dynasties
+		target = $RULER$.dynasty
+	}
+	save_temporary_scope_as = crypt_balance_candidate_crown
+	$RULER$ = {
+		OR = {
+			is_house_head = yes
+			is_target_in_variable_list = {
+				name = crypt_balance_personal_lost_crowns
+				target = scope:crypt_balance_candidate_crown
+			}
+		}
+	}
+}
+
+# Title scope. Check claims and the proposed ally against the same disputed title.
+crypt_balance_recovery_ally_trigger = {
+	save_temporary_scope_as = crypt_balance_ally_goal
+	scope:puppet_or_actor = {
+		OR = {
+			has_claim_on = scope:crypt_balance_ally_goal
+			house ?= {
+				house_head ?= prev
+				any_house_member = {
+					is_alive = yes
+					has_claim_on = scope:crypt_balance_ally_goal
+				}
+			}
+		}
+	}
+	scope:recipient = {
+		NOR = {
+			this = scope:crypt_balance_ally_goal.holder
+			this = scope:crypt_balance_ally_goal.holder.top_liege
+			is_allied_to = scope:crypt_balance_ally_goal.holder
+			is_allied_to = scope:crypt_balance_ally_goal.holder.top_liege
+		}
 	}
 }

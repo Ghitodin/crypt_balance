@@ -593,7 +593,15 @@
 		if = {
 			limit = {
 				scope:attacker = { crypt_balance_can_pursue_title_recovery_trigger = yes }
-				scope:target ?= scope:attacker.house.var:crypt_balance_recovery_title
+				OR = {
+					AND = {
+						scope:attacker = { crypt_balance_house_recovery_actor_trigger = yes }
+						scope:target ?= scope:attacker.house.var:crypt_balance_recovery_title
+					}
+					scope:target ?= {
+						crypt_balance_can_recover_crown_trigger = { RULER = scope:attacker }
+					}
+				}
 				scope:claimant.house ?= scope:attacker.house
 			}
 			multiply = 2

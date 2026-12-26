@@ -1,4 +1,5 @@
-﻿on_title_gain = {
+﻿# Kingdom losses are tracked by dynasty in crypt_balance_crown_transfer.
+on_title_gain = {
 	on_actions = {
 		crypt_balance_finish_title_recovery
 		crypt_balance_record_lost_title
@@ -22,7 +23,7 @@ crypt_balance_record_lost_title = {
 	trigger = {
 		scope:title = {
 			tier >= tier_county
-			tier <= tier_kingdom
+			tier <= tier_duchy
 		}
 		exists = scope:previous_holder.house
 		NOT = { root.house ?= scope:previous_holder.house }
@@ -51,30 +52,15 @@ crypt_balance_record_lost_title = {
 
 	effect = {
 		scope:previous_holder.house = {
-			if = {
-				limit = { scope:title = { tier = tier_kingdom } }
-				set_variable = {
-					name = crypt_balance_recovery_title
-					value = scope:title
-					years = 100
-				}
-				set_variable = {
-					name = crypt_balance_recovery_former_holder
-					value = scope:previous_holder
-					years = 100
-				}
+			set_variable = {
+				name = crypt_balance_recovery_title
+				value = scope:title
+				years = 50
 			}
-			else = {
-				set_variable = {
-					name = crypt_balance_recovery_title
-					value = scope:title
-					years = 50
-				}
-				set_variable = {
-					name = crypt_balance_recovery_former_holder
-					value = scope:previous_holder
-					years = 50
-				}
+			set_variable = {
+				name = crypt_balance_recovery_former_holder
+				value = scope:previous_holder
+				years = 50
 			}
 		}
 	}

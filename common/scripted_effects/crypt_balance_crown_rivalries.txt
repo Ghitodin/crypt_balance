@@ -34,6 +34,7 @@ crypt_balance_set_crown_rival_effect = {
 			is_alive = yes
 			this != $NEW_HOLDER$
 			NOT = { has_relation_rival = $NEW_HOLDER$ }
+			NOT = { has_relation_nemesis = $NEW_HOLDER$ }
 		}
 		set_relation_rival = {
 			target = $NEW_HOLDER$
@@ -47,5 +48,112 @@ crypt_balance_set_crown_dynasty_rivals_effect = {
 	dynast ?= { crypt_balance_set_crown_rival_effect = { NEW_HOLDER = $NEW_HOLDER$ } }
 	every_dynasty_house = {
 		house_head ?= { crypt_balance_set_crown_rival_effect = { NEW_HOLDER = $NEW_HOLDER$ } }
+	}
+}
+
+# Title scope. Store the status before a transfer, including for secondary crowns.
+crypt_balance_snapshot_crown_effect = {
+	if = {
+		limit = { exists = holder }
+		set_variable = { name = crypt_balance_crown_holder value = holder }
+		if = {
+			limit = { holder = { is_independent_ruler = yes } }
+			set_variable = crypt_balance_independent_crown
+		}
+		else_if = {
+			limit = { has_variable = crypt_balance_independent_crown }
+			remove_variable = crypt_balance_independent_crown
+		}
+	}
+}
+
+# Both transfers and destruction start the same clock, even without a successor.
+crypt_balance_remember_crown_loss_effect = {
+	$FORMER$.dynasty = {
+		add_to_variable_list = {
+			name = crypt_balance_recovery_crowns
+			target = $CROWN$
+			years = 100
+		}
+	}
+	$FORMER$ = {
+		if = {
+			limit = { is_alive = yes }
+			add_to_variable_list = {
+				name = crypt_balance_personal_lost_crowns
+				target = $CROWN$
+				years = 100
+			}
+		}
+	}
+	$CROWN$ = {
+		add_to_variable_list = {
+			name = crypt_balance_displaced_crown_dynasties
+			target = $FORMER$.dynasty
+			years = 100
+		}
+	}
+}
+
+# Root is the new holder. Recreating a title must not restart its recovery clock.
+crypt_balance_start_crown_conflict_effect = {
+	$FORMER$ = {
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_relation_nemesis = root }
+			}
+			set_relation_nemesis = {
+				target = root
+				reason = nemesis_crypt_balance_crown_taken_in_war
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			exists = $FORMER$.house
+			exists = root.house
+			house_relation_is_valid_to_start_trigger = {
+				HOUSE = $FORMER$.house
+				OTHER_HOUSE = root.house
+			}
+		}
+		if = {
+			limit = {
+				has_bp1_dlc_trigger = yes
+				exists = $FORMER$.house.house_head
+				$FORMER$.house.house_head = { is_alive = yes }
+				exists = root.house.house_head
+				$FORMER$.house = {
+					NOT = {
+						any_house_relation = {
+							has_house_relation_level = feud
+							any_relation_house = { this = root.house }
+							has_variable = house_feud_reason
+						}
+					}
+				}
+			}
+			house_feud_start_effect = {
+				ACTOR = $FORMER$.house.house_head
+				TARGET = root.house.house_head
+				REASON = crypt_balance_crown_taken_in_war
+				ATTACKER = $FORMER$
+				VICTIM = root
+			}
+		}
+		else = {
+			$FORMER$.house = {
+				change_house_relation_effect = {
+					HOUSE = root.house
+					VALUE = -0.5
+					REASON = crypt_balance_crown_taken_in_war
+					CHAR = $FORMER$
+					TARGET_CHAR = root
+					TITLE = scope:title
+				}
+			}
+		}
 	}
 }

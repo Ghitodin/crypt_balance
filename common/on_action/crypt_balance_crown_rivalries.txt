@@ -1,10 +1,85 @@
 ﻿on_title_gain = { on_actions = { crypt_balance_crown_transfer } }
 on_title_destroyed = { on_actions = { crypt_balance_crown_dissolved } }
-on_game_start_after_lobby = { on_actions = { crypt_balance_seed_crown_status } }
-on_player_character_change = { on_actions = { crypt_balance_seed_crown_status } }
-quarterly_playable_pulse = { on_actions = { crypt_balance_seed_crown_status } }
+on_game_start_after_lobby = { on_actions = { crypt_balance_seed_crown_status crypt_balance_seed_house_feuds } }
+on_player_character_change = { on_actions = { crypt_balance_seed_crown_status crypt_balance_seed_house_feuds } }
+quarterly_playable_pulse = { on_actions = { crypt_balance_seed_crown_status crypt_balance_seed_house_feuds } }
+yearly_global_pulse = { on_actions = { crypt_balance_review_crowns } }
 on_death = { on_actions = { crypt_balance_snapshot_dying_king } }
 on_vassal_change = { on_actions = { crypt_balance_refresh_crown_status } }
+
+on_house_relation_level_changed = { on_actions = { crypt_balance_lock_crown_feud } }
+
+# Collect both houses before changing the level. The nested callback observes
+# feud and exits. Relations without a dispossessed house need no title checks.
+crypt_balance_lock_crown_feud = {
+	trigger = {
+		NOT = { has_house_relation_level = feud }
+		NOT = { any_relation_house = { has_variable = cb_applying_crown_feud } }
+		any_relation_house = { has_variable_list = cb_dispossessed_house_crowns }
+	}
+	effect = {
+		every_relation_house = {
+			if = {
+				limit = { exists = scope:cb_feud_side_one }
+				save_scope_as = cb_feud_side_two
+			}
+			else = { save_scope_as = cb_feud_side_one }
+		}
+		if = {
+			limit = {
+				crypt_balance_crown_feud_pair_trigger = { A = scope:cb_feud_side_one B = scope:cb_feud_side_two }
+			}
+			scope:cb_feud_side_one = {
+				crypt_balance_enforce_crown_feud_effect = { OTHER = scope:cb_feud_side_two }
+			}
+		}
+	}
+}
+
+# Old campaigns may only have the dynasty, not the branch. Recover a branch
+# from a recorded crown feud or the house's old title goal. Both sides of
+# a historic transfer can now be former holders, including after a cadet split.
+# Never give all cadet houses a feud just because their dynasty has a right.
+crypt_balance_seed_house_feuds = {
+	trigger = { NOT = { has_global_variable = cb_crown_feud_levels_initialized } }
+	effect = {
+		# Also repair already registered disputes once on saves from the previous version.
+		set_global_variable = { name = cb_crown_feud_levels_initialized value = yes }
+		every_kingdom = {
+			limit = { has_variable_list = crypt_balance_displaced_crown_dynasties }
+			if = {
+				limit = { NOT = { has_global_variable = cb_crown_feuds_initialized } }
+				save_scope_as = cb_legacy_crown
+				every_in_list = {
+					variable = crypt_balance_displaced_crown_dynasties
+					every_dynasty_house = {
+						limit = {
+							NOT = { is_target_in_variable_list = { name = cb_dispossessed_house_crowns target = scope:cb_legacy_crown } }
+							OR = {
+								var:crypt_balance_recovery_title ?= scope:cb_legacy_crown
+								scope:cb_legacy_crown.var:crypt_balance_destroyed_crown_holder.house ?= this
+								any_house_relation = {
+									var:house_feud_reason ?= flag:crypt_balance_crown_taken_in_war
+									var:house_feud_house_1 ?= prev
+									save_temporary_scope_as = cb_legacy_relation
+									scope:cb_legacy_crown = {
+										any_past_holder = { this ?= scope:cb_legacy_relation.var:house_feud_attacker }
+										OR = {
+											holder ?= scope:cb_legacy_relation.var:house_feud_victim
+											any_past_holder = { this ?= scope:cb_legacy_relation.var:house_feud_victim }
+										}
+									}
+								}
+							}
+						}
+						add_to_variable_list = { name = cb_dispossessed_house_crowns target = scope:cb_legacy_crown }
+					}
+				}
+			}
+			crypt_balance_sync_crown_feuds_effect = yes
+		}
+	}
+}
 
 on_became_house_head = { on_actions = { crypt_balance_inherit_crown_rivalries } }
 on_became_dynasty_head = { on_actions = { crypt_balance_inherit_crown_rivalries } }
@@ -17,6 +92,7 @@ crypt_balance_inherit_crown_rivalries = {
 			every_in_list = {
 				variable = crypt_balance_recovery_crowns
 				limit = {
+					is_target_in_variable_list = { name = crypt_balance_displaced_crown_dynasties target = root.dynasty }
 					exists = holder
 					NOT = { holder.dynasty ?= root.dynasty }
 				}
@@ -29,16 +105,72 @@ crypt_balance_inherit_crown_rivalries = {
 	}
 }
 
-# One pass for existing saves. Thereafter only update crowns affected by a change.
+# One bootstrap per campaign. Include uncreated kingdoms with older disputes.
 crypt_balance_seed_crown_status = {
-	trigger = { NOT = { has_global_variable = crypt_balance_crowns_seeded } }
+	trigger = { NOT = { has_global_variable = crypt_balance_crown_rights_initialized } }
 	effect = {
-		set_global_variable = { name = crypt_balance_crowns_seeded value = yes }
-		every_ruler = {
-			limit = { highest_held_title_tier >= tier_kingdom }
-			every_held_title = {
-				limit = { tier = tier_kingdom }
-				crypt_balance_snapshot_crown_effect = yes
+		set_global_variable = { name = crypt_balance_crown_rights_initialized value = yes }
+		every_kingdom = {
+			save_scope_as = cb_seed_crown
+			if = {
+				limit = { has_variable_list = crypt_balance_displaced_crown_dynasties }
+				every_in_list = {
+					variable = crypt_balance_displaced_crown_dynasties
+					save_scope_as = cb_seed_dynasty
+					scope:cb_seed_crown = {
+						crypt_balance_recognize_crown_effect = { DYNASTY = scope:cb_seed_dynasty }
+					}
+					# Preserve the hostility timer. Existing disputes get their first review next January.
+					if = {
+						limit = { is_target_in_variable_list = { name = crypt_balance_recovery_crowns target = scope:cb_seed_crown } }
+						remove_list_variable = { name = crypt_balance_recovery_crowns target = scope:cb_seed_crown }
+					}
+					if = {
+						limit = { NOT = { scope:cb_seed_crown.holder.dynasty ?= this } }
+						add_to_variable_list = { name = crypt_balance_recovery_crowns target = scope:cb_seed_crown }
+					}
+				}
+			}
+			if = {
+				limit = { holder ?= { is_independent_ruler = yes exists = dynasty } }
+				crypt_balance_recognize_crown_effect = { DYNASTY = holder.dynasty }
+			}
+			crypt_balance_snapshot_crown_effect = yes
+		}
+	}
+}
+
+# The global pulse runs once on January 1, not once per playable character.
+crypt_balance_review_crowns = {
+	trigger = { has_global_variable = crypt_balance_crown_rights_initialized }
+	effect = {
+		every_kingdom = {
+			limit = { exists = holder }
+			crypt_balance_mature_crown_effect = yes
+			crypt_balance_sync_crown_feuds_effect = yes
+			if = {
+				limit = { has_variable_list = cb_crown_rights }
+				save_scope_as = cb_review_crown
+				every_in_list = {
+					variable = cb_crown_rights
+					limit = {
+						is_target_in_variable_list = { name = crypt_balance_recovery_crowns target = scope:cb_review_crown }
+						NOT = { this ?= scope:cb_review_crown.holder.dynasty }
+					}
+					save_scope_as = cb_review_dynasty
+					if = {
+						limit = {
+							scope:cb_review_crown = {
+								NOT = { is_target_in_variable_list = { name = cb_claim_review_wait target = scope:cb_review_dynasty } }
+							}
+						}
+						scope:cb_review_crown = {
+							# Expire one day before the 15th January pulse, regardless of daily tick order.
+							add_to_variable_list = { name = cb_claim_review_wait target = scope:cb_review_dynasty days = 5474 }
+						}
+						crypt_balance_review_claimants_effect = yes
+					}
+				}
 			}
 		}
 	}
@@ -80,9 +212,18 @@ crypt_balance_crown_dissolved = {
 		trigger_else = { is_independent_ruler = yes }
 	}
 	effect = {
-		crypt_balance_remember_crown_loss_effect = { FORMER = root CROWN = scope:landed_title }
 		scope:landed_title = {
-			set_variable = { name = crypt_balance_destroyed_crown_holder value = root years = 100 }
+			crypt_balance_mature_crown_effect = yes
+			crypt_balance_end_crown_tenure_effect = yes
+		}
+		if = {
+			limit = {
+				scope:landed_title = { is_target_in_variable_list = { name = cb_crown_rights target = root.dynasty } }
+			}
+			crypt_balance_remember_crown_loss_effect = { FORMER = root CROWN = scope:landed_title }
+			scope:landed_title = {
+				set_variable = { name = crypt_balance_destroyed_crown_holder value = root years = 100 }
+			}
 		}
 	}
 }
@@ -90,6 +231,8 @@ crypt_balance_crown_dissolved = {
 crypt_balance_crown_transfer = {
 	trigger = { scope:title = { tier = tier_kingdom } }
 	effect = {
+		# Check the exact anniversary even if the yearly pulse has not run yet.
+		scope:title = { crypt_balance_mature_crown_effect = yes }
 		# A dissolved crown already has timed entries. Only start personal and house
 		# relations now, once there is an actual ruler to oppose.
 		if = {
@@ -115,6 +258,9 @@ crypt_balance_crown_transfer = {
 				# Creation after expiry is not another transfer from the historical holder.
 				NOT = { scope:transfer_type = flag:created }
 				exists = scope:previous_holder.dynasty
+				scope:title = {
+					is_target_in_variable_list = { name = cb_crown_rights target = scope:previous_holder.dynasty }
+				}
 				NOT = { root.dynasty ?= scope:previous_holder.dynasty }
 				trigger_if = {
 					limit = { scope:title.var:crypt_balance_crown_holder ?= scope:previous_holder }
@@ -129,57 +275,26 @@ crypt_balance_crown_transfer = {
 			crypt_balance_start_crown_conflict_effect = { FORMER = scope:previous_holder }
 		}
 
-		# First clear a returning dynasty and carry other rivalries to the new holder.
-		if = {
-			limit = { scope:title = { has_variable_list = crypt_balance_displaced_crown_dynasties } }
-			scope:title = {
-				if = {
-					limit = {
-						exists = root.dynasty
-						is_target_in_variable_list = {
-							name = crypt_balance_displaced_crown_dynasties
-							target = root.dynasty
-						}
-					}
-					root.dynasty = {
-						if = {
-							limit = {
-								is_target_in_variable_list = {
-									name = crypt_balance_recovery_crowns
-									target = scope:title
-								}
-							}
-							every_dynasty_member = {
-								limit = {
-									is_target_in_variable_list = {
-										name = crypt_balance_personal_lost_crowns
-										target = scope:title
-									}
-								}
-								remove_list_variable = { name = crypt_balance_personal_lost_crowns target = scope:title }
-							}
-							remove_list_variable = { name = crypt_balance_recovery_crowns target = scope:title }
-						}
-						# Clear pre-update kingdom goals even on a cadet branch restoration.
-						every_dynasty_house = {
-							limit = { var:crypt_balance_recovery_title ?= scope:title }
-							remove_variable = crypt_balance_recovery_title
-							remove_variable = crypt_balance_recovery_former_holder
-						}
-					}
-					remove_list_variable = {
-						name = crypt_balance_displaced_crown_dynasties
-						target = root.dynasty
+		# Restoration also ends a goal older than the century of open hostility.
+		scope:title = {
+			if = {
+				limit = {
+					root.dynasty ?= {
+						is_target_in_variable_list = { name = crypt_balance_recovery_crowns target = scope:title }
 					}
 				}
-
+				crypt_balance_restore_crown_effect = yes
+			}
+			if = {
+				limit = { has_variable_list = crypt_balance_displaced_crown_dynasties }
 				every_in_list = {
 					variable = crypt_balance_displaced_crown_dynasties
 					limit = { NOT = { this ?= root.dynasty } }
 					crypt_balance_set_crown_dynasty_rivals_effect = { NEW_HOLDER = root }
 				}
 			}
+			crypt_balance_sync_crown_feuds_effect = yes
+			crypt_balance_snapshot_crown_effect = yes
 		}
-		scope:title = { crypt_balance_snapshot_crown_effect = yes }
 	}
 }

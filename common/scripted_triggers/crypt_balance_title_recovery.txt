@@ -32,20 +32,36 @@ crypt_balance_house_recovery_actor_trigger = {
 	}
 }
 
-# Title scope. The title's timed list is authoritative for both the AI and rivals.
+# Only an AI ruler able to pursue a personal claim can fill the slot.
+crypt_balance_eligible_crown_candidate_trigger = {
+	is_alive = yes
+	is_ai = yes
+	is_adult = yes
+	is_landed = yes
+	highest_held_title_tier >= tier_county
+	is_imprisoned = no
+	is_incapable = no
+	is_hostage = no
+	tgp_is_any_minister = no
+	in_diplomatic_range = scope:cb_review_crown.holder
+	save_temporary_scope_as = cb_claim_candidate
+	NOT = { scope:cb_review_crown.holder = { target_is_liege_or_above = scope:cb_claim_candidate } }
+}
+
+# Title scope. The recovery goal survives expiry of the rivalry timer.
 crypt_balance_can_recover_crown_trigger = {
 	tier = tier_kingdom
 	exists = holder
 	exists = $RULER$.dynasty
 	NOT = { holder.dynasty ?= $RULER$.dynasty }
-	is_target_in_variable_list = {
-		name = crypt_balance_displaced_crown_dynasties
-		target = $RULER$.dynasty
-	}
 	save_temporary_scope_as = crypt_balance_candidate_crown
+	$RULER$.dynasty = {
+		is_target_in_variable_list = { name = crypt_balance_recovery_crowns target = scope:crypt_balance_candidate_crown }
+	}
 	$RULER$ = {
 		OR = {
 			is_house_head = yes
+			has_claim_on = scope:crypt_balance_candidate_crown
 			is_target_in_variable_list = {
 				name = crypt_balance_personal_lost_crowns
 				target = scope:crypt_balance_candidate_crown
@@ -76,5 +92,32 @@ crypt_balance_recovery_ally_trigger = {
 			is_allied_to = scope:crypt_balance_ally_goal.holder
 			is_allied_to = scope:crypt_balance_ally_goal.holder.top_liege
 		}
+	}
+}
+
+# House scope. The specific losing branch and the current holder must match
+# the SAME crown, and its original dynasty timer must still be running.
+crypt_balance_has_crown_feud_trigger = {
+	has_variable_list = cb_dispossessed_house_crowns
+	exists = house_dynasty
+	save_temporary_scope_as = cb_feud_loser
+	any_in_list = {
+		variable = cb_dispossessed_house_crowns
+		holder.house ?= $OTHER$
+		NOT = { holder.dynasty ?= scope:cb_feud_loser.house_dynasty }
+		is_target_in_variable_list = {
+			name = crypt_balance_displaced_crown_dynasties
+			target = scope:cb_feud_loser.house_dynasty
+		}
+	}
+}
+
+# Only the two participating houses bypass ordinary AI size, rank and range filters.
+crypt_balance_crown_feud_pair_trigger = {
+	exists = $A$.house_head
+	exists = $B$.house_head
+	OR = {
+		$A$ = { crypt_balance_has_crown_feud_trigger = { OTHER = $B$ } }
+		$B$ = { crypt_balance_has_crown_feud_trigger = { OTHER = $A$ } }
 	}
 }

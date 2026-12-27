@@ -51,8 +51,40 @@ crypt_balance_set_crown_dynasty_rivals_effect = {
 	}
 }
 
-# Title scope. Store the status before a transfer, including for secondary crowns.
+# Kingdom scope. Permanent recognition is independent of the current dispute.
+crypt_balance_recognize_crown_effect = {
+	if = {
+		limit = { NOT = { is_target_in_variable_list = { name = cb_crown_rights target = $DYNASTY$ } } }
+		add_to_variable_list = { name = cb_crown_rights target = $DYNASTY$ }
+	}
+}
+
+crypt_balance_end_crown_tenure_effect = {
+	if = {
+		limit = { has_variable = cb_reigning_dynasty }
+		remove_variable = cb_reigning_dynasty
+	}
+	if = {
+		limit = { has_variable = cb_crown_probation }
+		remove_variable = cb_crown_probation
+	}
+}
+
+# The persistent dynasty reference outlives its 30-year marker. At transfer
+# time holder is already the successor, so always credit the recorded dynasty.
+crypt_balance_mature_crown_effect = {
+	if = {
+		limit = {
+			exists = var:cb_reigning_dynasty
+			NOT = { has_variable = cb_crown_probation }
+		}
+		crypt_balance_recognize_crown_effect = { DYNASTY = var:cb_reigning_dynasty }
+		crypt_balance_end_crown_tenure_effect = yes
+	}
+}
+
 crypt_balance_snapshot_crown_effect = {
+	crypt_balance_mature_crown_effect = yes
 	if = {
 		limit = { exists = holder }
 		set_variable = { name = crypt_balance_crown_holder value = holder }
@@ -65,28 +97,36 @@ crypt_balance_snapshot_crown_effect = {
 			remove_variable = crypt_balance_independent_crown
 		}
 	}
+	if = {
+		limit = {
+			holder ?= { is_independent_ruler = yes exists = dynasty }
+			NOT = { is_target_in_variable_list = { name = cb_crown_rights target = holder.dynasty } }
+		}
+		if = {
+			limit = { NOT = { var:cb_reigning_dynasty ?= holder.dynasty } }
+			set_variable = { name = cb_reigning_dynasty value = holder.dynasty }
+			set_variable = { name = cb_crown_probation value = yes years = 30 }
+		}
+	}
+	else = { crypt_balance_end_crown_tenure_effect = yes }
 }
 
 # Both transfers and destruction start the same clock, even without a successor.
 crypt_balance_remember_crown_loss_effect = {
 	$FORMER$.dynasty = {
-		add_to_variable_list = {
-			name = crypt_balance_recovery_crowns
-			target = $CROWN$
-			years = 100
-		}
+		add_to_variable_list = { name = crypt_balance_recovery_crowns target = $CROWN$ }
+	}
+	$FORMER$.house ?= {
+		add_to_variable_list = { name = cb_dispossessed_house_crowns target = $CROWN$ }
 	}
 	$FORMER$ = {
 		if = {
 			limit = { is_alive = yes }
-			add_to_variable_list = {
-				name = crypt_balance_personal_lost_crowns
-				target = $CROWN$
-				years = 100
-			}
+			add_to_variable_list = { name = crypt_balance_personal_lost_crowns target = $CROWN$ }
 		}
 	}
 	$CROWN$ = {
+		add_to_variable_list = { name = cb_claim_review_wait target = $FORMER$.dynasty years = 15 }
 		add_to_variable_list = {
 			name = crypt_balance_displaced_crown_dynasties
 			target = $FORMER$.dynasty
@@ -143,16 +183,160 @@ crypt_balance_start_crown_conflict_effect = {
 				VICTIM = root
 			}
 		}
-		else = {
-			$FORMER$.house = {
-				change_house_relation_effect = {
-					HOUSE = root.house
-					VALUE = -0.5
-					REASON = crypt_balance_crown_taken_in_war
-					CHAR = $FORMER$
-					TARGET_CHAR = root
-					TITLE = scope:title
+	}
+}
+
+# Title scope, root is the new holder. Keep cb_crown_rights for future losses.
+crypt_balance_restore_crown_effect = {
+	if = {
+		limit = { is_target_in_variable_list = { name = cb_claim_review_wait target = root.dynasty } }
+		remove_list_variable = { name = cb_claim_review_wait target = root.dynasty }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = crypt_balance_displaced_crown_dynasties target = root.dynasty } }
+		remove_list_variable = { name = crypt_balance_displaced_crown_dynasties target = root.dynasty }
+	}
+	root.dynasty = {
+		remove_list_variable = { name = crypt_balance_recovery_crowns target = scope:title }
+		every_dynasty_member = {
+			limit = { is_target_in_variable_list = { name = crypt_balance_personal_lost_crowns target = scope:title } }
+			remove_list_variable = { name = crypt_balance_personal_lost_crowns target = scope:title }
+		}
+		every_dynasty_house = {
+			if = {
+				limit = { is_target_in_variable_list = { name = cb_dispossessed_house_crowns target = scope:title } }
+				remove_list_variable = { name = cb_dispossessed_house_crowns target = scope:title }
+			}
+			if = {
+				limit = { var:crypt_balance_recovery_title ?= scope:title }
+				remove_variable = crypt_balance_recovery_title
+				remove_variable = crypt_balance_recovery_former_holder
+			}
+		}
+	}
+}
+
+# Dynasty scope. One candidate per disputed kingdom, not one per house.
+crypt_balance_review_claimants_effect = {
+	if = {
+		limit = {
+			scope:cb_review_crown = { is_titular = no is_landless_type_title = no }
+			NOT = {
+				any_dynasty_member = {
+					crypt_balance_eligible_crown_candidate_trigger = yes
+					has_claim_on = scope:cb_review_crown
 				}
+			}
+		}
+		ordered_dynasty_member = {
+			limit = { crypt_balance_eligible_crown_candidate_trigger = yes }
+			order_by = {
+				value = 0
+				if = { limit = { is_dynast = yes } add = 25 }
+				if = { limit = { is_house_head = yes } add = 10 }
+				if = {
+					limit = {
+						house ?= {
+							is_target_in_variable_list = { name = cb_dispossessed_house_crowns target = scope:cb_review_crown }
+						}
+					}
+					add = 25
+				}
+				if = { limit = { has_trait = ambitious } add = 15 }
+				if = { limit = { has_trait = brave } add = 5 }
+				if = { limit = { current_military_strength >= 1000 } add = 10 }
+				if = { limit = { current_military_strength >= 3000 } add = 15 }
+				if = { limit = { current_military_strength >= 6000 } add = 15 }
+				if = {
+					limit = {
+						OR = {
+							top_liege = scope:cb_review_crown.holder.top_liege
+							top_liege = {
+								any_neighboring_top_liege_realm_owner = { this = scope:cb_review_crown.holder.top_liege }
+							}
+						}
+					}
+					add = 25
+				}
+			}
+			max = 1
+			check_range_bounds = no
+			add_unpressed_claim = scope:cb_review_crown
+		}
+	}
+}
+
+# House scope. Restore the level only; do not replay BP1 stress, messages,
+# nemesis creation, feud scores or any of the title timers.
+crypt_balance_enforce_crown_feud_effect = {
+	if = {
+		limit = {
+			exists = house_head
+			exists = $OTHER$.house_head
+			NOT = { has_variable = cb_applying_crown_feud }
+			NOT = {
+				any_house_relation = {
+					has_house_relation_level = feud
+					any_relation_house = { this = $OTHER$ }
+				}
+			}
+		}
+		# In 1.21.2 set_house_relation can log -3 while leaving an existing
+		# relation neutral. Apply normal impacts, stopping as soon as feud is reached.
+		# Six level transitions plus one step for a positive fractional balance.
+		set_variable = cb_applying_crown_feud
+		while = {
+			count = 7
+			if = {
+				limit = {
+					NOT = {
+						any_house_relation = {
+							has_house_relation_level = feud
+							any_relation_house = { this = $OTHER$ }
+						}
+					}
+				}
+				impact_house_relation = {
+					target = $OTHER$
+					steps = -1
+					description = house_relation_reason_feud_crypt_balance_crown_taken_in_war
+				}
+			}
+		}
+		remove_variable = cb_applying_crown_feud
+		if = {
+			limit = {
+				NOT = {
+					any_house_relation = {
+						has_house_relation_level = feud
+						any_relation_house = { this = $OTHER$ }
+					}
+				}
+			}
+			debug_log = "Crypt Balance: crown feud level did not change after bounded impacts"
+			debug_log_scopes = yes
+		}
+	}
+}
+
+# Kingdom scope. Handle a third house taking the same crown while older
+# disputes remain active. No title holder means there is no one to oppose.
+crypt_balance_sync_crown_feuds_effect = {
+	if = {
+		limit = {
+			has_variable_list = crypt_balance_displaced_crown_dynasties
+			exists = holder.house
+		}
+		save_scope_as = cb_feud_crown
+		holder.house = { save_scope_as = cb_feud_holder_house }
+		every_in_list = {
+			variable = crypt_balance_displaced_crown_dynasties
+			limit = { NOT = { this ?= scope:cb_feud_crown.holder.dynasty } }
+			every_dynasty_house = {
+				limit = {
+					is_target_in_variable_list = { name = cb_dispossessed_house_crowns target = scope:cb_feud_crown }
+				}
+				crypt_balance_enforce_crown_feud_effect = { OTHER = scope:cb_feud_holder_house }
 			}
 		}
 	}

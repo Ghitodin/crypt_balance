@@ -16,9 +16,12 @@ default_house_relation = {
 	#  house_2 (dynasty house) – The other house
 	#
 	is_valid_to_start = {
-		house_relation_is_valid_to_start_trigger = {
-			HOUSE = scope:house_1
-			OTHER_HOUSE = scope:house_2
+		OR = {
+			house_relation_is_valid_to_start_trigger = {
+				HOUSE = scope:house_1
+				OTHER_HOUSE = scope:house_2
+			}
+			crypt_balance_crown_feud_pair_trigger = { A = scope:house_1 B = scope:house_2 }
 		}
 	}
 
@@ -34,9 +37,12 @@ default_house_relation = {
 	#  house_2 (dynasty house) – The other house (for convenience)
 	#
 	is_valid_to_keep = {
-		house_relation_is_valid_to_keep_trigger = {
-			HOUSE = scope:house_1
-			OTHER_HOUSE = scope:house_2
+		OR = {
+			house_relation_is_valid_to_keep_trigger = {
+				HOUSE = scope:house_1
+				OTHER_HOUSE = scope:house_2
+			}
+			crypt_balance_crown_feud_pair_trigger = { A = scope:house_1 B = scope:house_2 }
 		}
 	}
 
@@ -45,7 +51,6 @@ default_house_relation = {
 			opinion = -15
 			cohesion_contribution = -30
 			parameters = {
-				may_use_eradicate_cb
 				members_more_likely_to_scheme_hostile
 				reduced_casus_belli_prestige_cost
 				# From previous levels

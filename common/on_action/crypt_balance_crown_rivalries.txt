@@ -78,6 +78,8 @@ crypt_balance_seed_house_feuds = {
 			}
 			crypt_balance_sync_crown_feuds_effect = yes
 		}
+		# Mark the legacy house lookup complete only after processing all kingdoms.
+		set_global_variable = { name = cb_crown_feuds_initialized value = yes }
 	}
 }
 

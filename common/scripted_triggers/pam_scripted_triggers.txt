@@ -3854,21 +3854,25 @@ pam_valid_expand_ecclesiastical_title_target_trigger = {
 # At least one selectable expand target exists
 pam_has_eligible_expand_ecclesiastical_title_target_trigger = {
 	save_temporary_scope_as = archbishop_temp
-	capital_county.clerical_region_title = { # must work like this due to clerical_region_adjacent_duchies behaviour
-		has_clerical_region = yes
-		is_head_of_faith = no
-		holder ?= scope:archbishop_temp
-		save_temporary_scope_as = clerical_region_title_temp
-		any_county_in_clerical_region = {
-			any_neighboring_county = {
-				NOT = { clerical_region_title ?= scope:clerical_region_title_temp }
-				duchy = {
-					save_temporary_scope_as = duchy_temp
-					pam_valid_expand_ecclesiastical_title_target_trigger = { TITLE = scope:duchy_temp ARCHBISHOP = scope:archbishop_temp }
+	trigger_if = {
+		limit = { exists = capital_county }
+		capital_county.clerical_region_title ?= { # must work like this due to clerical_region_adjacent_duchies behaviour
+			has_clerical_region = yes
+			is_head_of_faith = no
+			holder ?= scope:archbishop_temp
+			save_temporary_scope_as = clerical_region_title_temp
+			any_county_in_clerical_region = {
+				any_neighboring_county = {
+					NOT = { clerical_region_title ?= scope:clerical_region_title_temp }
+					duchy = {
+						save_temporary_scope_as = duchy_temp
+						pam_valid_expand_ecclesiastical_title_target_trigger = { TITLE = scope:duchy_temp ARCHBISHOP = scope:archbishop_temp }
+					}
 				}
 			}
 		}
 	}
+	trigger_else = { always = no }
 }
 
 pam_can_expand_clerical_region_after_war_trigger = {

@@ -357,7 +357,7 @@ true_ruler_perk = {
 
 	government_character_modifier = {
 		flag = government_uses_royal_court
-		court_grandeur_baseline_add = 15
+		court_grandeur_baseline_add = 3
 	}
 
 	government_character_modifier = {

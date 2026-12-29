@@ -1,0 +1,21 @@
+﻿cb_monastic_contribution_available_trigger = {
+	contribution_is_funded = no
+	OR = {
+		AND = {
+			contribution_id = aid
+			scope:cb_relief_abbot = { gold >= cb_relief_aid_budget }
+		}
+		AND = {
+			contribution_id = resettlement
+			scope:cb_relief_abbot = { gold >= cb_relief_resettlement_budget }
+		}
+		AND = {
+			contribution_id = reconstruction
+			scope:cb_relief_abbot = {
+				# Vanilla uses a random courtier when there is no council.
+				any_courtier = { is_alive = yes }
+				gold >= cb_relief_reconstruction_budget
+			}
+		}
+	}
+}

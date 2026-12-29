@@ -1,0 +1,62 @@
+﻿# Called from the recovery pulse of an earthquake or flood, including existing saves.
+cb_monastic_disaster_relief_effect = {
+	every_in_list = {
+		variable = great_projects
+		limit = {
+			great_project_construction_phase_is = planned
+			exists = great_project_owner
+			NOT = { has_variable = cb_monastic_relief_checked }
+		}
+		set_variable = { name = cb_monastic_relief_checked value = yes }
+		save_scope_as = great_project
+		great_project_owner = { save_scope_as = cb_relief_owner }
+
+		# Match the affected county to this project before expanding to its whole duchy.
+		var:situation = {
+			every_situation_county = {
+				limit = { holder.top_liege ?= scope:cb_relief_owner }
+				duchy ?= {
+					every_de_jure_county = {
+						every_county_province = {
+							limit = {
+								has_holding_type = church_holding
+								barony.lessee ?= {
+									government_has_flag = government_is_monastic_holy_order
+									has_treasury = no
+									gold > 500
+								}
+							}
+							barony.lessee = { cb_monastic_fund_local_project_effect = yes }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Character scope. Multiple leases or damaged counties must not yield multiple payments.
+cb_monastic_fund_local_project_effect = {
+	save_scope_as = cb_relief_abbot
+	scope:great_project = {
+		if = {
+			limit = {
+				great_project_construction_phase_is = planned
+				NOT = { any_contribution = { contributor ?= scope:cb_relief_abbot } }
+				any_contribution = { cb_monastic_contribution_available_trigger = yes }
+			}
+			random_contribution = {
+				limit = {
+					cb_monastic_contribution_available_trigger = yes
+				}
+				scope:cb_relief_abbot = {
+					fund_great_project_contribution = {
+						contribution = prev
+						cost = yes
+						check_can_contribute = no
+					}
+				}
+			}
+		}
+	}
+}

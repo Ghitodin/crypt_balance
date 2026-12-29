@@ -1,0 +1,88 @@
+﻿# Vanilla gold costs for both disaster types, plus the reserve. Payment is handled by the project.
+
+cb_relief_aid_budget = {
+	value = 0
+	add = natural_disaster_contributions_cost_value
+	add = natural_disaster_contributions_cost_base_discount
+	multiply = {
+		add = 1
+		multiply = scope:great_project.var:situation.var:severity
+	}
+	ceiling = yes
+	add = 500
+}
+
+cb_relief_resettlement_budget = {
+	value = 0
+	add = natural_disaster_contributions_cost_value
+	add = natural_disaster_contributions_cost_base_discount
+	multiply = {
+		value = 1
+		add = {
+			add = 0.03
+			multiply = natural_disaster_realm_counties_total_prosperity_contributions_cost_factor
+		}
+	}
+	ceiling = yes
+	add = 500
+}
+
+cb_relief_reconstruction_budget = {
+	value = 0
+	add = natural_disaster_contributions_cost_value
+	add = natural_disaster_contributions_cost_base_discount
+	multiply = {
+		value = 1
+		add = {
+			add = 0.02
+			multiply = natural_disaster_realm_counties_total_prosperity_contributions_cost_factor
+		}
+	}
+	multiply = { # +/- 10% per steward's Stewardship skill difference from medium_skill_rating
+		value = 1
+		add = {
+			add = medium_skill_rating
+			subtract = {
+				value = 0
+				if = {
+					limit = { exists = cp:minister_works }
+					add = cp:minister_works.stewardship
+				}
+				else_if = {
+					limit = { exists = cp:councillor_steward }
+					add = cp:councillor_steward.stewardship
+				}
+			}
+			multiply = 0.1
+		}
+		min = 0.5
+		max = 2
+	}
+	# Innovation-based cost discounts
+	if = {
+		limit = { culture = { has_innovation = innovation_prosperity_01 } }
+		multiply = {
+			add = 0.9
+		}
+	}
+	if = {
+		limit = { culture = { has_innovation = innovation_currency_02 } }
+		multiply = {
+			add = 0.85
+		}
+	}
+	if = {
+		limit = { culture = { has_innovation = innovation_currency_03 } }
+		multiply = {
+			add = 0.8
+		}
+	}
+	if = {
+		limit = { culture = { has_innovation = fp3_innovation_mural_sextant } }
+		multiply = {
+			add = 0.75
+		}
+	}
+	ceiling = yes
+	add = 500
+}

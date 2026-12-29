@@ -22954,6 +22954,23 @@ pam_ask_subordinates_for_gold_interaction = {
 			}
 		}
 
+		modifier = { # The Pope seeks contributions from wealthy monastic orders even with a full treasury.
+			scope:actor = {
+				is_ai = yes
+				has_title = title:k_papal_state
+			}
+			scope:recipient = {
+				government_has_flag = government_is_monastic_holy_order
+				gold > 1000
+			}
+			add = {
+				value = scope:recipient.gold
+				subtract = 1000
+				divide = 50
+				max = 300
+			}
+		}
+
 		modifier = {
 			add = 100
 			scope:recipient = {

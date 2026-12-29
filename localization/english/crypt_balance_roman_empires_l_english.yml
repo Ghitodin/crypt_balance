@@ -1,0 +1,19 @@
+﻿l_english:
+ e_roman_empire: "$h_roman_empire$"
+ e_roman_empire_article: "$h_roman_empire_article$"
+ e_roman_empire_adj: "$h_roman_empire_adj$"
+ e_roman_empire_pre: "$h_roman_empire_pre$"
+ e_eastern_roman_empire_pre: "$h_eastern_roman_empire_pre$"
+ cb_restored_roman_empire_tt: "Rome becomes your primary empire. Your other imperial titles are dissolved. Their de jure kingdoms, your own kingdoms and kingdoms where your realm controls at least 60% of the counties become de jure Roman."
+ cb_split_rome_no_rivals_tt: "No other ruler holds the Byzantine Empire, the Holy Roman Empire, Francia or the Western Roman Empire."
+ cb_eastern_roman_candidate_tt: "A co-emperor, the head of another powerful family or a powerful vassal can take charge of the East."
+
+# Imperial dignity
+ trait_cb_basileus: "Basileus"
+ trait_cb_basileus_desc: "The Byzantine crown allows its holder to keep one additional holding in the personal domain. Upon the restoration of Rome, the dignity of Augustus replaces this one."
+ trait_cb_basileus_character_desc: "$trait_cb_basileus_desc$"
+ cb_imperial_seat_succession_law: "Imperial Seat Succession"
+ cb_imperial_seat_succession_law_effects: "Only the current heir to the imperial crown is eligible to inherit this title."
+ cb_imperial_seat_elective: "Imperial Seat Succession"
+ cb_seat_council: "Council members"
+ cb_seat_spouses: "Spouses"

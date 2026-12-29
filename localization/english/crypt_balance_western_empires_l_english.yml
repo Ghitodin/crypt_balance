@@ -1,0 +1,13 @@
+﻿l_english:
+ cb_restore_francia_decision: "Restore Francia"
+ cb_restore_francia_decision_desc: "When Charlemagne took the imperial crown, his rule extended far beyond a single kingdom. I have united lands worthy of his legacy. Let the great vassals of Francia elect my successors."
+ cb_restore_francia_decision_tooltip: "Restore imperial rule in the West under the crown of Francia"
+ cb_restore_francia_decision_confirm: "For Francia!"
+ cb_restore_italy_decision: "Restore the Western Roman Empire"
+ cb_restore_italy_decision_desc: "Italy is once again the seat of power in the West. My kingdoms shall form a single empire, and its great vassals shall elect the next emperor."
+ cb_restore_italy_decision_tooltip: "Restore the Western Roman Empire and establish Feudal Elective succession"
+ cb_restore_italy_decision_confirm: "Rome shall have an emperor again!"
+ cb_western_electors_tt: "At least seven of your direct vassals are of ducal rank or higher"
+ cb_western_restoration_tt: "The new empire becomes your primary title with Feudal Elective succession. Your kingdoms and those of your direct vassals become part of it de jure. Your other imperial titles and all your royal titles are dissolved, as are the royal titles of AI-controlled direct vassals."
+ cb_western_decision_only_tt: "This empire can only be founded by a decision to restore imperial rule in the West"
+ cb_western_restored_toast: "Imperial rule restored in the West — [cb_western_founder.GetPrimaryTitle.GetNameNoTier]"

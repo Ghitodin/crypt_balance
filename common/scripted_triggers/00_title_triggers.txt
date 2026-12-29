@@ -1,0 +1,248 @@
+﻿
+#########################
+# Triggers for Titles
+#########################
+
+# has_mythical_founder_trigger - Does the title have a mythical or semi-mythical founder?
+
+
+has_mythical_founder_trigger = {
+	OR = {
+		AND = { # Charles Martell (?)
+			OR = {
+				this = title:k_france
+				this = title:e_france
+			}
+			current_date > 1000.1.1
+		}
+		OR = { # Alexander		
+			this = title:k_thessalonika
+			this = title:k_hellas
+			this = title:k_egypt
+			AND = {
+				OR = {
+					this = title:k_persia
+					this = title:e_persia
+				}
+				NOR = {
+					root.faith.religion = religion:islam_religion
+					root.faith.religion = religion:zoroastrianism_religion
+				}
+			}
+			this = title:k_anatolia
+		}
+		this = title:k_poland # Lech
+		this = title:k_bohemia # Czech
+		OR = { # Rus
+			this = title:k_white_rus
+			this = title:k_ruthenia
+			this = title:e_russia
+		}
+		OR = { # Arthur
+			this = title:k_england
+			this = title:e_britannia
+		}
+		AND = {
+			OR = { # Belisarius
+				this = title:k_italy
+				this = title:k_romagna
+				this = title:k_sardinia
+				this = title:k_naples
+				this = title:e_italy
+			}
+			root.faith = faith:orthodox
+		}
+		OR = { # Romulus
+			this = title:k_italy
+			this = title:k_romagna
+			this = title:k_sardinia
+			this = title:e_italy
+			AND = { exists = global_var:cb_rome_title this ?= global_var:cb_rome_title }
+			this = title:h_roman_empire
+			AND = { exists = global_var:cb_east_title this ?= global_var:cb_east_title }
+			this = title:h_eastern_roman_empire
+		}
+		OR = { # Ardashir
+			this = title:k_persia
+			this = title:e_persia
+		}
+		AND = { # Pharaohs
+			this = title:k_egypt
+			NOT = { root.faith.religion = religion:islam_religion }
+		}
+		AND = { # Visigothic Kings
+			OR = {
+				this = title:k_castille
+				this = title:k_aragon
+				this = title:k_navarra
+				this = title:k_andalusia
+				this = title:k_portugal
+				this = title:e_spain
+			}
+			NOT = { root.faith.religion = religion:islam_religion }
+		}
+		AND = { # Abd al-Rahman
+			OR = {
+				this = title:k_castille
+				this = title:k_aragon
+				this = title:k_navarra
+				this = title:k_andalusia
+				this = title:k_portugal
+				this = title:e_spain
+			}
+			root.faith.religion = religion:islam_religion
+		}
+		AND = { # Zenobia
+			OR = {
+				this = title:k_syria
+				this = title:k_mesopotamia
+			}
+			NOT = { root.faith.religion = religion:islam_religion }
+		}
+	}
+}
+
+has_too_many_held_duchies_trigger = {
+	highest_held_title_tier >= tier_kingdom
+	any_held_title = {
+		count >= 3
+		title_counts_towards_too_many_duchies_trigger = yes
+	}
+}
+
+title_counts_towards_too_many_duchies_trigger = {
+	tier = tier_duchy
+	is_titular = no
+}
+
+# this = title
+# VASSAL = Vassal to check tier against
+# LIEGE = Liege of vassal
+title_lost_from_realm_on_foreign_ruler_succession_trigger = {
+	tier > $VASSAL$.highest_held_title_tier
+	exists = holder  # Ignoring titles that will be created by confederate partition, cause that be magic and unlikely to make a warning anyway
+	NOT = { heir_resigns_realm_on_inheriting = $VASSAL$ }
+	holder = {
+		NOR = {
+			this = $LIEGE$
+			target_is_liege_or_above = $LIEGE$
+			government_has_mechanic = administrative # Ignoring because admin counts do not take it with them, but immediately resign it when they inherit a governorship
+		}
+	}
+}
+
+# Would this character ever be travelling outside of their palace walls at random for the purposes of events?
+## We don't care about personality, only whether it'd be immersion breaking in principle to run into this person at random/to have an event trigger where you are randomly wandering.
+character_title_allows_off_screen_wandering_trigger = {
+	NOR = {
+		# No administrative or clan emperors.
+		AND = {
+			highest_held_title_tier >= tier_empire
+			OR = {
+				government_has_mechanic = administrative
+				government_has_flag = government_is_clan
+			}
+		}
+		# No administrative kings.
+		AND = {
+			highest_held_title_tier = tier_kingdom
+			government_has_mechanic = administrative
+		}
+		# No religious heads.
+		faith.religious_head ?= this
+	}
+}
+
+county_held_or_vassal_to_target_trigger = {
+	holder ?= {
+		OR = {
+			this = $TARGET$
+			target_is_liege_or_above = $TARGET$
+		}
+	}
+}
+
+commune_roma_keeps_senate_trigger = {
+	OR = {
+		capital_county ?= title:c_roma_urbs
+		primary_spouse ?= { capital_county ?= title:c_roma_urbs }
+	}
+	OR = {
+		AND = {
+			exists = title:k_papal_state.holder
+			target_is_liege_or_above = title:k_papal_state.holder
+		}
+		AND = {
+			exists = title:e_hre.holder
+			target_is_liege_or_above = title:e_hre.holder
+		}
+	}
+}
+
+commune_roma_tribune_holder_trigger = {
+	is_independent_ruler = yes
+	OR = {
+		faith.religion = religion:christianity_religion
+		faith.religion = religion:hellenism_religion
+	}
+	capital_county ?= title:c_roma_urbs
+	primary_title.title_capital_county ?= title:c_roma_urbs
+	NOT = { has_realm_law = republic_type_roman }
+}
+
+commune_roma_tribune_trigger = {
+	OR = {
+		commune_roma_tribune_holder_trigger = yes
+		primary_spouse ?= { commune_roma_tribune_holder_trigger = yes }
+	}
+}
+
+venice_doge_title_trigger = {
+	OR = {
+		capital_county ?= title:c_venezia
+		primary_spouse ?= { capital_county ?= title:c_venezia }
+	}
+}
+
+# The Commune of Rome title ladders run on the titled character, who is the holder's spouse when the title passes to them, so these read the holder of c_roma_urbs
+# LAW = realm law the holder must have
+commune_roma_holder_has_realm_law_trigger = {
+	OR = {
+		AND = {
+			has_title = title:c_roma_urbs
+			has_realm_law = $LAW$
+		}
+		primary_spouse ?= {
+			has_title = title:c_roma_urbs
+			has_realm_law = $LAW$
+		}
+	}
+}
+
+# NAME_LIST = name list the holder's culture must use
+commune_roma_holder_has_name_list_trigger = {
+	OR = {
+		AND = {
+			has_title = title:c_roma_urbs
+			culture = { has_name_list = $NAME_LIST$ }
+		}
+		primary_spouse ?= {
+			has_title = title:c_roma_urbs
+			culture = { has_name_list = $NAME_LIST$ }
+		}
+	}
+}
+
+# HERITAGE = heritage the holder's culture must have
+commune_roma_holder_has_heritage_trigger = {
+	OR = {
+		AND = {
+			has_title = title:c_roma_urbs
+			culture = { has_cultural_pillar = $HERITAGE$ }
+		}
+		primary_spouse ?= {
+			has_title = title:c_roma_urbs
+			culture = { has_cultural_pillar = $HERITAGE$ }
+		}
+	}
+}

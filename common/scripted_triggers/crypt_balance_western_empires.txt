@@ -1,0 +1,139 @@
+﻿# Character scope. A vacancy reopens all three paths, regardless of the previous founder.
+crypt_balance_western_throne_vacant_trigger = {
+	NOR = {
+		exists = title:e_hre.holder
+		exists = title:e_france.holder
+		exists = title:e_italy.holder
+		# The western half keeps the unified title after a split.
+		AND = { exists = global_var:cb_rome_title exists = global_var:cb_rome_title.holder }
+		AND = { exists = global_var:cb_east_title exists = global_var:cb_east_title.holder }
+		# Legacy campaigns with hegemony-rank titles.
+		exists = title:h_roman_empire.holder
+		exists = title:h_eastern_roman_empire.holder
+	}
+}
+
+crypt_balance_western_elective_visible_trigger = {
+	highest_held_title_tier >= tier_kingdom
+	highest_held_title_tier < tier_hegemony
+	is_landed = yes
+	exists = dynasty
+	crypt_balance_western_throne_vacant_trigger = yes
+	NOR = {
+		is_roman_emperor_trigger = yes
+		mpo_has_gok_mongol_empire_trigger = yes
+	}
+	faith = { religion_tag = christianity_religion }
+	trigger_if = {
+		limit = { exists = faith.religious_head }
+		this != faith.religious_head
+	}
+	trigger_else = { NOT = { faith.main_rite.head_of_rite ?= this } }
+	# Administrative succession is incompatible with mandatory feudal elections.
+	OR = {
+		has_government = feudal_government
+		has_government = clan_government
+	}
+}
+
+crypt_balance_western_elective_valid_trigger = {
+	#Standard requirements.
+	top_liege = this
+	custom_description = {
+		text = restore_hre_mainline_rite_requirement_tt
+		OR = {
+			rite = faith.main_rite
+			rite = rite:carolingian_christianity
+		}
+	}
+	trigger_if = {
+		limit = {
+			is_ai = no
+		}
+		prestige_level >= high_prestige_level
+	}
+	custom_description = {	#And have some additional royal dignity for good measure.
+		text = decision_refound_hre_own_three_kingdoms.tt
+		any_held_title = {
+			title_tier = kingdom
+			count >= 3
+		}
+	}
+	sub_realm_size >= 120	#Plus your various kingdoms should be ruling something.
+	# Count the direct ducal and royal electors defined in 00_feudal_elective.
+	custom_tooltip = {
+		text = cb_western_electors_tt
+		any_vassal = {
+			count >= 7
+			highest_held_title_tier >= tier_duchy
+		}
+	}
+	rule_title_creation_imperial_power_projection_title_creation_trigger = yes
+}
+
+# Unified Rome only. Neither successor created by the split qualifies.
+cb_holds_restored_rome_trigger = {
+	OR = {
+		AND = { exists = global_var:cb_rome_title has_title = global_var:cb_rome_title }
+		has_title = title:h_roman_empire
+	}
+}
+
+cb_has_frankish_rival_trigger = {
+	OR = {
+		AND = { exists = title:e_hre.holder NOT = { has_title = title:e_hre } }
+		AND = { exists = title:e_france.holder NOT = { has_title = title:e_france } }
+	}
+}
+
+# Title scope. The western successor retains the restored Roman title.
+cb_is_roman_west_crown = {
+	OR = {
+		this = title:h_roman_empire
+		AND = { exists = global_var:cb_rome_title this = global_var:cb_rome_title }
+	}
+}
+cb_is_roman_east_crown = {
+	OR = {
+		this = title:h_eastern_roman_empire
+		AND = { exists = global_var:cb_east_title this = global_var:cb_east_title }
+	}
+}
+cb_is_imperial_crown = {
+	OR = {
+		this = title:e_byzantium
+		cb_is_roman_west_crown = yes
+		cb_is_roman_east_crown = yes
+	}
+}
+cb_is_imperial_seat = {
+	OR = {
+		this = title:c_roma_urbs
+		this = title:d_latium
+		this = title:c_byzantion
+		this = title:d_thrace
+	}
+}
+# Character scope. Holding two Roman crowns must never grant two domain slots.
+cb_entitled_to_augustus = {
+	OR = {
+		cb_holds_restored_rome_trigger = yes
+		has_title = title:h_eastern_roman_empire
+		AND = { exists = global_var:cb_east_title has_title = global_var:cb_east_title }
+	}
+}
+
+# Title scope. Never attach an election to the crown itself or to a vassal's seat.
+cb_capital_election_eligible = {
+	holder ?= { crypt_balance_partition_government_trigger = yes }
+	OR = {
+		AND = {
+			OR = { this = title:c_roma_urbs this = title:d_latium }
+			holder.primary_title ?= { cb_is_roman_west_crown = yes }
+		}
+		AND = {
+			OR = { this = title:c_byzantion this = title:d_thrace }
+			holder ?= { is_eastern_roman_emperor_primary_title_trigger = yes }
+		}
+	}
+}

@@ -3497,7 +3497,9 @@ ep3_roman_empire_border_war = {
 
 	allowed_for_character = {
 		OR = {
+			global_var:cb_rome_title ?= { is_title_created = yes }
 			title:h_roman_empire ?= { is_title_created = yes }
+			global_var:cb_east_title ?= { is_title_created = yes }
 			title:h_eastern_roman_empire ?= { is_title_created = yes }
 			any_player = {
 				any_owned_story = {

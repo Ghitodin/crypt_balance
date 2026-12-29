@@ -817,10 +817,13 @@ restore_holy_roman_empire_decision = {
 		highest_held_title_tier >= tier_kingdom
 		is_landed_or_landless_administrative = yes
 		exists = dynasty # Everyone should have a dynasty, but in case they don't...
-		NOT = { has_global_variable = flag_restored_roman_empire } # Not if Rome already exists (prevent Rome from restoring HRE)
 		highest_held_title_tier < tier_hegemony	# Don't destroy your hegemony.
-		NOR = {	#Title existence conditions.
-			exists = title:e_hre.holder	#Well, that'd be redundant.
+		crypt_balance_western_throne_vacant_trigger = yes
+		culture = {
+			NOR = {
+				has_cultural_pillar = heritage_frankish
+				has_cultural_pillar = heritage_latin
+			}
 		}
 		NOR = { #It doesn't make sense for these competing empires.
 			is_roman_emperor_trigger = yes
@@ -865,26 +868,7 @@ restore_holy_roman_empire_decision = {
 			}
 			prestige_level >= high_prestige_level
 		}
-		#Title ownership conditions.
-		custom_tooltip = {
-			text = decision_refound_hre_kingdom_list.tt
-			OR = { #Gotta be King of a core Carolingian Kingdom.
-				has_title = title:k_east_francia
-				has_title = title:k_bavaria
-				has_title = title:k_france
-				has_title = title:k_italy
-				has_title = title:k_lotharingia
-				any_vassal = {
-					OR = {
-						has_title = title:k_east_francia
-						has_title = title:k_bavaria
-						has_title = title:k_france
-						has_title = title:k_italy
-						has_title = title:k_lotharingia
-					}
-				}
-			}
-		}
+		has_title = title:k_east_francia
 		custom_description = {	#And have some additional royal dignity for good measure.
 			text = decision_refound_hre_own_three_kingdoms.tt
 			any_held_title = {
@@ -1024,24 +1008,6 @@ restore_holy_roman_empire_decision = {
 
 	ai_will_do = {
 		base = 100
-
-		modifier = { # We don't want a solo-France to form the HRE
-			factor = 0
-			NOR = {
-				has_title = title:k_east_francia
-				has_title = title:k_bavaria
-				has_title = title:k_italy
-				has_title = title:k_lotharingia
-				any_vassal = {
-					OR = {
-						has_title = title:k_east_francia
-						has_title = title:k_bavaria
-						has_title = title:k_italy
-						has_title = title:k_lotharingia
-					}
-				}
-			}
-		}
 	}
 }
 

@@ -1,0 +1,9 @@
+﻿l_english:
+ e_italy: "$h_roman_empire_western$"
+ e_italy_article: "$h_roman_empire_article$"
+ e_italy_adj: "$h_roman_empire_adj$"
+ e_italy_pre: "$h_roman_empire_pre$"
+ restore_roman_empire_italian_decision_desc: "The ancient provinces of Rome are within my grasp. When East and West acknowledge a single imperial crown, I can proclaim the restoration of the Roman Empire."
+ roman_restoration.0150.desc: "From the banks of the Tiber to the Bosporus, a single throne commands allegiance once more. Today in Rome I claim the legacy of the Caesars."
+ roman_restoration.0151.desc.byzantines: "News from Rome has shaken Constantinople. A ruler from the West has proclaimed the restoration of a single Roman Empire."
+ roman_restoration.0151.desc.others: "Word has reached us from Rome that the empire has been restored. The ancient provinces of East and West once more answer to a single throne."

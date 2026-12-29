@@ -1,0 +1,8 @@
+﻿cb_basileus = {
+	category = fame
+	icon = augustus.dds
+	shown_in_ruler_designer = no
+	domain_limit = 1
+	monthly_prestige = 0.25
+	desc = trait_cb_basileus_desc
+}

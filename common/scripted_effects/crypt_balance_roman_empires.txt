@@ -1,0 +1,659 @@
+﻿# Older campaigns have no landed title object for newly added static keys.
+# Bind the actual title before any title transfer. Never depend on a numeric save ID.
+cb_resolve_roman_title_effect = {
+	if = {
+		limit = { exists = global_var:$KEY$ global_var:$KEY$ ?= { tier = tier_empire } }
+		global_var:$KEY$ = { save_scope_as = cb_pending_rome }
+	}
+	else_if = {
+		limit = { exists = title:$STATIC$ title:$STATIC$ ?= { tier = tier_empire } }
+		title:$STATIC$ = { save_scope_as = cb_pending_rome }
+	}
+	else = {
+		create_dynamic_title = {
+			tier = empire
+			name = $NAME$
+			adj = $NAME$_adj
+			article = $NAME$_article
+		}
+		scope:new_title ?= { save_scope_as = cb_pending_rome }
+	}
+	scope:cb_pending_rome ?= {
+		if = {
+			limit = { tier = tier_empire NOT = { exists = holder } }
+			set_global_variable = { name = $KEY$ value = this }
+			set_title_color = { $R$ $G$ $B$ }
+			set_capital_county = title:$CAPITAL$
+			set_coa = $NAME$
+			cb_register_roman_locations_effect = yes
+		}
+	}
+}
+
+cb_secure_roman_throne_effect = {
+	primary_title = { save_scope_as = cb_previous_empire }
+	cb_resolve_roman_title_effect = {
+		KEY = cb_rome_title STATIC = e_roman_empire NAME = h_roman_empire
+		R = 167 G = 10 B = 0 CAPITAL = c_roma_urbs
+	}
+	if = {
+		limit = {
+			exists = global_var:cb_rome_title
+			global_var:cb_rome_title = { tier = tier_empire NOT = { exists = holder } }
+		}
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = cb_roman_grant
+			add_claim_on_loss = no
+		}
+		global_var:cb_rome_title = {
+			change_title_holder = { holder = root change = scope:cb_roman_grant }
+		}
+		resolve_title_and_vassal_change = scope:cb_roman_grant
+		if = {
+			limit = { global_var:cb_rome_title.holder ?= root }
+			set_primary_title_to = global_var:cb_rome_title
+		}
+	}
+}
+
+cb_confirm_roman_restoration_effect = {
+	add_to_global_variable_list = {
+		name = unavailable_unique_decisions
+		target = flag:flag_restored_roman_empire
+	}
+	set_global_variable = { name = flag_restored_roman_empire value = root }
+	cb_sync_imperial_dignity = yes
+	cb_roman_kingdoms_effect = yes
+	if = {
+		limit = {
+			government_has_mechanic = administrative
+			scope:cb_previous_empire = { any_title_maa_regiment = { } }
+		}
+		scope:cb_previous_empire = { transfer_title_maa_ownership = global_var:cb_rome_title }
+	}
+	if = {
+		limit = { scope:cb_previous_empire = { has_variable = founded_varangian_guard } }
+		global_var:cb_rome_title = { set_variable = founded_varangian_guard }
+	}
+}
+
+cb_retire_previous_empires_effect = {
+	if = {
+		limit = {
+			exists = global_var:cb_rome_title
+			primary_title ?= global_var:cb_rome_title
+			global_var:cb_rome_title.holder ?= root
+		}
+		every_held_title = {
+			title_tier = empire
+			limit = {
+				NOT = { this = root.primary_title }
+				NOT = { this = global_var:cb_rome_title }
+			}
+			root = { destroy_title = prev }
+		}
+	}
+}
+
+# Imperial Rome takes kingdoms, never empires, as its de jure subjects.
+cb_roman_kingdoms_effect = {
+	every_kingdom = {
+		limit = {
+			is_titular = no
+			NOT = { empire ?= global_var:cb_rome_title }
+			OR = {
+				empire ?= { holder ?= root }
+				holder ?= root
+				any_de_jure_county = {
+					percent >= 0.6
+					holder ?= {
+						OR = {
+							this = root
+							any_liege_or_above = { this = root }
+						}
+					}
+				}
+			}
+		}
+		set_de_jure_liege_title = global_var:cb_rome_title
+	}
+}
+
+cb_create_roman_empire_scripted_effect = {
+	hidden_effect = { cb_secure_roman_throne_effect = yes }
+	if = {
+		limit = {
+			exists = global_var:cb_rome_title
+			global_var:cb_rome_title.holder ?= root
+			primary_title ?= global_var:cb_rome_title
+		}
+		hidden_effect = { cb_confirm_roman_restoration_effect = yes }
+		scope:cb_previous_empire = { save_scope_as = old_primary_title }
+		if = {
+			limit = { has_dlc_feature = legends }
+			create_legend_seed = {
+				type = legitimizing
+				quality = illustrious
+				chronicle = new_title
+				properties = {
+					title = global_var:cb_rome_title
+					founder = root
+				}
+			}
+		}
+		#Create Roman Empire, shift dejure/history/laws, destroy e_byzantium.
+
+		if = {
+			limit = { capital_county = { this = title:c_byzantion } }
+			global_var:cb_rome_title = {
+				set_capital_county = title:c_byzantion
+			}
+		}
+
+		global_var:cb_rome_title = {
+			set_coa = h_roman_empire
+			copy_title_history = title:e_byzantium
+		}
+		cb_retire_previous_empires_effect = yes
+
+		if = { #Automatically move capital to Constantinople, unless it's been set to Rome.
+			limit = {
+				NOT = { capital_county = { this = title:c_roma_urbs } }
+				NOT = { capital_county = { this = title:c_byzantion } }
+				culture = { has_cultural_pillar = heritage_byzantine }
+			}
+			hidden_effect = {
+				if = { #Usurp if not held personally.
+					limit = {
+						NOT = { this = title:c_byzantion.holder }
+					}
+					create_title_and_vassal_change = {
+						type = returned
+						save_scope_as = change
+						add_claim_on_loss = no
+					}
+					title:c_byzantion = {
+						change_title_holder = {
+							holder = root
+							change = scope:change
+						}
+					}
+					resolve_title_and_vassal_change = scope:change
+				}
+			}
+			root = { set_realm_capital = title:c_byzantion }
+		}
+		else_if = {
+			limit = {
+				NOT = { capital_county = { this = title:c_roma_urbs } }
+				NOT = { capital_county = { this = title:c_byzantion } }
+				NOT = { culture = { has_cultural_pillar = heritage_byzantine } }
+				exists = global_var:cb_rome_title.holder
+			}
+			hidden_effect = {
+				if = { #Usurp if not held personally.
+					limit = {
+						NOT = { this = title:c_roma_urbs.holder }
+					}
+					create_title_and_vassal_change = {
+						type = returned
+						save_scope_as = change
+						add_claim_on_loss = no
+					}
+					title:c_roma_urbs = {
+						change_title_holder = {
+							holder = root
+							change = scope:change
+						}
+					}
+					resolve_title_and_vassal_change = scope:change
+				}
+			}
+			root = { set_realm_capital = title:c_roma_urbs }
+		}
+		hidden_effect = {
+			add_character_flag = flag_restorer_of_rome #used for Eulogy.
+			global_var:cb_rome_title = {
+				set_variable = rome_was_restored_by_byzantium
+			}
+		}
+	}
+	else = { debug_log = "Crypt Balance: Roman title transfer failed, previous crowns retained" }
+}
+
+cb_create_roman_empire_holy_scripted_effect = {
+	hidden_effect = { cb_secure_roman_throne_effect = yes }
+	if = {
+		limit = {
+			exists = global_var:cb_rome_title
+			global_var:cb_rome_title.holder ?= root
+			primary_title ?= global_var:cb_rome_title
+		}
+		hidden_effect = { cb_confirm_roman_restoration_effect = yes }
+		#Create Roman Empire, shift dejure/history/laws, destroy e_hre.
+		global_var:cb_rome_title = {
+			set_variable = {
+				name = variable_restored_hre #Used for flavor later.
+				value = yes
+			}
+			copy_title_history = title:e_hre
+		}
+		cb_retire_previous_empires_effect = yes
+		hidden_effect = {
+			global_var:cb_rome_title = {
+				set_coa = h_roman_empire
+			}
+		}
+
+		if = { #Automatically move capital to Rome.
+			limit = {
+				NOT = { capital_county = { this = title:c_roma_urbs } }
+				exists = global_var:cb_rome_title.holder
+			}
+			hidden_effect = {
+				if = { #Usurp if not held personally.
+					limit = {
+						NOT = { title:c_roma_urbs.holder = { this = root } }
+					}
+					create_title_and_vassal_change = {
+						type = returned
+						save_scope_as = change
+						add_claim_on_loss = no
+					}
+					title:c_roma_urbs = {
+						change_title_holder = {
+							holder = root
+							change = scope:change
+						}
+					}
+					resolve_title_and_vassal_change = scope:change
+				}
+			}
+			global_var:cb_rome_title.holder = { set_realm_capital = title:c_roma_urbs }
+		}
+		hidden_effect = {
+			create_story = restoring_roman_provinces_story
+			add_character_flag = flag_restorer_of_rome #used for Eulogy.
+		}
+	}
+	else = { debug_log = "Crypt Balance: Roman title transfer failed, previous crowns retained" }
+}
+
+cb_create_roman_empire_italy_scripted_effect = {
+	hidden_effect = { cb_secure_roman_throne_effect = yes }
+	if = {
+		limit = {
+			exists = global_var:cb_rome_title
+			global_var:cb_rome_title.holder ?= root
+			primary_title ?= global_var:cb_rome_title
+		}
+		hidden_effect = { cb_confirm_roman_restoration_effect = yes }
+		#Create Roman Empire, shift de jure lands and preserve the founding western title history.
+		global_var:cb_rome_title = {
+			set_coa = h_roman_empire
+			if = {
+				limit = {
+					root = {
+						OR = {
+							scope:cb_previous_empire = title:e_france
+							NOT = { has_title = title:e_italy }
+						}
+					}
+				}
+				copy_title_history = title:e_france
+			}
+			else = {
+				copy_title_history = title:e_italy
+			}
+			if = {
+				limit = { root = { completely_controls_region = world_europe_south_italy } }
+				set_variable = { name = variable_restored_italy value = yes }
+			}
+		}
+		cb_retire_previous_empires_effect = yes
+		if = { #Automatically move capital to Rome.
+			limit = {
+				NOT = { capital_county = { this = title:c_roma_urbs } }
+				exists = global_var:cb_rome_title.holder
+			}
+			hidden_effect = {
+				if = { #Usurp if not held personally.
+					limit = {
+						NOT = { title:c_roma_urbs.holder = { this = root } }
+					}
+					create_title_and_vassal_change = {
+						type = returned
+						save_scope_as = change
+						add_claim_on_loss = no
+					}
+					title:c_roma_urbs = {
+						change_title_holder = {
+							holder = root
+							change = scope:change
+						}
+					}
+					resolve_title_and_vassal_change = scope:change
+				}
+			}
+			global_var:cb_rome_title.holder = { set_realm_capital = title:c_roma_urbs }
+		}
+		hidden_effect = {
+			create_story = restoring_roman_provinces_story
+			add_character_flag = flag_restorer_of_rome #used for Eulogy.
+		}
+	}
+	else = { debug_log = "Crypt Balance: Roman title transfer failed, previous crowns retained" }
+}
+
+cb_create_eastern_roman_empire_scripted_effect = {
+	cb_resolve_roman_title_effect = {
+		KEY = cb_east_title STATIC = e_eastern_roman_empire NAME = h_eastern_roman_empire
+		R = 150 G = 35 B = 165 CAPITAL = c_byzantion
+	}
+	if = {
+		limit = {
+			exists = scope:new_holder
+			exists = global_var:cb_east_title
+			global_var:cb_east_title = { tier = tier_empire NOT = { exists = holder } }
+		}
+		if = { # First we move the domicile of root, if necessary
+			limit = {
+				exists = domicile
+				domicile.domicile_location = {
+					geographical_region = custom_ep3_restore_rome_eastern_empire
+				}
+			}
+			domicile = {
+				move_domicile = root.capital_province
+			}
+		}
+		scope:new_holder = { # Secondly, we handle the new liege
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			if = { # We ensure they get Byzantion
+				limit = {
+					scope:new_holder != title:c_byzantion.holder
+				}
+				title:c_byzantion = {
+					change_title_holder = {
+						holder = scope:new_holder
+						change = scope:change
+					}
+				}
+			}
+			global_var:cb_east_title = { # They get the new Roman Empire title
+				change_title_holder = {
+					holder = scope:new_holder
+					change = scope:change
+				}
+			}
+			root = { # They get every held title from current root in the greater region
+				every_held_title = {
+					limit = {
+						tier = tier_county
+						NOT = { this = title:c_byzantion }
+						is_landless_type_title = no
+						title_province = { geographical_region = custom_ep3_restore_rome_eastern_empire }
+					}
+					change_title_holder = {
+						holder = scope:new_holder
+						change = scope:change
+					}
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+			global_var:cb_east_title = { set_coa = h_eastern_roman_empire }
+			set_primary_title_to = global_var:cb_east_title
+			if = { limit = { primary_title ?= global_var:cb_east_title } cb_sync_imperial_dignity = yes set_realm_capital = title:c_byzantion }
+		}
+
+		if = {
+			limit = { scope:new_holder.primary_title ?= global_var:cb_east_title }
+
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			# Then all the direct vassals who should move over
+			every_vassal = {
+				limit = {
+					highest_held_title_tier >= tier_county
+					exists = capital_county
+					capital_county.title_province ?= { geographical_region = custom_ep3_restore_rome_eastern_empire }
+				}
+				change_liege = {
+					liege = scope:new_holder
+					change = scope:change
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			# Then vassals who are not directly in line
+			every_vassal_or_below = {
+				limit = {
+					highest_held_title_tier >= tier_county
+					exists = capital_county
+					capital_county.title_province ?= { geographical_region = custom_ep3_restore_rome_eastern_empire }
+				}
+				change_liege = {
+					liege = scope:new_holder
+					change = scope:change
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+
+			# Then change the de_jure for kingdoms that are de jure part of the Roman Empire, but who has mostly broken free
+			every_kingdom = {
+				limit = {
+					empire ?= global_var:cb_rome_title
+					any_de_jure_county = {
+						percent >= 0.51
+						title_province = {
+							geographical_region = custom_ep3_restore_rome_eastern_empire
+						}
+					}
+				}
+				set_de_jure_liege_title = global_var:cb_east_title
+			}
+
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			# Then every title that aren't county title held by root, but they have a majority of the titles under their rule
+			every_held_title = {
+				limit = {
+					NOR = {
+						tier = tier_county
+						tier >= tier_empire
+						this = root.primary_title
+					}
+					is_landless_type_title = no
+					any_de_jure_county = {
+						percent >= 0.51
+						title_province = {
+							geographical_region = custom_ep3_restore_rome_eastern_empire
+						}
+					}
+				}
+				change_title_holder = {
+					holder = scope:new_holder
+					change = scope:change
+				}
+			}
+			resolve_title_and_vassal_change = scope:change
+
+			every_kingdom = {
+				limit = {
+					is_titular = no
+					OR = {
+						any_de_jure_county = {
+							percent >= 0.75
+							holder = {
+								OR = {
+									this = scope:new_holder
+									any_liege_or_above = { this = scope:new_holder }
+								}
+							}
+						}
+						AND = {
+							empire ?= global_var:cb_east_title
+							any_de_jure_county = {
+								percent >= 0.51
+								holder = {
+									OR = {
+										this = scope:new_holder
+										any_liege_or_above = { this = scope:new_holder }
+									}
+								}
+							}
+						}
+					}
+				}
+				set_de_jure_liege_title = global_var:cb_east_title
+			}
+		}
+	}
+}
+
+cb_register_roman_location_effect = {
+	if = { limit = { exists = global_var:cb_rome_title scope:cb_pending_rome ?= global_var:cb_rome_title } set_important_location = { title = global_var:cb_rome_title enter_realm_event = $EVENT$ } }
+	if = { limit = { exists = global_var:cb_east_title scope:cb_pending_rome ?= global_var:cb_east_title } set_important_location = { title = global_var:cb_east_title enter_realm_event = $EVENT$ } }
+}
+
+cb_register_roman_locations_effect = {
+	if = {
+		limit = { has_ep3_dlc_trigger = yes }
+		title:c_antiocheia ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_jerusalem ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_alexandria ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_abbadan ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_edessa ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_bari ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_siracusa ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_roma ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_roma_urbs ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_ravenna ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_tunis ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_tangiers ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_murcia ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_lombardia ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_trier ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_cumberland ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_northumberland ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_chandax ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_tourraine ?= { cb_register_roman_location_effect = { EVENT = ep3_emperor_yearly.2000 } }
+		title:c_byzantion ?= { cb_register_roman_location_effect = { EVENT = roman_restoration.1200 } }
+	}
+}
+
+# An heir who finishes an inherited war also consumes their attempt.
+cb_mark_western_challenge_effect = {
+	if = {
+		limit = { scope:cb_disputed_empire = title:e_italy }
+		add_character_flag = cb_challenged_latin_empire
+	}
+	else = { add_character_flag = flag_emperor_challenged_hre }
+}
+
+# Return both titles in a single settlement, before moving the capital.
+# A vacant duchy or one outside the realm is left alone.
+cb_reclaim_imperial_capital_effect = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_title = $COUNTY$ }
+				$DUCHY$.holder ?= { any_liege_or_above = { this = root } }
+			}
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = cb_capital_return
+			add_claim_on_loss = no
+		}
+		if = {
+			limit = { $DUCHY$.holder ?= { any_liege_or_above = { this = root } } }
+			$DUCHY$ = {
+				change_title_holder = { holder = root change = scope:cb_capital_return }
+			}
+		}
+		if = {
+			limit = { NOT = { has_title = $COUNTY$ } }
+			$COUNTY$ = {
+				change_title_holder = { holder = root change = scope:cb_capital_return }
+			}
+		}
+		resolve_title_and_vassal_change = scope:cb_capital_return
+	}
+	set_realm_capital = $COUNTY$
+	# Apply the seat law after title transfers and the capital move.
+	hidden_effect = {
+		$COUNTY$ = { cb_sync_imperial_seat = yes }
+		$DUCHY$ = { cb_sync_imperial_seat = yes }
+	}
+}
+
+# Character scope. Check current ownership even when another succession intervenes.
+cb_sync_imperial_dignity = {
+	if = {
+		limit = { cb_entitled_to_augustus = yes }
+		if = { limit = { has_trait = cb_basileus } remove_trait = cb_basileus }
+		if = { limit = { NOT = { has_trait = augustus } } add_trait = augustus }
+	}
+	else = {
+		if = { limit = { has_trait = augustus } remove_trait = augustus }
+		if = {
+			limit = { has_title = title:e_byzantium }
+			if = { limit = { NOT = { has_trait = cb_basileus } } add_trait = cb_basileus }
+		}
+		else_if = { limit = { has_trait = cb_basileus } remove_trait = cb_basileus }
+	}
+}
+
+# Clear only flags set by the previous version, including in old campaigns.
+cb_clear_legacy_seat_flag = {
+	if = {
+		limit = { has_variable = cb_follows_imperial_heir }
+		set_always_follows_primary_heir = no
+		remove_variable = cb_follows_imperial_heir
+	}
+}
+
+cb_sync_imperial_seat = {
+	cb_clear_legacy_seat_flag = yes
+	if = {
+		limit = {
+			cb_capital_election_eligible = yes
+			NOR = {
+				has_title_law = cb_imperial_seat_succession_law
+				has_title_law_flag = elective_succession_law
+				has_title_law_flag = advanced_succession_law
+			}
+		}
+		add_title_law = cb_imperial_seat_succession_law
+	}
+	else_if = {
+		limit = {
+			has_title_law = cb_imperial_seat_succession_law
+			cb_capital_election_eligible = no
+		}
+		remove_title_law = cb_imperial_seat_succession_law
+	}
+}
+
+cb_sync_imperial_seats = {
+	title:c_roma_urbs = { cb_sync_imperial_seat = yes }
+	title:d_latium = { cb_sync_imperial_seat = yes }
+	title:c_byzantion = { cb_sync_imperial_seat = yes }
+	title:d_thrace = { cb_sync_imperial_seat = yes }
+}

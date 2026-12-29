@@ -1,0 +1,6 @@
+﻿e_italy = {
+	item = {
+		trigger = { always = yes }
+		coat_of_arms = cb_western_roman_eagle
+	}
+}

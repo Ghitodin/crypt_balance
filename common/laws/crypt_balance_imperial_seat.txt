@@ -1,0 +1,15 @@
+﻿# Reserved for personally held imperial seats.
+cb_imperial_seat_succession_law = {
+	law_group_type = title_succession_laws
+	index = 13
+	can_title_have = { cb_capital_election_eligible = yes }
+	should_show_for_title = { always = no }
+	# Only the seat transfer script removes this law. Avoid evaluating
+	# dynamic Roman title references while rendering the removal tooltip.
+	can_remove_from_title = { always = no }
+	succession = {
+		order_of_succession = election
+		election_type = cb_imperial_seat_elective
+	}
+	flag = elective_succession_law
+}

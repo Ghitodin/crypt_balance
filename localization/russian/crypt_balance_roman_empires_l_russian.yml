@@ -1,0 +1,19 @@
+﻿l_russian:
+ e_roman_empire: "$h_roman_empire$"
+ e_roman_empire_article: "$h_roman_empire_article$"
+ e_roman_empire_adj: "$h_roman_empire_adj$"
+ e_roman_empire_pre: "$h_roman_empire_pre$"
+ e_eastern_roman_empire_pre: "$h_eastern_roman_empire_pre$"
+ cb_restored_roman_empire_tt: "Римская империя станет вашим основным титулом. Остальные ваши императорские титулы будут уничтожены. Де-юре в состав Рима войдут их королевства, ваши личные королевства и королевства, в которых ваша держава контролирует не менее 60% графств."
+ cb_split_rome_no_rivals_tt: "Ни один другой правитель не владеет Византией, Священной Римской империей, Франкией или Западной Римской империей."
+ cb_eastern_roman_candidate_tt: "Есть кому передать Восток — соправителю, главе другой могущественной семьи или могущественному вассалу."
+
+# Imperial dignity
+ trait_cb_basileus: "Василевс"
+ trait_cb_basileus_desc: "Многие на земле именуют себя королями, но лишь одному суждено носить пурпур Цезарей и восседать на престоле римских императоров."
+ trait_cb_basileus_character_desc: "$trait_cb_basileus_desc$"
+ cb_imperial_seat_succession_law: "Наследование императорской столицы"
+ cb_imperial_seat_succession_law_effects: "На этот титул может претендовать только текущий наследник императорской короны."
+ cb_imperial_seat_elective: "Наследование императорской столицы"
+ cb_seat_council: "Члены совета"
+ cb_seat_spouses: "Супруги"

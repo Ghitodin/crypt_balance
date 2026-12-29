@@ -12478,6 +12478,7 @@ born_in_the_purple = {
 
 augustus = {
 	
+	domain_limit = 1
 	vassal_opinion = 5
 	category = fame
 	monthly_prestige = 0.5

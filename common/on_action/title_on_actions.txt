@@ -2079,7 +2079,9 @@ on_title_gain = {
 				else_if = {
 					limit = {
 						OR = {
+							AND = { exists = global_var:cb_rome_title scope:title ?= global_var:cb_rome_title }
 							scope:title = title:h_roman_empire
+							AND = { exists = global_var:cb_east_title scope:title ?= global_var:cb_east_title }
 							scope:title = title:h_eastern_roman_empire
 						}
 						NOT = { has_trait = augustus }
@@ -3754,7 +3756,9 @@ on_title_gain_inheritance = {
 		else_if = {
 			limit = {
 				OR = {
+					AND = { exists = global_var:cb_rome_title scope:title ?= global_var:cb_rome_title }
 					scope:title = title:h_roman_empire
+					AND = { exists = global_var:cb_east_title scope:title ?= global_var:cb_east_title }
 					scope:title = title:h_eastern_roman_empire
 				}
 			}
@@ -4360,7 +4364,9 @@ on_title_lost = {
 		if = {
 			limit = {
 				OR = {
+					AND = { exists = global_var:cb_rome_title scope:title ?= global_var:cb_rome_title }
 					scope:title = title:h_roman_empire
+					AND = { exists = global_var:cb_east_title scope:title ?= global_var:cb_east_title }
 					scope:title = title:h_eastern_roman_empire
 				}
 			}

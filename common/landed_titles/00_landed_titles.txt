@@ -8950,7 +8950,9 @@ e_byzantium = {
 }
 
 e_italy = {
-	color = { 234 217 110 }
+	color = { 167 10 0 }
+	definite_form = yes
+	can_be_named_after_dynasty = no
 
 	capital = c_roma_urbs # Rome
 

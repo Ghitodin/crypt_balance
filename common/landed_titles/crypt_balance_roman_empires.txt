@@ -1,0 +1,15 @@
+﻿e_roman_empire = {
+    color = { 167 10 0 }
+    capital = c_roma_urbs
+    definite_form = yes
+    can_be_named_after_dynasty = no
+    can_create = { always = no }
+}
+
+e_eastern_roman_empire = {
+    color = { 150 35 165 }
+    capital = c_byzantion
+    definite_form = yes
+    can_be_named_after_dynasty = no
+    can_create = { always = no }
+}

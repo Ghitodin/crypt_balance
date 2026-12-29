@@ -1,0 +1,139 @@
+﻿cb_restore_francia_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+	}
+	decision_group_type = major
+	sort_order = 120
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 12
+		empire = 12
+		hegemony = 0
+	}
+
+	desc = cb_restore_francia_decision_desc
+	selection_tooltip = cb_restore_francia_decision_tooltip
+
+	is_shown = {
+		culture = { has_cultural_pillar = heritage_frankish }
+		crypt_balance_western_elective_visible_trigger = yes
+	}
+
+	is_valid = {
+		has_title = title:k_france
+		crypt_balance_western_elective_valid_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		NOT = { has_trait = excommunicated }
+	}
+
+	effect = {
+		crypt_balance_restore_western_empire_effect = { EMPIRE = title:e_france }
+	}
+
+	cost = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = no
+					is_ai = no
+				}
+				add = 500
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = yes
+					is_ai = no
+				}
+				add = 500
+			}
+		}
+		piety = 200
+	}
+
+	ai_potential = {
+		top_liege = this
+		highest_held_title_tier >= tier_kingdom
+	}
+
+	ai_will_do = { base = 100 }
+}
+
+cb_restore_italy_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+	}
+	decision_group_type = major
+	sort_order = 120
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 12
+		empire = 12
+		hegemony = 0
+	}
+
+	desc = cb_restore_italy_decision_desc
+	selection_tooltip = cb_restore_italy_decision_tooltip
+
+	is_shown = {
+		culture = { has_cultural_pillar = heritage_latin }
+		crypt_balance_western_elective_visible_trigger = yes
+	}
+
+	is_valid = {
+		has_title = title:k_italy
+		crypt_balance_western_elective_valid_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		NOT = { has_trait = excommunicated }
+	}
+
+	effect = {
+		crypt_balance_restore_western_empire_effect = { EMPIRE = title:e_italy }
+	}
+
+	cost = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = no
+					is_ai = no
+				}
+				add = 500
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = yes
+					is_ai = no
+				}
+				add = 500
+			}
+		}
+		piety = 200
+	}
+
+	ai_potential = {
+		top_liege = this
+		highest_held_title_tier >= tier_kingdom
+	}
+
+	ai_will_do = { base = 100 }
+}

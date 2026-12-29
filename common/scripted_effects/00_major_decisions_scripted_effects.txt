@@ -289,7 +289,7 @@ create_roman_empire_holy_scripted_effect = {
 
 create_roman_empire_italy_scripted_effect = {
 	add_trait = augustus
-	#Create Roman Empire, shift dejure/history/laws, destroy e_italy.
+	#Create Roman Empire, shift de jure lands and preserve the founding western title history.
 	hidden_effect = {
 		every_held_title = { #Should shift all dejure of all Empires owned at the time.
 			title_tier = empire
@@ -323,11 +323,24 @@ create_roman_empire_italy_scripted_effect = {
 			holder = root
 			change = scope:change
 		}
-		set_variable = {
-			name = variable_restored_italy #Used for flavor later.
-			value = yes
+		if = {
+			limit = {
+				root = {
+					OR = {
+						primary_title = title:e_france
+						NOT = { has_title = title:e_italy }
+					}
+				}
+			}
+			copy_title_history = title:e_france
 		}
-		copy_title_history = title:e_italy
+		else = {
+			copy_title_history = title:e_italy
+		}
+		if = {
+			limit = { root = { completely_controls_region = world_europe_south_italy } }
+			set_variable = { name = variable_restored_italy value = yes }
+		}
 	}
 	resolve_title_and_vassal_change = scope:change
 	if = { # Move your Title MaAs to your new title if you have any

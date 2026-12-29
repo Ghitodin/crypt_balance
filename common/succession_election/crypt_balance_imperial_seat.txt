@@ -1,0 +1,42 @@
+﻿# A dependent ballot. Never query the county or duchy's own succession.
+cb_imperial_seat_elective = {
+	# A human holder will not auto-nominate even a sole candidate. Use one
+	# AI ruler as the elector, preferring the holder when the emperor is AI.
+	electors = {
+		max = 1
+		character_sets = {
+			feudal_electors_holder = { type = holder }
+			feudal_electors_direct_vassals = {
+				type = holder_direct_vassals
+				limit = { is_landed = yes is_adult = yes }
+			}
+		}
+		limit = { is_ai = yes }
+		priority = {
+			base = 1
+			modifier = { add = 200 this = scope:holder }
+			modifier = { add = 10 highest_held_title_tier >= tier_duchy }
+		}
+	}
+	candidates = {
+		character_sets = {
+			feudal_elective_direct_vassals = { type = holder_direct_vassals }
+			feudal_elective_family = { type = holder_close_or_extended_family }
+			feudal_elective_dejure_vassals = { type = title_dejure_vassals }
+			feudal_elective_claimants = { type = title_claimants }
+			cb_seat_council = { type = holder_council_members }
+			cb_seat_spouses = { type = holder_spouses }
+		}
+		limit = {
+			scope:holder.primary_title ?= {
+				tier >= tier_empire
+				cb_is_imperial_crown = yes
+				this != scope:title
+			}
+			exists = scope:holder.primary_title.current_heir
+			this = scope:holder.primary_title.current_heir
+		}
+	}
+	elector_vote_strength = { base = 1 }
+	candidate_score = { base = 100 }
+}

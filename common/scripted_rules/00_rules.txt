@@ -1513,7 +1513,24 @@ can_raze_own_holding = {
 #	scope:title ( title )
 #		the title to create or not
 can_create_title = {
-	always = yes
+	NOR = {
+		scope:title ?= title:h_roman_empire
+		scope:title ?= title:h_eastern_roman_empire
+	}
+	# Also works with Map Cut's separate landed titles file.
+	trigger_if = {
+		limit = {
+			OR = {
+				scope:title ?= title:e_france
+				scope:title ?= title:e_italy
+			}
+			NOT = { exists = scope:title.holder }
+		}
+		custom_tooltip = {
+			text = cb_western_decision_only_tt
+			always = no
+		}
+	}
 }
 
 # Used to restrict a character from destroying titles, in addition to any title-specific limitation from the can_destroy block in the title definition.

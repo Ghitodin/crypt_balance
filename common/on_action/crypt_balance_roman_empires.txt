@@ -1,0 +1,116 @@
+﻿on_game_start_after_lobby = { on_actions = { cb_imperial_bootstrap } }
+
+# Use the actual holder after a transfer, not the order in which titles changed hands.
+on_title_gain = { on_actions = { cb_imperial_title_transfer } }
+on_title_lost = { on_actions = { cb_imperial_crown_loss } }
+on_title_destroyed = { on_actions = { cb_imperial_title_destroyed } }
+on_primary_title_change = { on_actions = { cb_imperial_primary_changed } }
+yearly_global_pulse = { on_actions = { cb_imperial_bootstrap } }
+quarterly_playable_pulse = { on_actions = { cb_imperial_existing_save } }
+
+cb_imperial_existing_save = {
+	trigger = { NOT = { has_global_variable = cb_imperial_seat_law_initialized } }
+	on_actions = { cb_imperial_bootstrap }
+}
+
+# Register static titles for new starts and keep dynamic bindings in old saves.
+cb_imperial_bootstrap = {
+	effect = {
+		if = {
+			limit = { NOT = { exists = global_var:cb_rome_title } exists = title:e_roman_empire }
+			set_global_variable = { name = cb_rome_title value = title:e_roman_empire }
+		}
+		if = {
+			limit = { NOT = { exists = global_var:cb_east_title } exists = title:e_eastern_roman_empire }
+			set_global_variable = { name = cb_east_title value = title:e_eastern_roman_empire }
+		}
+		set_global_variable = cb_imperial_seat_law_initialized
+		title:e_byzantium.holder ?= { cb_sync_imperial_dignity = yes }
+		title:h_roman_empire.holder ?= { cb_sync_imperial_dignity = yes }
+		title:h_eastern_roman_empire.holder ?= { cb_sync_imperial_dignity = yes }
+		if = {
+			limit = { exists = global_var:cb_rome_title }
+			global_var:cb_rome_title.holder ?= { cb_sync_imperial_dignity = yes }
+		}
+		if = {
+			limit = { exists = global_var:cb_east_title }
+			global_var:cb_east_title.holder ?= { cb_sync_imperial_dignity = yes }
+		}
+		cb_sync_imperial_seats = yes
+	}
+}
+
+cb_imperial_title_transfer = {
+	trigger = {
+		scope:title ?= {
+			OR = {
+				cb_is_imperial_seat = yes
+				AND = { tier >= tier_empire cb_is_imperial_crown = yes }
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { scope:title = { cb_is_imperial_seat = yes } }
+			scope:title = { cb_sync_imperial_seat = yes }
+		}
+		else = {
+			cb_sync_imperial_seats = yes
+			# Vanilla Roman succession event .0005 runs a day after inheritance.
+			trigger_event = { on_action = cb_imperial_settled days = 2 }
+		}
+	}
+}
+
+cb_imperial_crown_loss = {
+	trigger = {
+		is_alive = yes
+		scope:title ?= { tier >= tier_empire cb_is_imperial_crown = yes }
+	}
+	effect = { trigger_event = { on_action = cb_imperial_settled days = 2 } }
+}
+
+cb_imperial_title_destroyed = {
+	trigger = {
+		scope:landed_title ?= {
+			OR = {
+				cb_is_imperial_seat = yes
+				AND = { tier >= tier_empire cb_is_imperial_crown = yes }
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { scope:landed_title = { cb_is_imperial_seat = yes } }
+			scope:landed_title = {
+				cb_clear_legacy_seat_flag = yes
+				if = {
+					limit = { has_title_law = cb_imperial_seat_succession_law }
+					remove_title_law = cb_imperial_seat_succession_law
+				}
+			}
+		}
+		else_if = {
+			limit = { is_alive = yes }
+			trigger_event = { on_action = cb_imperial_settled days = 2 }
+		}
+	}
+}
+
+cb_imperial_primary_changed = {
+	trigger = {
+		OR = {
+			primary_title ?= { tier >= tier_empire cb_is_imperial_crown = yes }
+			scope:previous_title ?= { tier >= tier_empire cb_is_imperial_crown = yes }
+		}
+	}
+	effect = { cb_sync_imperial_seats = yes }
+}
+
+cb_imperial_settled = {
+	trigger = { is_alive = yes }
+	effect = {
+		cb_sync_imperial_dignity = yes
+		cb_sync_imperial_seats = yes
+	}
+}

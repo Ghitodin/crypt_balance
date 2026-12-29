@@ -1,0 +1,13 @@
+﻿e_roman_empire = {
+    item = {
+        trigger = { always = yes }
+        coat_of_arms = h_roman_empire
+    }
+}
+
+e_eastern_roman_empire = {
+    item = {
+        trigger = { always = yes }
+        coat_of_arms = h_eastern_roman_empire
+    }
+}

@@ -3268,7 +3268,11 @@ excommunicate_interaction = {
 		}
 	}
 
-	auto_accept = yes
+	auto_accept = {
+		scope:recipient = {
+			cb_papal_excommunication_allowed_trigger = { CLERIC = scope:puppet_or_actor }
+		}
+	}
 
 	cost = {
 		piety = {
@@ -3298,6 +3302,9 @@ excommunicate_interaction = {
 	}
 
 	can_send = {
+		scope:recipient = {
+			cb_papal_excommunication_allowed_trigger = { CLERIC = scope:puppet_or_actor }
+		}
 		crypt_balance_puppet_church_cooldown_ready_trigger = {
 			COOLDOWN = crypt_balance_puppet_excommunicate_cooldown
 		}
@@ -4072,6 +4079,9 @@ request_excommunication_interaction = {
 	send_options_exclusive = no
 
 	auto_accept = {
+		scope:secondary_recipient = {
+			cb_papal_excommunication_allowed_trigger = { CLERIC = scope:recipient }
+		}
 		trigger_if = {
 			limit = {
 				petition_head_of_faith_excommunication_target_requires_petition_trigger = yes
@@ -4091,6 +4101,13 @@ request_excommunication_interaction = {
 
 	ai_accept = {
 		base = -50
+		modifier = {
+			add = -1000
+			scope:secondary_recipient = {
+				NOT = { cb_papal_excommunication_allowed_trigger = { CLERIC = scope:recipient } }
+			}
+			desc = cb_papal_excommunication_protected_tt
+		}
 
 		celestial_hierarchy_acceptance_modifier = {
 			ACTOR = scope:puppet_or_actor
@@ -4223,11 +4240,30 @@ request_excommunication_interaction = {
 	ai_max_reply_days = 5
 
 	can_send = {
+		scope:secondary_recipient = {
+			cb_papal_excommunication_allowed_trigger = { CLERIC = scope:recipient }
+		}
 		# Anti-spam AI blockers
 		ai_religious_request_blocker_trigger = { INTERACTION = request_excommunication_interaction }
 	}
 
 	on_send = {
+		# Identify the branch if a papal request is unexpectedly available.
+		if = {
+			limit = { scope:recipient = { has_title = title:k_papal_state } }
+			scope:secondary_recipient = {
+				if = {
+					limit = { cb_papal_excommunication_trait_balance > 0 }
+					if = {
+						limit = { cb_papal_excommunication_allowed_trigger = { CLERIC = scope:recipient } }
+						debug_log = "Crypt Balance: papal petition - positive target, exception matched"
+					}
+					else = { debug_log = "Crypt Balance: papal petition - protected target bypassed validation" }
+				}
+				else = { debug_log = "Crypt Balance: papal petition - nonpositive balance" }
+			}
+		}
+		else = { debug_log = "Crypt Balance: excommunication request - recipient is not the Pope" }
 		# Anti-spam AI blockers
 		ai_religious_request_blocker_effect = { INTERACTION = request_excommunication_interaction }
 	}

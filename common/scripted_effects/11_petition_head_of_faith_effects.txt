@@ -256,14 +256,41 @@ petition_head_of_faith_prepare_petition_effect = {
 }
 
 # cite_sins argument ("Cite Sins"). Success chance scales with target net sin; grave sins auto-succeed. Odds shown in random_list.
+# Resolve the merits before charging a bribe or awarding debate XP.
+cb_royal_excommunication_verdict_effect = {
+	if = {
+		limit = { scope:petition_target ?= { highest_held_title_tier >= tier_kingdom } }
+		random_list = {
+			0 = {
+				modifier = { add = cb_royal_excommunication_chance }
+				desc = cb_royal_excommunication_granted
+				$SUCCESS$ = yes
+			}
+			0 = {
+				modifier = { add = cb_royal_excommunication_refusal }
+				desc = cb_royal_excommunication_denied
+				$FAILURE$ = yes
+			}
+		}
+	}
+	else = { $SUCCESS$ = yes }
+}
+
+cb_royal_excommunication_grant_effect = {
+	petition_head_of_faith_grant_excommunication_effect = yes
+	petition_head_of_faith_route_to_excommunication_success_effect = yes
+}
+
 petition_head_of_faith_cite_sins_effect = {
 	add_character_flag = petition_head_of_faith_argument_cite_sins
 	random_list = {
 		0 = {
 			modifier = { add = petition_head_of_faith_cite_sins_chance_value }
-			desc = petition_head_of_faith_cite_sins_success_desc
-			petition_head_of_faith_grant_excommunication_effect = yes
-			petition_head_of_faith_route_to_excommunication_success_effect = yes
+			desc = cb_royal_excommunication_case_heard
+			cb_royal_excommunication_verdict_effect = {
+				SUCCESS = cb_royal_excommunication_grant_effect
+				FAILURE = petition_head_of_faith_route_to_excommunication_failure_effect
+			}
 		}
 		# Failure: reserved piety forfeited, no affront opinion (affront is for failed bribe only).
 		0 = {
@@ -374,7 +401,10 @@ petition_head_of_faith_excommunication_scholastic_debate_effect = {
 				add = -8
 			}
 			min = 1
-			petition_head_of_faith_excommunication_scholastic_debate_success_effect = yes
+			cb_royal_excommunication_verdict_effect = {
+				SUCCESS = petition_head_of_faith_excommunication_scholastic_debate_success_effect
+				FAILURE = petition_head_of_faith_excommunication_affront_failure_effect
+			}
 		}
 		10 = {
 			desc = petition_head_of_faith_argument_dismissed
@@ -393,7 +423,10 @@ petition_head_of_faith_excommunication_offer_gold_effect = {
 	if = {
 		# Venal Head of Faith skips the duel.
 		limit = { petition_head_of_faith_recipient_venal_trigger = yes }
-		petition_head_of_faith_excommunication_offer_gold_success_effect = yes
+		cb_royal_excommunication_verdict_effect = {
+			SUCCESS = petition_head_of_faith_excommunication_offer_gold_success_effect
+			FAILURE = petition_head_of_faith_excommunication_affront_failure_effect
+		}
 	}
 	else = {
 		duel = {
@@ -425,7 +458,10 @@ petition_head_of_faith_excommunication_offer_gold_effect = {
 					add = -8
 				}
 				min = 1
-				petition_head_of_faith_excommunication_offer_gold_success_effect = yes
+				cb_royal_excommunication_verdict_effect = {
+					SUCCESS = petition_head_of_faith_excommunication_offer_gold_success_effect
+					FAILURE = petition_head_of_faith_excommunication_affront_failure_effect
+				}
 			}
 			10 = {
 				desc = petition_head_of_faith_argument_affronted
@@ -547,6 +583,10 @@ petition_head_of_faith_excommunication_failure_tooltip_effect = {
 		custom_tooltip = petition_head_of_faith_argument_dismissed
 		petition_head_of_faith_affronted_opinion_effect = yes
 	}
+	else_if = {
+		limit = { has_character_flag = petition_head_of_faith_use_hook }
+		custom_tooltip = cb_royal_excommunication_denied
+	}
 	else = {
 		add_prestige = medium_prestige_loss
 		stress_and_fulfillment_impact = {
@@ -566,8 +606,10 @@ petition_head_of_faith_excommunication_scholastic_debate_success_effect = {
 # Hook auto-success effect
 petition_head_of_faith_invoke_hook_effect = {
 	use_hook = var:petition_head_of_faith_recipient
-	petition_head_of_faith_grant_excommunication_effect = yes
-	petition_head_of_faith_route_to_excommunication_success_effect = yes
+	cb_royal_excommunication_verdict_effect = {
+		SUCCESS = cb_royal_excommunication_grant_effect
+		FAILURE = petition_head_of_faith_route_to_excommunication_failure_effect
+	}
 }
 
 # Withdraw: refund reserved piety and resume the paused return leg home.
@@ -653,65 +695,15 @@ petition_head_of_faith_route_to_repentance_failure_effect = {
 # confession argument (open confession). Diplomacy vs Head of Faith learning. Sinners with sins to name fare best.
 petition_head_of_faith_repentance_confess_duel_effect = {
 	add_character_flag = petition_head_of_faith_argument_confess
-	duel = {
-		skill = diplomacy
-		value = scope:recipient.learning
-		12 = {
+	random_list = {
+		0 = {
 			desc = petition_head_of_faith_repentance_confess_duel_success
-			compare_modifier = {
-				value = scope:duel_value
-				multiplier = 1
-			}
-			# Diplomacy education bonus (scaled by level)
-			modifier = {
-				has_trait = education_diplomacy_5
-				add = 6
-			}
-			modifier = {
-				has_trait = education_diplomacy_4
-				add = 4
-			}
-			modifier = {
-				has_trait = education_diplomacy_3
-				add = 2
-			}
-			modifier = {
-				exists = scope:petition_gravest_sin
-				add = 5
-			}
-			modifier = {
-				NOT = { exists = scope:petition_gravest_sin }
-				add = -5
-			}
-			modifier = {
-				num_sinful_traits >= 1
-				add = 3
-			}
-			modifier = {
-				num_sinful_traits >= 2
-				add = 3
-			}
-			modifier = {
-				petition_head_of_faith_disposition_favorable_trigger = yes
-				add = 5
-			}
-			modifier = {
-				petition_head_of_faith_disposition_skeptical_trigger = yes
-				add = -3
-			}
-			modifier = {
-				petition_head_of_faith_disposition_hostile_trigger = yes
-				add = -8
-			}
-			min = 1
+			modifier = { add = cb_repentance_confess_chance }
 			petition_head_of_faith_repentance_confess_success_effect = yes
 		}
-		10 = {
+		0 = {
 			desc = petition_head_of_faith_repentance_confess_duel_failure
-			compare_modifier = {
-				value = scope:duel_value
-				multiplier = -1
-			}
+			modifier = { add = { value = 100 subtract = cb_repentance_confess_chance } }
 			petition_head_of_faith_repentance_confess_failure_effect = yes
 		}
 	}
@@ -720,50 +712,15 @@ petition_head_of_faith_repentance_confess_duel_effect = {
 # canon_law argument. Learning duel about whether the excommunication was valid.
 petition_head_of_faith_repentance_canon_law_duel_effect = {
 	add_character_flag = petition_head_of_faith_argument_canon_law
-	duel = {
-		skill = learning
-		target = var:petition_head_of_faith_recipient
-		# 14/10 base weight.
-		14 = {
+	random_list = {
+		0 = {
 			desc = petition_head_of_faith_repentance_duel_success
-			compare_modifier = {
-				value = scope:duel_value
-				multiplier = 1
-			}
-			# Learning education bonus by level.
-			modifier = {
-				has_trait = education_learning_5
-				add = 8
-			}
-			modifier = {
-				has_trait = education_learning_4
-				add = 6
-			}
-			modifier = {
-				has_trait = education_learning_3
-				add = 3
-			}
-			modifier = {
-				petition_head_of_faith_disposition_favorable_trigger = yes
-				add = 5
-			}
-			modifier = {
-				petition_head_of_faith_disposition_skeptical_trigger = yes
-				add = -3
-			}
-			modifier = {
-				petition_head_of_faith_disposition_hostile_trigger = yes
-				add = -8
-			}
-			min = 1
+			modifier = { add = cb_repentance_canon_law_chance }
 			petition_head_of_faith_repentance_canon_law_success_effect = yes
 		}
-		10 = {
+		0 = {
 			desc = petition_head_of_faith_repentance_duel_failure
-			compare_modifier = {
-				value = scope:duel_value
-				multiplier = -1
-			}
+			modifier = { add = { value = 100 subtract = cb_repentance_canon_law_chance } }
 			petition_head_of_faith_repentance_canon_law_failure_effect = yes
 		}
 	}
@@ -772,60 +729,15 @@ petition_head_of_faith_repentance_canon_law_duel_effect = {
 # weep argument. Walk-to-Canossa emotional display (diplomacy vs Head of Faith diplomacy). Humility helps, not clever words.
 petition_head_of_faith_repentance_weep_duel_effect = {
 	add_character_flag = petition_head_of_faith_argument_weep
-	duel = {
-		skill = diplomacy
-		target = var:petition_head_of_faith_recipient
-		14 = {
+	random_list = {
+		0 = {
 			desc = petition_head_of_faith_repentance_weep_duel_success
-			compare_modifier = {
-				value = scope:duel_value
-				multiplier = 1
-			}
-			modifier = {
-				has_trait = humble
-				add = 8
-			}
-			modifier = {
-				has_trait = arrogant
-				add = -8
-			}
-			modifier = {
-				num_virtuous_traits >= 1
-				add = 3
-			}
-			modifier = {
-				num_virtuous_traits >= 2
-				add = 3
-			}
-			modifier = {
-				num_sinful_traits >= 1
-				add = -4
-			}
-			modifier = {
-				num_sinful_traits >= 2
-				add = -4
-			}
-			modifier = {
-				petition_head_of_faith_disposition_favorable_trigger = yes
-				add = 5
-			}
-			modifier = {
-				petition_head_of_faith_disposition_skeptical_trigger = yes
-				add = -3
-			}
-			modifier = {
-				petition_head_of_faith_disposition_hostile_trigger = yes
-				add = -8
-			}
-			min = 1
+			modifier = { add = cb_repentance_weep_chance }
 			petition_head_of_faith_repentance_weep_success_effect = yes
 		}
-		10 = {
+		0 = {
 			desc = petition_head_of_faith_repentance_weep_duel_failure
-			compare_modifier = {
-				value = scope:duel_value
-				multiplier = -1
-			}
+			modifier = { add = { value = 100 subtract = cb_repentance_weep_chance } }
 			petition_head_of_faith_repentance_weep_failure_effect = yes
 		}
 	}

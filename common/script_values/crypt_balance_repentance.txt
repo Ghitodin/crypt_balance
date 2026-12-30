@@ -1,0 +1,103 @@
+﻿# Petitioner scope. Positive trait balance means more virtues under the recipient's rite.
+cb_repentance_base_chance = {
+	value = 50
+	add = petition_head_of_faith_actor_net_sin_value
+	scope:recipient = {
+		add = {
+			value = "opinion(scope:actor)"
+			# Ignore the two same-faith excommunication penalties only for this petition.
+			if = {
+				limit = {
+					faith = scope:actor.faith
+					scope:actor = { has_trait = excommunicated }
+				}
+				if = {
+					limit = { rite ?= { rite_has_parameter = excommunication_active } }
+					add = 20
+				}
+				if = {
+					limit = { scope:actor.rite ?= { rite_has_parameter = tenet_communion_denied_sacrament } }
+					add = 10
+				}
+			}
+			max = 100
+			multiply = 0.65
+		}
+	}
+	# Keep the Alms and Endowments legacy without counting disposition twice.
+	if = {
+		limit = { dynasty ?= { has_dynasty_perk = pam_legacy_2 } }
+		add = 5
+	}
+}
+
+cb_repentance_confess_chance = {
+	value = cb_repentance_base_chance
+	add = {
+		value = scope:actor.diplomacy
+		subtract = scope:recipient.learning
+		multiply = 0.5
+		min = -8
+		max = 8
+	}
+	if = {
+		limit = { has_trait = education_diplomacy_5 }
+		add = 6
+	}
+	else_if = {
+		limit = { has_trait = education_diplomacy_4 }
+		add = 4
+	}
+	else_if = {
+		limit = { has_trait = education_diplomacy_3 }
+		add = 2
+	}
+	min = 5
+	max = 99
+}
+
+cb_repentance_canon_law_chance = {
+	value = cb_repentance_base_chance
+	add = {
+		value = scope:actor.learning
+		subtract = scope:recipient.learning
+		multiply = 0.5
+		min = -8
+		max = 8
+	}
+	if = {
+		limit = { has_trait = education_learning_5 }
+		add = 8
+	}
+	else_if = {
+		limit = { has_trait = education_learning_4 }
+		add = 6
+	}
+	else_if = {
+		limit = { has_trait = education_learning_3 }
+		add = 3
+	}
+	min = 5
+	max = 99
+}
+
+cb_repentance_weep_chance = {
+	value = cb_repentance_base_chance
+	add = {
+		value = scope:actor.diplomacy
+		subtract = scope:recipient.diplomacy
+		multiply = 0.5
+		min = -8
+		max = 8
+	}
+	if = {
+		limit = { has_trait = humble }
+		add = 8
+	}
+	else_if = {
+		limit = { has_trait = arrogant }
+		add = -8
+	}
+	min = 5
+	max = 99
+}

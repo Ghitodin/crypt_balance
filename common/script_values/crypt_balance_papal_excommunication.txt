@@ -1,0 +1,33 @@
+﻿# Trait scope, matching petition_head_of_faith_trait_sin_value.
+# The interaction recipient can be the victim when the Pope is a puppet.
+cb_papal_excommunication_trait_weight = {
+	title:k_papal_state.holder.rite = {
+		add = "trait_base_spiritual_fulfillment(prev)"
+	}
+}
+
+# Character scope: sum the signed weights of the victim's traits.
+cb_papal_excommunication_trait_balance = {
+	value = 0
+	# Base weights from 00_christianity. Count these only once.
+	if = { limit = { has_trait = forgiving } add = 50 }
+	if = { limit = { has_trait = compassionate } add = 25 }
+	if = { limit = { has_trait = chaste } add = 10 }
+	if = { limit = { has_trait = vengeful } add = -20 }
+	if = { limit = { has_trait = sadistic } add = -30 }
+	if = { limit = { has_trait = lustful } add = -10 }
+	# Other traits depend on the reigning Pope's rite.
+	every_character_trait = {
+		limit = {
+			NOR = {
+				this = trait:forgiving
+				this = trait:compassionate
+				this = trait:chaste
+				this = trait:vengeful
+				this = trait:sadistic
+				this = trait:lustful
+			}
+		}
+		add = cb_papal_excommunication_trait_weight
+	}
+}

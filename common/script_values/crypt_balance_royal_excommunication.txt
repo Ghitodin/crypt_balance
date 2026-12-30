@@ -1,0 +1,41 @@
+﻿# Petitioner scope. The vanilla rite value is positive for virtues, negative for sins.
+cb_royal_excommunication_chance = {
+	value = 55
+	add = {
+		value = petition_head_of_faith_target_net_sin_value
+		multiply = -0.75
+	}
+	# Extra protection only for positive values.
+	add = {
+		value = petition_head_of_faith_target_net_sin_value
+		min = 0
+		multiply = -0.25
+	}
+	scope:recipient = {
+		add = {
+			value = "opinion(scope:petition_target)"
+			multiply = -0.5
+		}
+		# Extra protection only for positive values.
+		add = {
+			value = "opinion(scope:petition_target)"
+			min = 0
+			multiply = -0.15
+		}
+	}
+	if = {
+		limit = { petition_head_of_faith_target_has_grave_sins_trigger = yes }
+		add = 20
+	}
+	if = {
+		limit = { has_character_flag = petition_head_of_faith_use_hook }
+		add = 15
+	}
+	min = 1
+	max = 95
+}
+
+cb_royal_excommunication_refusal = {
+	value = 100
+	subtract = cb_royal_excommunication_chance
+}

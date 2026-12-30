@@ -1,0 +1,39 @@
+﻿# Character scope: the proposed victim. Only the reigning Pope applies this rule.
+cb_papal_excommunication_allowed_trigger = {
+	trigger_if = {
+		limit = {
+			$CLERIC$ = { has_title = title:k_papal_state }
+			cb_papal_excommunication_trait_balance > 0
+		}
+		save_temporary_scope_as = cb_excommunication_target
+		custom_tooltip = {
+			text = cb_papal_excommunication_protected_tt
+			OR = {
+				has_character_modifier = pam_denied_new_pope_modifier
+				has_character_modifier = pam_defied_church_peace_modifier
+				has_any_criminal_trait_in_rite_trigger = {
+					CHARACTER = scope:cb_excommunication_target
+					RITE = title:k_papal_state.holder.rite
+				}
+				# Public crimes, not undiscovered secrets.
+				AND = {
+					has_trait = murderer
+					NOT = { title:k_papal_state.holder.rite = { trait_is_virtue_rite = murderer } }
+				}
+				has_character_flag = executed_own_hof_unlawfully
+				has_character_flag = executed_senior_cleric_unlawfully
+				any_character_war = {
+					primary_attacker = scope:cb_excommunication_target
+					NOT = { using_cb = pam_challenge_hof_cb }
+					primary_defender ?= {
+						faith = scope:cb_excommunication_target.faith
+						OR = {
+							has_title = title:k_papal_state
+							any_held_title = { has_clerical_region = yes }
+						}
+					}
+				}
+			}
+		}
+	}
+}

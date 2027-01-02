@@ -77,6 +77,15 @@ petition_head_of_faith_repentance_requires_petition_trigger = {
 
 petition_head_of_faith_repentance_available_trigger = {
 	petition_head_of_faith_core_available_trigger = yes
+	# The absolution notification opens the setup interaction directly.
+	# Match the decision cooldown started on departure, not the audience outcome.
+	trigger_if = {
+		limit = { is_following_religious_head_challenger = yes }
+		NOT = { is_decision_on_cooldown = petition_antipope_decision }
+	}
+	trigger_else = {
+		NOT = { is_decision_on_cooldown = petition_head_of_faith_decision }
+	}
 	petition_head_of_faith_repentance_option_available_trigger = yes
 }
 

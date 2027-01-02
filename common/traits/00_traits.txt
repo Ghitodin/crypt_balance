@@ -9672,7 +9672,7 @@ faith_warrior = {
 	
 	clergy_opinion = 15
 	same_faith_opinion = 5
-	different_faith_opinion = -50
+	different_faith_opinion = -15
 	courtly_opinion = -10
 	
 	ruler_designer_cost = 50

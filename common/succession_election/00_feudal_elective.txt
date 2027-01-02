@@ -164,5 +164,15 @@ feudal_elective = {
 				}
 			}
 		}
+		# Imperial sub-vassals cannot bypass the direct-vassal rule via kinship or claims.
+		limit = {
+			trigger_if = {
+				limit = {
+					scope:title = { tier = tier_empire }
+					is_vassal_or_below_of = scope:holder
+				}
+				liege ?= scope:holder
+			}
+		}
 	}
 }
